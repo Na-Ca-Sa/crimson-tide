@@ -1,50 +1,51 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
-using System;
 
-public class Player : MonoBehaviour
+[RequireComponent(typeof(Rigidbody2D))]
+public sealed class Player : MonoBehaviour
 {
-    [SerializeField] private float moveSpeed = 10f;
+    [SerializeField, Min(0f)] private float moveSpeed = 10f;
+
     private Rigidbody2D rb;
-    private void HandleMovement()
-    {
-        Vector2 moveInput = Vector2.zero;
+    private Vector2 moveInput;
 
-        if (Keyboard.current.wKey.isPressed)
-            moveInput.y = 1;
-
-        if (Keyboard.current.sKey.isPressed)
-            moveInput.y = -1;
-
-        if (Keyboard.current.aKey.isPressed)
-            moveInput.x = -1;
-
-        if (Keyboard.current.dKey.isPressed)
-            moveInput.x = 1;
-
-        // Chuẩn hóa hướng di chuyển
-        Vector2 movement = moveInput.normalized;
-
-        // Di chuyển nhân vật
-        rb.linearVelocity = movement * moveSpeed;
-
-
-    }
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    private void Awake()
     {
         rb = GetComponent<Rigidbody2D>();
-
     }
 
-    // Update is called once per frame
-    void Update()
+    // Read input every rendered frame so short key presses are not missed.
+    private void Update()
     {
-       
+        Keyboard keyboard = Keyboard.current;
+        if (keyboard == null)
+        {
+            moveInput = Vector2.zero;
+            return;
+        }
+
+        float horizontal = 0f;
+        float vertical = 0f;
+
+        if (keyboard.aKey.isPressed) horizontal -= 1f;
+        if (keyboard.dKey.isPressed) horizontal += 1f;
+        if (keyboard.sKey.isPressed) vertical -= 1f;
+        if (keyboard.wKey.isPressed) vertical += 1f;
+
+        // Keeps diagonal movement at the same speed as horizontal/vertical movement.
+        // Opposite directions cancel each other out.
+        moveInput = Vector2.ClampMagnitude(new Vector2(horizontal, vertical), 1f);
     }
 
-    void FixedUpdate()
+    // Apply Rigidbody2D movement on the physics timestep.
+    private void FixedUpdate()
     {
-        HandleMovement();
+        rb.linearVelocity = moveInput * moveSpeed;
+    }
+
+    private void OnDisable()
+    {
+        if (rb != null)
+            rb.linearVelocity = Vector2.zero;
     }
 }
