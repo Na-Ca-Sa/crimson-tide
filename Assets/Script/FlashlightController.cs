@@ -1,25 +1,60 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-public class FlashlightController : MonoBehaviour
+public sealed class FlashlightController : MonoBehaviour
 {
-    private float angleOffset = 180f;
+    [SerializeField] private Camera aimCamera;
+    [SerializeField] private float angleOffset = 180f;
 
-    void Update()
+    private Camera cachedCamera;
+
+    private void Awake()
     {
-        if (Camera.main == null) return;
+        cachedCamera = aimCamera != null ? aimCamera : Camera.main;
+    }
 
-        // Lấy vị trí chuột qua Input System mới
-        Vector2 mouseScreenPos = Mouse.current != null ? Mouse.current.position.ReadValue() : Input.mousePosition;
+    private void LateUpdate()
+    {
+        // Update/LateUpdate still run when Time.timeScale is 0.
+        // Skip aiming so the flashlight keeps its last rotation while paused.
+        if (Time.timeScale <= 0f)
+            return;
 
-        Vector3 screenPosWithZ = new Vector3(mouseScreenPos.x, mouseScreenPos.y, Mathf.Abs(Camera.main.transform.position.z - transform.position.z));
-        Vector3 mouseWorldPos = Camera.main.ScreenToWorldPoint(screenPosWithZ);
+        if (!TryGetMouseWorldPosition(out Vector3 mouseWorldPosition))
+            return;
 
-        // Tính hướng từ đèn tới vị trí chuột
-        Vector2 direction = mouseWorldPos - transform.position;
-        float targetAngle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg + angleOffset;
+        Vector2 direction = (Vector2)(mouseWorldPosition - transform.position);
+        if (direction.sqrMagnitude < 0.0001f)
+            return;
 
-        // Xoay đèn theo góc tính được
-        transform.rotation = Quaternion.Euler(0, 0, targetAngle);
+        float angle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
+        transform.rotation = Quaternion.Euler(0f, 0f, angle + angleOffset);
+    }
+
+    private bool TryGetMouseWorldPosition(out Vector3 worldPosition)
+    {
+        worldPosition = default;
+
+        if (Mouse.current == null)
+            return false;
+
+        // Retry Camera.main if no camera was available during Awake.
+        if (cachedCamera == null)
+            cachedCamera = aimCamera != null ? aimCamera : Camera.main;
+
+        if (cachedCamera == null)
+            return false;
+
+        Vector2 mouseScreenPosition = Mouse.current.position.ReadValue();
+        float depth = Vector3.Dot(
+            transform.position - cachedCamera.transform.position,
+            cachedCamera.transform.forward);
+
+        if (depth <= 0f)
+            return false;
+
+        worldPosition = cachedCamera.ScreenToWorldPoint(
+            new Vector3(mouseScreenPosition.x, mouseScreenPosition.y, depth));
+        return true;
     }
 }
