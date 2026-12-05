@@ -134,7 +134,6 @@ GameObject:
   - component: {fileID: 115740863}
   - component: {fileID: 115740864}
   - component: {fileID: 115740865}
-  m_Layer: 0
   m_Name: enemy_Male
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1637,10 +1636,10 @@ MonoBehaviour:
   m_GameObject: {fileID: 115740856}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0a562f90b70a65240a65a442d262525d, type: 3}
+  m_Script: {fileID: 11500000, guid: c6d137b70737c664894a4625fa46a227, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Enemy
-  moveSpeed: 3
+  m_EditorClassIdentifier: Assembly-CSharp::LOS
+  moveSpeed: 4
 --- !u!1 &257982136
 GameObject:
   m_ObjectHideFlags: 0
@@ -1658,7 +1657,7 @@ GameObject:
   - component: {fileID: 257982144}
   m_Layer: 0
   m_Name: Player
-  m_TagString: Untagged
+  m_TagString: Player
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -1887,7 +1886,8 @@ GameObject:
   - component: {fileID: 274441360}
   - component: {fileID: 274441361}
   - component: {fileID: 274441362}
-  m_Layer: 0
+  - component: {fileID: 274441363}
+  m_Layer: 2
   m_Name: enemy_Female
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3247,6 +3247,19 @@ CircleCollider2D:
   m_CompositeOrder: 0
   m_Offset: {x: 0.03, y: -0.52}
   m_Radius: 0.46
+--- !u!114 &274441363
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 274441353}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c6d137b70737c664894a4625fa46a227, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LOS
+  moveSpeed: 4
 --- !u!1 &300272492
 GameObject:
   m_ObjectHideFlags: 0
@@ -3673,7 +3686,7 @@ MonoBehaviour:
   m_ApplyToSortingLayers: 00000000bd7b04702f9190efi
   m_LightCookieSprite: {fileID: 0}
   m_DeprecatedPointLightCookieSprite: {fileID: 0}
-  m_LightOrder: 0
+  m_LightOrder: 11
   m_AlphaBlendOnOverlap: 0
   m_OverlapOperation: 0
   m_NormalMapDistance: 3
@@ -3962,7 +3975,8 @@ GameObject:
   - component: {fileID: 984215302}
   - component: {fileID: 984215308}
   - component: {fileID: 984215309}
-  m_Layer: 0
+  - component: {fileID: 984215310}
+  m_Layer: 2
   m_Name: enemy_Pop
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -6000,6 +6014,19 @@ CircleCollider2D:
   m_CompositeOrder: 0
   m_Offset: {x: -0.09, y: -0.4}
   m_Radius: 0.78
+--- !u!114 &984215310
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 984215301}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c6d137b70737c664894a4625fa46a227, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LOS
+  moveSpeed: 4
 --- !u!1 &1231415186
 GameObject:
   m_ObjectHideFlags: 0
@@ -6044,7 +6071,7 @@ MonoBehaviour:
   m_ApplyToSortingLayers: 00000000bd7b04702f9190efi
   m_LightCookieSprite: {fileID: 0}
   m_DeprecatedPointLightCookieSprite: {fileID: 0}
-  m_LightOrder: 1
+  m_LightOrder: 0
   m_AlphaBlendOnOverlap: 0
   m_OverlapOperation: 1
   m_NormalMapDistance: 3
@@ -6224,7 +6251,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1550657502}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 172515602e62fb746b5d573b38a5fe58, type: 3}
   m_Name: 
@@ -6418,7 +6445,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Unity.RenderPipelines.Universal.2D.Runtime::UnityEngine.Rendering.Universal.ShadowCaster2D
   m_ShadowGroup: 0
-  m_Priority: 0
+  m_Priority: 100
   m_ComponentVersion: 6
   m_HasRenderer: 1
   m_UseRendererSilhouette: 1
@@ -6588,7 +6615,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 1879342013
   m_SortingLayer: 1
-  m_SortingOrder: 0
+  m_SortingOrder: 100
   m_MaskInteraction: 0
   m_Sprite: {fileID: 7482667652216324306, guid: 311925a002f4447b3a28927169b83ea6, type: 3}
   m_Color: {r: 1, g: 0, b: 0, a: 1}
