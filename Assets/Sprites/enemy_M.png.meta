@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: f7028d84a84d61f4592ea5cc39e2ae61
+guid: c719139a511e82844810c590fd430c3b
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 4801227835787818748
-    second: enemy1_0
+      213: -2469611926820591245
+    second: enemy_M_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -115,23 +115,116 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: enemy1_0
+      name: enemy_M_0
       rect:
         serializedVersion: 2
         x: 13
         y: 19
         width: 38
-        height: 28
+        height: 25
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
-      physicsShape: []
-      tessellationDetail: -1
+      physicsShape:
+      - - {x: 6, y: -10.5}
+        - {x: 8, y: -10.5}
+        - {x: 8, y: -9.5}
+        - {x: 10, y: -9.5}
+        - {x: 10, y: -8.5}
+        - {x: 12, y: -8.5}
+        - {x: 12, y: -7.5}
+        - {x: 13, y: -7.5}
+        - {x: 13, y: -6.5}
+        - {x: 14, y: -6.5}
+        - {x: 14, y: -5.5}
+        - {x: 15, y: -5.5}
+        - {x: 15, y: -4.5}
+        - {x: 16, y: -4.5}
+        - {x: 16, y: -3.5}
+        - {x: 17, y: -3.5}
+        - {x: 17, y: 10.5}
+        - {x: 16, y: 10.5}
+        - {x: 16, y: 11.5}
+        - {x: 14, y: 11.5}
+        - {x: 14, y: 10.5}
+        - {x: 13, y: 10.5}
+        - {x: 12, y: 10.5}
+        - {x: 12, y: 0.5}
+        - {x: 10, y: 0.5}
+        - {x: 10, y: -0.5}
+        - {x: 9, y: -0.5}
+        - {x: 9, y: -1.5}
+        - {x: 8, y: -1.5}
+        - {x: 8, y: 3.5}
+        - {x: 7, y: 3.5}
+        - {x: 7, y: 5.5}
+        - {x: 6, y: 5.5}
+        - {x: 6, y: 6.5}
+        - {x: 4, y: 6.5}
+        - {x: 4, y: 7.5}
+        - {x: 0, y: 7.5}
+        - {x: 0, y: 6.5}
+        - {x: -2, y: 6.5}
+        - {x: -2, y: 5.5}
+        - {x: -3, y: 5.5}
+        - {x: -3, y: 2.5}
+        - {x: -4, y: 2.5}
+        - {x: -4, y: 1.5}
+        - {x: -5, y: 1.5}
+        - {x: -5, y: 0.5}
+        - {x: -6, y: 0.5}
+        - {x: -6, y: -0.5}
+        - {x: -8, y: -0.5}
+        - {x: -8, y: -1.5}
+        - {x: -9, y: -1.5}
+        - {x: -9, y: -0.5}
+        - {x: -10, y: -0.5}
+        - {x: -10, y: 0.5}
+        - {x: -12, y: 0.5}
+        - {x: -12, y: 10.5}
+        - {x: -13, y: 10.5}
+        - {x: -14, y: 10.5}
+        - {x: -14, y: 11.5}
+        - {x: -16, y: 11.5}
+        - {x: -16, y: 10.5}
+        - {x: -17, y: 10.5}
+        - {x: -17, y: -3.5}
+        - {x: -17, y: -3.5}
+        - {x: -16, y: -3.5}
+        - {x: -16, y: -4.5}
+        - {x: -15, y: -4.5}
+        - {x: -15, y: -5.5}
+        - {x: -14, y: -5.5}
+        - {x: -14, y: -6.5}
+        - {x: -13, y: -6.5}
+        - {x: -13.017616, y: -7.4823837}
+        - {x: -12, y: -7.5}
+        - {x: -12, y: -8.5}
+        - {x: -10, y: -8.5}
+        - {x: -10, y: -9.5}
+        - {x: -8, y: -9.5}
+        - {x: -8, y: -10.5}
+        - {x: -6, y: -10.5}
+        - {x: -6, y: -11.5}
+        - {x: 6, y: -11.5}
+      - - {x: -16, y: 11.5}
+        - {x: -16, y: 11.5}
+        - {x: -16, y: 11.5}
+        - {x: -16, y: 11.5}
+      - - {x: 13, y: 10.5}
+        - {x: 13, y: 10.5}
+        - {x: 13, y: 10.5}
+        - {x: 13, y: 10.5}
+      - - {x: -14, y: -5.5}
+        - {x: -14, y: -5.5}
+        - {x: -14, y: -5.5}
+        - {x: -14, y: -5.5}
+      tessellationDetail: 1
       bones: []
-      spriteID: cf6b9d5574361a240800000000000000
-      internalID: 4801227835787818748
+      spriteID: 3796ac0890d2abdd0800000000000000
+      internalID: -2469611926820591245
       vertices: []
       indices: 
       edges: []
@@ -140,7 +233,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: 16c682673a8fc2547a9dcdc7cbb70b3f
     internalID: 0
     vertices: []
     indices: 
@@ -150,7 +243,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      enemy1_0: 4801227835787818748
+      enemy_M_0: -2469611926820591245
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
