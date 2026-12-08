@@ -2,18 +2,16 @@ using UnityEngine;
 
 public class PlayerHealth : MonoBehaviour
 {
-    public int maxHealth = 100;
-    public int health;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        health = maxHealth;
+        StatsManager.Instance.currentHealth = StatsManager.Instance.maxHealth;
     }
 
-public void TakeDamage(int damage)
+    public void TakeDamage(int damage)
     {
-        health -= damage;
-        if (health <= 0)
+        StatsManager.Instance.currentHealth -= damage;
+        if (StatsManager.Instance.currentHealth <= 0)
         {
             Destroy(gameObject);
         }
