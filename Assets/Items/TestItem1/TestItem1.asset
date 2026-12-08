@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bd2bec453adaac846b5d8c8117b0da27, type: 3}
+  m_Name: TestItem1
+  m_EditorClassIdentifier: Assembly-CSharp::ItemSO
+  itemName: TestItem1
+  description: 
+  icon: {fileID: -6157151721061765284, guid: 3ad6188838617f24b9031275ee81684f, type: 3}
+  itemPrefab: {fileID: 5810785948603958296, guid: 0f3e42985bc31574caa5d48039047ef8, type: 3}
+  handItemPrefab: {fileID: 0}
+  maxStackSize: 5

@@ -3,28 +3,32 @@ using TMPro;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
-
-
 public class Slot : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
 {
     public bool hovering;
+
     private ItemSO heldItem;
     private int itemAmount;
+
     private Image iconImage;
     private TextMeshProUGUI amountText;
+
     private void Awake()
     {
         iconImage = transform.GetChild(0).GetComponent<Image>();
         amountText = transform.GetChild(1).GetComponent<TextMeshProUGUI>();
     }
+
     public ItemSO GetItem() 
     {
         return heldItem;
     }
+
     public int GetAmount()
     {
         return itemAmount;
     }
+
     public void SetItem(ItemSO item, int amount = 1)
     {
         heldItem = item;
@@ -32,8 +36,14 @@ public class Slot : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
 
         UpdateSlot();
     }
+
     public void UpdateSlot()
     {
+        if (iconImage == null)
+        {
+            iconImage = transform.GetChild(0).GetComponent<Image>();
+            amountText = transform.GetChild(1).GetComponent<TextMeshProUGUI>();
+        }
         if (heldItem != null)
         {
             iconImage.enabled = true;
@@ -46,12 +56,14 @@ public class Slot : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
             amountText.text = "";
         }
     }
+
     public int AddAmount(int amountToAdd)
     {
         itemAmount += amountToAdd;
         UpdateSlot();
         return itemAmount;
     }
+
     public int RemoveAmount(int amountToRemove)
     {
         itemAmount -= amountToRemove;
@@ -63,14 +75,17 @@ public class Slot : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
         {
             UpdateSlot();
         }
+
         return itemAmount;
     }
+
     public void ClearSlot()
     {
         heldItem = null;
         itemAmount = 0;
         UpdateSlot();
     }
+
     public bool HasItem()
     {
         return heldItem != null;

@@ -1,13 +1,26 @@
 using System.Collections.Generic;
 using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.EventSystems;
+using UnityEngine.InputSystem;
+using UnityEngine.tvOS;
 using UnityEngine.UI;
 
 public class Inventory : MonoBehaviour
 {
     public GameObject hotbarObj;
     public GameObject inventorySlotParent;
+    public GameObject container;
     public Image dragIcon;
+
+    public Transform playerPosition;
+    public float pickupRange = 2f;
+    public Color hoverColor = Color.yellow;
+
+    private Item hoveredItem;
+    private SpriteRenderer hoveredSpriteRenderer;
+    private Color originalSpriteColor;
+
     private List<Slot> inventorySlots = new List<Slot>();
     private List<Slot> hotbarSlots = new List<Slot>();
     private List<Slot> allSlots = new List<Slot>();
@@ -15,8 +28,8 @@ public class Inventory : MonoBehaviour
     private bool isDragging = false;
     private void Awake()
     {
-        inventorySlots.AddRange((IEnumerable<Slot>)inventorySlotParent.GetComponentInChildren<Slot>());
-        hotbarSlots.AddRange((IEnumerable<Slot>)hotbarObj.GetComponentInChildren<Slot>());
+        inventorySlots.AddRange(inventorySlotParent.GetComponentsInChildren<Slot>());
+        hotbarSlots.AddRange(hotbarObj.GetComponentsInChildren<Slot>());
         allSlots.AddRange(inventorySlots);
         allSlots.AddRange(hotbarSlots);
     }
@@ -24,6 +37,16 @@ public class Inventory : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        if (Keyboard.current != null && Keyboard.current.iKey.wasPressedThisFrame)
+        { 
+            // Debug.Log("Key pressed");
+            container.SetActive(!container.activeInHierarchy);
+        }
+        // Debug.Log(container.activeInHierarchy);
+
+        DetectHoveredItem();
+        PickupHoveredItem();
+
         StartDrag();
         UpdateDragItemPosition();
         EndDrag();
@@ -79,7 +102,7 @@ public class Inventory : MonoBehaviour
 
     private void StartDrag()
     {
-        if (Input.GetMouseButtonDown(0))
+        if (Mouse.current != null && Mouse.current.leftButton.wasPressedThisFrame)
         {
             Slot hovered = GetHoveredSlot();
 
@@ -98,7 +121,7 @@ public class Inventory : MonoBehaviour
 
     private void EndDrag()
     {
-        if(Input.GetMouseButtonUp(0) && isDragging)
+        if(Mouse.current.leftButton.wasReleasedThisFrame && isDragging)
         {
             Slot hovered = GetHoveredSlot();
             if (hovered != null)
@@ -171,7 +194,82 @@ public class Inventory : MonoBehaviour
     {
         if (isDragging)
         {
-            dragIcon.transform.position = Input.mousePosition;
+            dragIcon.transform.position = Mouse.current.position.ReadValue();
         }
+    }
+
+    private void DetectHoveredItem()
+    {
+        // removes the previous highlight
+        RestorePreviousHighlight();
+        hoveredItem = null;
+
+        // check camera and mouse
+        if (Camera.main == null || Mouse.current == null)
+            return;
+
+        // prevent interact with world objects through UI elements.
+        if (EventSystem.current != null && EventSystem.current.IsPointerOverGameObject())
+        {
+            Debug.Log("Pointer is over a UI game object.");
+            return;
+        }
+
+        // get mouse position
+        Vector2 mouseScreenPosition = Mouse.current.position.ReadValue();
+        float distanceFromCameraToItemPlane = Mathf.Abs(Camera.main.transform.position.z);
+        Vector3 screenPosition = new Vector3(
+            mouseScreenPosition.x,
+            mouseScreenPosition.y,
+            distanceFromCameraToItemPlane
+        );
+        Vector3 mouseWorldPosition = Camera.main.ScreenToWorldPoint(screenPosition);
+
+        // 2D items need a Collider2D (for example, BoxCollider2D or CircleCollider2D).
+        Collider2D hitCollider = Physics2D.OverlapPoint(mouseWorldPosition);
+        if (hitCollider == null)
+            return;
+
+        // GetComponentInParent also supports a collider placed on a child object.
+        Item item = hitCollider.GetComponentInParent<Item>();
+        if (item == null)
+            return;
+
+        hoveredItem = item;
+        hoveredSpriteRenderer = item.GetComponentInChildren<SpriteRenderer>();
+
+        if (hoveredSpriteRenderer != null)
+        {
+            originalSpriteColor = hoveredSpriteRenderer.color;
+            hoveredSpriteRenderer.color = hoverColor;
+        }
+    }
+
+    private void RestorePreviousHighlight()
+    {
+        if (hoveredSpriteRenderer != null)
+            hoveredSpriteRenderer.color = originalSpriteColor;
+
+        hoveredSpriteRenderer = null;
+    }
+
+    private void PickupHoveredItem()
+    {
+        if (hoveredItem == null || Mouse.current == null || !Mouse.current.leftButton.wasPressedThisFrame)
+            return;
+
+        if (playerPosition == null)
+        {
+            return;
+        }
+
+        float distanceToItem = Vector2.Distance(playerPosition.position, hoveredItem.transform.position);
+        if (distanceToItem > pickupRange)
+            return;
+
+        AddItem(hoveredItem.item, hoveredItem.amount);
+        Destroy(hoveredItem.gameObject);
+        hoveredItem = null;
+        hoveredSpriteRenderer = null;
     }
 }
