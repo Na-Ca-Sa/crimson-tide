@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: TestItem2
   m_EditorClassIdentifier: Assembly-CSharp::ItemSO
   itemName: TestItem2
-  description: 
+  description: Meo biet bay voi vu no dang sau
   icon: {fileID: -1330621349993832296, guid: b8a53b620b629bc44a2983ec8d1047bc, type: 3}
   itemPrefab: {fileID: 8354232720209541426, guid: e7b6d7f6470b96a44a6f610761255a0c, type: 3}
   handItemPrefab: {fileID: 0}

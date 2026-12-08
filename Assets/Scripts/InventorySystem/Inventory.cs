@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using TMPro;
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -20,6 +21,15 @@ public class Inventory : MonoBehaviour
     private Item hoveredItem;
     private SpriteRenderer hoveredSpriteRenderer;
     private Color originalSpriteColor;
+
+    private int equippedHotbarIndex = 0;
+    public float equippedOpacity = 0.9f;
+    public float normalOpacity = 0.5f;
+
+    public GameObject itemDescriptionParent;
+    public Image itemDescriptionImage;
+    public TextMeshProUGUI descriptionItemNameText;
+    public TextMeshProUGUI itemDescriptionText;
 
     private List<Slot> inventorySlots = new List<Slot>();
     private List<Slot> hotbarSlots = new List<Slot>();
@@ -50,6 +60,12 @@ public class Inventory : MonoBehaviour
         StartDrag();
         UpdateDragItemPosition();
         EndDrag();
+
+        HandleHotbarSelection();
+        HandleDropEquippedItem();
+        UpdateHotbarOpacity();
+
+        UpdateItemDescription();
     }
 
     public void AddItem(ItemSO itemToAdd, int amount)
@@ -271,5 +287,78 @@ public class Inventory : MonoBehaviour
         Destroy(hoveredItem.gameObject);
         hoveredItem = null;
         hoveredSpriteRenderer = null;
+    }
+
+    private void UpdateHotbarOpacity()
+    {
+        for (int i = 0; i < hotbarSlots.Count; i++)
+        {
+            Image icon = hotbarSlots[i].GetComponent<Image>();
+            if (icon != null)
+            {
+                icon.color = (i == equippedHotbarIndex) ? new Color(1, 1, 1, equippedOpacity) : new Color(1, 1, 1, normalOpacity);
+            }
+        }
+    }
+    
+    private void HandleHotbarSelection()
+    {
+        for (int i = 0; i < hotbarSlots.Count; i++)
+        {
+            if (Keyboard.current == null)
+                return;
+
+            Key targetKey = Key.Digit1 + i;
+            
+            if (Keyboard.current[targetKey].wasPressedThisFrame)
+            {
+                equippedHotbarIndex = i;
+                UpdateHotbarOpacity();
+            }
+        }
+    }
+
+    private void HandleDropEquippedItem()
+    {
+        if (Keyboard.current == null) return;
+        if (!Keyboard.current.qKey.wasPressedThisFrame) return;
+        
+        Slot equippedSlot = hotbarSlots[equippedHotbarIndex];
+
+        if(!equippedSlot.HasItem()) return;
+
+        ItemSO itemSO = equippedSlot.GetItem();
+        GameObject prefab = itemSO.itemPrefab;
+
+        if (prefab == null) return;
+
+        GameObject dropped = Instantiate(prefab, playerPosition.position, Quaternion.identity);
+
+        Item item = dropped.GetComponent<Item>();
+        item.item = itemSO;
+        item.amount = equippedSlot.GetAmount();
+
+        equippedSlot.ClearSlot();
+    }
+
+    private void UpdateItemDescription()
+    {
+        Slot hoveredSlot = GetHoveredSlot();
+        
+        if (hoveredSlot != null)
+        {
+            ItemSO hoveredItem = hoveredSlot.GetItem();
+
+            if (hoveredItem != null)
+            {
+                itemDescriptionParent.SetActive(true);
+                itemDescriptionImage.sprite = hoveredItem.icon;
+                descriptionItemNameText.text = hoveredItem.itemName;
+                itemDescriptionText.text = hoveredItem.description;
+                return;
+            }
+            itemDescriptionParent.SetActive(false);
+            
+        }
     }
 }

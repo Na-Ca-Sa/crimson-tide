@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: TestItem1
   m_EditorClassIdentifier: Assembly-CSharp::ItemSO
   itemName: TestItem1
-  description: 
+  description: 'Meo beo '
   icon: {fileID: -6157151721061765284, guid: 3ad6188838617f24b9031275ee81684f, type: 3}
   itemPrefab: {fileID: 5810785948603958296, guid: 0f3e42985bc31574caa5d48039047ef8, type: 3}
   handItemPrefab: {fileID: 0}
