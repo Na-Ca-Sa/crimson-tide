@@ -1,3 +1,5 @@
+>AI tools were utilized during the development of this project.
+
 ## Contribution Workflow
 
 ### 1. Fork & Clone the Repository
