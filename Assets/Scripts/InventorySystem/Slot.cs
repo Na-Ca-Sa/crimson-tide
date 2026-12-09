@@ -48,6 +48,7 @@ public class Slot : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
         {
             iconImage.enabled = true;
             iconImage.sprite = heldItem.icon;
+            iconImage.preserveAspect = true; // keep the aspect ratio of the icon image
             amountText.text = itemAmount.ToString();
         }
         else
