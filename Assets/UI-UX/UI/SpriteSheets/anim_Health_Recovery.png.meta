@@ -1,0 +1,509 @@
+fileFormatVersion: 2
+guid: 00495ba3fe492f74cbf959cae69c202c
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 2606950566850282597
+    second: anim_Health_Recovery_0
+  - first:
+      213: 9032518819588792417
+    second: anim_Health_Recovery_1
+  - first:
+      213: -3715348963987720859
+    second: anim_Health_Recovery_2
+  - first:
+      213: 4559132027300344539
+    second: anim_Health_Recovery_3
+  - first:
+      213: -2984898540248036954
+    second: anim_Health_Recovery_4
+  - first:
+      213: -7543240521058861415
+    second: anim_Health_Recovery_5
+  - first:
+      213: -1419698466173004278
+    second: anim_Health_Recovery_6
+  - first:
+      213: -4510929640182131049
+    second: anim_Health_Recovery_7
+  - first:
+      213: -8400169563438347725
+    second: anim_Health_Recovery_8
+  - first:
+      213: 6447474353651067233
+    second: anim_Health_Recovery_9
+  - first:
+      213: -3833468551360667344
+    second: anim_Health_Recovery_10
+  - first:
+      213: 6775864425994100092
+    second: anim_Health_Recovery_11
+  - first:
+      213: -4584491774713243060
+    second: anim_Health_Recovery_12
+  - first:
+      213: 5027058345774003112
+    second: anim_Health_Recovery_13
+  - first:
+      213: -7693623612161967529
+    second: anim_Health_Recovery_14
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 48
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 8192
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: anim_Health_Recovery_0
+      rect:
+        serializedVersion: 2
+        x: 50
+        y: 47
+        width: 128
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5644d147abfbd2420800000000000000
+      internalID: 2606950566850282597
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: anim_Health_Recovery_1
+      rect:
+        serializedVersion: 2
+        x: 485
+        y: 47
+        width: 128
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 160ee949204f95d70800000000000000
+      internalID: 9032518819588792417
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: anim_Health_Recovery_2
+      rect:
+        serializedVersion: 2
+        x: 920
+        y: 47
+        width: 110
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 56575e05dcd607cc0800000000000000
+      internalID: -3715348963987720859
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: anim_Health_Recovery_3
+      rect:
+        serializedVersion: 2
+        x: 1355
+        y: 47
+        width: 110
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bd2f75b6c6a454f30800000000000000
+      internalID: 4559132027300344539
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: anim_Health_Recovery_4
+      rect:
+        serializedVersion: 2
+        x: 1790
+        y: 47
+        width: 110
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6a90fe1a7928396d0800000000000000
+      internalID: -2984898540248036954
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: anim_Health_Recovery_5
+      rect:
+        serializedVersion: 2
+        x: 5
+        y: 8
+        width: 35
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 99e34fe36b6015790800000000000000
+      internalID: -7543240521058861415
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: anim_Health_Recovery_6
+      rect:
+        serializedVersion: 2
+        x: 50
+        y: 5
+        width: 386
+        height: 38
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a06579354c73c4ce0800000000000000
+      internalID: -1419698466173004278
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: anim_Health_Recovery_7
+      rect:
+        serializedVersion: 2
+        x: 440
+        y: 8
+        width: 35
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 796d9266465f561c0800000000000000
+      internalID: -4510929640182131049
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: anim_Health_Recovery_8
+      rect:
+        serializedVersion: 2
+        x: 485
+        y: 5
+        width: 386
+        height: 38
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 33a853eb94a9c6b80800000000000000
+      internalID: -8400169563438347725
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: anim_Health_Recovery_9
+      rect:
+        serializedVersion: 2
+        x: 875
+        y: 8
+        width: 35
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 16920d3b3c70a7950800000000000000
+      internalID: 6447474353651067233
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: anim_Health_Recovery_10
+      rect:
+        serializedVersion: 2
+        x: 920
+        y: 5
+        width: 386
+        height: 38
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0312482c9a8cccac0800000000000000
+      internalID: -3833468551360667344
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: anim_Health_Recovery_11
+      rect:
+        serializedVersion: 2
+        x: 1310
+        y: 8
+        width: 35
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c7d959d9bc4b80e50800000000000000
+      internalID: 6775864425994100092
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: anim_Health_Recovery_12
+      rect:
+        serializedVersion: 2
+        x: 1355
+        y: 5
+        width: 386
+        height: 38
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c4a5484450d9060c0800000000000000
+      internalID: -4584491774713243060
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: anim_Health_Recovery_13
+      rect:
+        serializedVersion: 2
+        x: 1745
+        y: 8
+        width: 35
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8a3b5055ee2b3c540800000000000000
+      internalID: 5027058345774003112
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: anim_Health_Recovery_14
+      rect:
+        serializedVersion: 2
+        x: 1790
+        y: 5
+        width: 386
+        height: 38
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 75a37895612ca3590800000000000000
+      internalID: -7693623612161967529
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      anim_Health_Recovery_0: 2606950566850282597
+      anim_Health_Recovery_1: 9032518819588792417
+      anim_Health_Recovery_10: -3833468551360667344
+      anim_Health_Recovery_11: 6775864425994100092
+      anim_Health_Recovery_12: -4584491774713243060
+      anim_Health_Recovery_13: 5027058345774003112
+      anim_Health_Recovery_14: -7693623612161967529
+      anim_Health_Recovery_2: -3715348963987720859
+      anim_Health_Recovery_3: 4559132027300344539
+      anim_Health_Recovery_4: -2984898540248036954
+      anim_Health_Recovery_5: -7543240521058861415
+      anim_Health_Recovery_6: -1419698466173004278
+      anim_Health_Recovery_7: -4510929640182131049
+      anim_Health_Recovery_8: -8400169563438347725
+      anim_Health_Recovery_9: 6447474353651067233
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

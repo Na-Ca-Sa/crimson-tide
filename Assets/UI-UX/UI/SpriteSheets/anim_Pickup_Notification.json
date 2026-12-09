@@ -1,0 +1,201 @@
+{
+ "frames": [
+  {
+   "filename": "anim_Pickup_Notification_00",
+   "frame": {
+    "x": 6,
+    "y": 6,
+    "w": 288,
+    "h": 84
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 288,
+    "h": 84
+   },
+   "sourceSize": {
+    "w": 288,
+    "h": 84
+   },
+   "duration": 80
+  },
+  {
+   "filename": "anim_Pickup_Notification_01",
+   "frame": {
+    "x": 300,
+    "y": 6,
+    "w": 288,
+    "h": 84
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 288,
+    "h": 84
+   },
+   "sourceSize": {
+    "w": 288,
+    "h": 84
+   },
+   "duration": 80
+  },
+  {
+   "filename": "anim_Pickup_Notification_02",
+   "frame": {
+    "x": 594,
+    "y": 6,
+    "w": 288,
+    "h": 84
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 288,
+    "h": 84
+   },
+   "sourceSize": {
+    "w": 288,
+    "h": 84
+   },
+   "duration": 100
+  },
+  {
+   "filename": "anim_Pickup_Notification_03",
+   "frame": {
+    "x": 888,
+    "y": 6,
+    "w": 288,
+    "h": 84
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 288,
+    "h": 84
+   },
+   "sourceSize": {
+    "w": 288,
+    "h": 84
+   },
+   "duration": 100
+  },
+  {
+   "filename": "anim_Pickup_Notification_04",
+   "frame": {
+    "x": 1182,
+    "y": 6,
+    "w": 288,
+    "h": 84
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 288,
+    "h": 84
+   },
+   "sourceSize": {
+    "w": 288,
+    "h": 84
+   },
+   "duration": 500
+  },
+  {
+   "filename": "anim_Pickup_Notification_05",
+   "frame": {
+    "x": 1476,
+    "y": 6,
+    "w": 288,
+    "h": 84
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 288,
+    "h": 84
+   },
+   "sourceSize": {
+    "w": 288,
+    "h": 84
+   },
+   "duration": 420
+  },
+  {
+   "filename": "anim_Pickup_Notification_06",
+   "frame": {
+    "x": 1770,
+    "y": 6,
+    "w": 288,
+    "h": 84
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 288,
+    "h": 84
+   },
+   "sourceSize": {
+    "w": 288,
+    "h": 84
+   },
+   "duration": 120
+  },
+  {
+   "filename": "anim_Pickup_Notification_07",
+   "frame": {
+    "x": 2064,
+    "y": 6,
+    "w": 288,
+    "h": 84
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 288,
+    "h": 84
+   },
+   "sourceSize": {
+    "w": 288,
+    "h": 84
+   },
+   "duration": 100
+  }
+ ],
+ "meta": {
+  "image": "anim_Pickup_Notification.png",
+  "size": {
+   "w": 2358,
+   "h": 96
+  },
+  "scale": "1",
+  "frameTags": [
+   {
+    "name": "Pickup_Notification",
+    "from": 0,
+    "to": 7,
+    "direction": "forward",
+    "repeat": 1
+   }
+  ],
+  "screenOffset1920x1080": {
+   "x": 816,
+   "y": 894
+  }
+ }
+}

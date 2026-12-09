@@ -1,0 +1,157 @@
+{
+ "frames": [
+  {
+   "filename": "anim_Item_Pickup_00",
+   "frame": {
+    "x": 6,
+    "y": 6,
+    "w": 375,
+    "h": 429
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 375,
+    "h": 429
+   },
+   "sourceSize": {
+    "w": 375,
+    "h": 429
+   },
+   "duration": 80
+  },
+  {
+   "filename": "anim_Item_Pickup_01",
+   "frame": {
+    "x": 387,
+    "y": 6,
+    "w": 375,
+    "h": 429
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 375,
+    "h": 429
+   },
+   "sourceSize": {
+    "w": 375,
+    "h": 429
+   },
+   "duration": 80
+  },
+  {
+   "filename": "anim_Item_Pickup_02",
+   "frame": {
+    "x": 768,
+    "y": 6,
+    "w": 375,
+    "h": 429
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 375,
+    "h": 429
+   },
+   "sourceSize": {
+    "w": 375,
+    "h": 429
+   },
+   "duration": 80
+  },
+  {
+   "filename": "anim_Item_Pickup_03",
+   "frame": {
+    "x": 1149,
+    "y": 6,
+    "w": 375,
+    "h": 429
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 375,
+    "h": 429
+   },
+   "sourceSize": {
+    "w": 375,
+    "h": 429
+   },
+   "duration": 80
+  },
+  {
+   "filename": "anim_Item_Pickup_04",
+   "frame": {
+    "x": 1530,
+    "y": 6,
+    "w": 375,
+    "h": 429
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 375,
+    "h": 429
+   },
+   "sourceSize": {
+    "w": 375,
+    "h": 429
+   },
+   "duration": 80
+  },
+  {
+   "filename": "anim_Item_Pickup_05",
+   "frame": {
+    "x": 1911,
+    "y": 6,
+    "w": 375,
+    "h": 429
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 375,
+    "h": 429
+   },
+   "sourceSize": {
+    "w": 375,
+    "h": 429
+   },
+   "duration": 400
+  }
+ ],
+ "meta": {
+  "image": "anim_Item_Pickup.png",
+  "size": {
+   "w": 2292,
+   "h": 441
+  },
+  "scale": "1",
+  "frameTags": [
+   {
+    "name": "Item_Pickup",
+    "from": 0,
+    "to": 5,
+    "direction": "forward",
+    "repeat": 1
+   }
+  ],
+  "screenOffset1920x1080": {
+   "x": 903,
+   "y": 627
+  }
+ }
+}

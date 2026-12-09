@@ -1,0 +1,113 @@
+{
+ "frames": [
+  {
+   "filename": "anim_Inventory_To_Craft_00",
+   "frame": {
+    "x": 6,
+    "y": 6,
+    "w": 960,
+    "h": 852
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 960,
+    "h": 852
+   },
+   "sourceSize": {
+    "w": 960,
+    "h": 852
+   },
+   "duration": 80
+  },
+  {
+   "filename": "anim_Inventory_To_Craft_01",
+   "frame": {
+    "x": 972,
+    "y": 6,
+    "w": 960,
+    "h": 852
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 960,
+    "h": 852
+   },
+   "sourceSize": {
+    "w": 960,
+    "h": 852
+   },
+   "duration": 60
+  },
+  {
+   "filename": "anim_Inventory_To_Craft_02",
+   "frame": {
+    "x": 1938,
+    "y": 6,
+    "w": 960,
+    "h": 852
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 960,
+    "h": 852
+   },
+   "sourceSize": {
+    "w": 960,
+    "h": 852
+   },
+   "duration": 60
+  },
+  {
+   "filename": "anim_Inventory_To_Craft_03",
+   "frame": {
+    "x": 2904,
+    "y": 6,
+    "w": 960,
+    "h": 852
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 960,
+    "h": 852
+   },
+   "sourceSize": {
+    "w": 960,
+    "h": 852
+   },
+   "duration": 160
+  }
+ ],
+ "meta": {
+  "image": "anim_Inventory_To_Craft.png",
+  "size": {
+   "w": 3870,
+   "h": 864
+  },
+  "scale": "1",
+  "frameTags": [
+   {
+    "name": "Inventory_To_Craft",
+    "from": 0,
+    "to": 3,
+    "direction": "forward",
+    "repeat": 1
+   }
+  ],
+  "screenOffset1920x1080": {
+   "x": 960,
+   "y": 120
+  }
+ }
+}
