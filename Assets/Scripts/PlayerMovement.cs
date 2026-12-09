@@ -4,8 +4,6 @@ using UnityEngine.InputSystem;
 [RequireComponent(typeof(Rigidbody2D))]
 public sealed class Player : MonoBehaviour
 {
-    [SerializeField, Min(0f)] private float moveSpeed = 10f;
-
     private Rigidbody2D rb;
     private Vector2 moveInput;
 
@@ -14,6 +12,10 @@ public sealed class Player : MonoBehaviour
         rb = GetComponent<Rigidbody2D>();
     }
 
+    private void Start()
+    {
+    
+    }
     // Read input every rendered frame so short key presses are not missed.
     private void Update()
     {
@@ -38,9 +40,9 @@ public sealed class Player : MonoBehaviour
     }
 
     // Apply Rigidbody2D movement on the physics timestep.
-    private void FixedUpdate()
+    private void LateUpdate()
     {
-        rb.linearVelocity = moveInput * moveSpeed;
+        rb.linearVelocity = moveInput * StatsManager.Instance.moveSpeed;
     }
 
     private void OnDisable()

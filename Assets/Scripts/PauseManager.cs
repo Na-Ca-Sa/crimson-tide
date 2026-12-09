@@ -6,7 +6,8 @@ using UnityEngine.SceneManagement;
 public class PauseMenu : MonoBehaviour
 {
     [Header("Pause UI")]
-    [SerializeField] private GameObject container;
+    [SerializeField] private GameObject pauseContainer;
+    [SerializeField] private GameObject inventoryContainer;
 
     [Header("Scene Settings")]
     [SerializeField] private string mainMenuScene = "MainMenu";
@@ -20,7 +21,7 @@ public class PauseMenu : MonoBehaviour
 
     private void Awake()
     {
-        if (container == null)
+        if (pauseContainer == null)
         {
             Debug.LogError("Pause Menu Container is not assigned!", this);
             enabled = false;
@@ -29,7 +30,7 @@ public class PauseMenu : MonoBehaviour
 
         Time.timeScale = 1f;
         isPaused = false;
-        container.SetActive(false);
+        pauseContainer.SetActive(false);
     }
 
     private void Update()
@@ -67,7 +68,8 @@ public class PauseMenu : MonoBehaviour
         isPaused = true;
         Time.timeScale = 0f;
 
-        container.SetActive(true);
+        inventoryContainer.SetActive(false);
+        pauseContainer.SetActive(true);
     }
 
     public void Resume()
@@ -80,7 +82,7 @@ public class PauseMenu : MonoBehaviour
             ? previousTimeScale
             : 1f;
 
-        container.SetActive(false);
+        pauseContainer.SetActive(false);
 
         // Restore mouse position
         if (hasSavedMousePosition && Mouse.current != null)

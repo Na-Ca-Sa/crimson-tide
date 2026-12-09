@@ -60,6 +60,7 @@ public class Inventory : MonoBehaviour
     void Start()
     {
         container.SetActive(false);
+        itemDescriptionParent.SetActive(false);
     }
 
     // Update is called once per frame
@@ -398,9 +399,9 @@ public class Inventory : MonoBehaviour
                 itemDescriptionText.text = hoveredItem.description;
                 return;
             }
-            itemDescriptionParent.SetActive(false);
-            
+            itemDescriptionParent.SetActive(false); 
         }
+        itemDescriptionParent.SetActive(false);
     }
 
     public void ConsumeEquippedItem(int amount = 1)
