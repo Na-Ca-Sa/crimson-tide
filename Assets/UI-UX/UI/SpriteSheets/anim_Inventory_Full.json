@@ -1,0 +1,201 @@
+{
+ "frames": [
+  {
+   "filename": "anim_Inventory_Full_00",
+   "frame": {
+    "x": 6,
+    "y": 6,
+    "w": 354,
+    "h": 84
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 354,
+    "h": 84
+   },
+   "sourceSize": {
+    "w": 354,
+    "h": 84
+   },
+   "duration": 80
+  },
+  {
+   "filename": "anim_Inventory_Full_01",
+   "frame": {
+    "x": 366,
+    "y": 6,
+    "w": 354,
+    "h": 84
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 354,
+    "h": 84
+   },
+   "sourceSize": {
+    "w": 354,
+    "h": 84
+   },
+   "duration": 80
+  },
+  {
+   "filename": "anim_Inventory_Full_02",
+   "frame": {
+    "x": 726,
+    "y": 6,
+    "w": 354,
+    "h": 84
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 354,
+    "h": 84
+   },
+   "sourceSize": {
+    "w": 354,
+    "h": 84
+   },
+   "duration": 100
+  },
+  {
+   "filename": "anim_Inventory_Full_03",
+   "frame": {
+    "x": 1086,
+    "y": 6,
+    "w": 354,
+    "h": 84
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 354,
+    "h": 84
+   },
+   "sourceSize": {
+    "w": 354,
+    "h": 84
+   },
+   "duration": 100
+  },
+  {
+   "filename": "anim_Inventory_Full_04",
+   "frame": {
+    "x": 1446,
+    "y": 6,
+    "w": 354,
+    "h": 84
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 354,
+    "h": 84
+   },
+   "sourceSize": {
+    "w": 354,
+    "h": 84
+   },
+   "duration": 500
+  },
+  {
+   "filename": "anim_Inventory_Full_05",
+   "frame": {
+    "x": 1806,
+    "y": 6,
+    "w": 354,
+    "h": 84
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 354,
+    "h": 84
+   },
+   "sourceSize": {
+    "w": 354,
+    "h": 84
+   },
+   "duration": 420
+  },
+  {
+   "filename": "anim_Inventory_Full_06",
+   "frame": {
+    "x": 2166,
+    "y": 6,
+    "w": 354,
+    "h": 84
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 354,
+    "h": 84
+   },
+   "sourceSize": {
+    "w": 354,
+    "h": 84
+   },
+   "duration": 120
+  },
+  {
+   "filename": "anim_Inventory_Full_07",
+   "frame": {
+    "x": 2526,
+    "y": 6,
+    "w": 354,
+    "h": 84
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 354,
+    "h": 84
+   },
+   "sourceSize": {
+    "w": 354,
+    "h": 84
+   },
+   "duration": 100
+  }
+ ],
+ "meta": {
+  "image": "anim_Inventory_Full.png",
+  "size": {
+   "w": 2886,
+   "h": 96
+  },
+  "scale": "1",
+  "frameTags": [
+   {
+    "name": "Inventory_Full",
+    "from": 0,
+    "to": 7,
+    "direction": "forward",
+    "repeat": 1
+   }
+  ],
+  "screenOffset1920x1080": {
+   "x": 783,
+   "y": 894
+  }
+ }
+}

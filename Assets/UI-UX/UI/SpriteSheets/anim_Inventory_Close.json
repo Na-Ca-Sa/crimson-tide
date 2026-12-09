@@ -1,0 +1,135 @@
+{
+ "frames": [
+  {
+   "filename": "anim_Inventory_Close_00",
+   "frame": {
+    "x": 6,
+    "y": 6,
+    "w": 960,
+    "h": 852
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 960,
+    "h": 852
+   },
+   "sourceSize": {
+    "w": 960,
+    "h": 852
+   },
+   "duration": 50
+  },
+  {
+   "filename": "anim_Inventory_Close_01",
+   "frame": {
+    "x": 972,
+    "y": 6,
+    "w": 960,
+    "h": 852
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 960,
+    "h": 852
+   },
+   "sourceSize": {
+    "w": 960,
+    "h": 852
+   },
+   "duration": 50
+  },
+  {
+   "filename": "anim_Inventory_Close_02",
+   "frame": {
+    "x": 1938,
+    "y": 6,
+    "w": 960,
+    "h": 852
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 960,
+    "h": 852
+   },
+   "sourceSize": {
+    "w": 960,
+    "h": 852
+   },
+   "duration": 50
+  },
+  {
+   "filename": "anim_Inventory_Close_03",
+   "frame": {
+    "x": 2904,
+    "y": 6,
+    "w": 960,
+    "h": 852
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 960,
+    "h": 852
+   },
+   "sourceSize": {
+    "w": 960,
+    "h": 852
+   },
+   "duration": 50
+  },
+  {
+   "filename": "anim_Inventory_Close_04",
+   "frame": {
+    "x": 3870,
+    "y": 6,
+    "w": 960,
+    "h": 852
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 960,
+    "h": 852
+   },
+   "sourceSize": {
+    "w": 960,
+    "h": 852
+   },
+   "duration": 50
+  }
+ ],
+ "meta": {
+  "image": "anim_Inventory_Close.png",
+  "size": {
+   "w": 4836,
+   "h": 864
+  },
+  "scale": "1",
+  "frameTags": [
+   {
+    "name": "Inventory_Close",
+    "from": 0,
+    "to": 4,
+    "direction": "forward",
+    "repeat": 1
+   }
+  ],
+  "screenOffset1920x1080": {
+   "x": 960,
+   "y": 120
+  }
+ }
+}

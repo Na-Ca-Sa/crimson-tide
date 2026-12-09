@@ -1,0 +1,353 @@
+fileFormatVersion: 2
+guid: e8e14f0629caddf429bfcffcfc7ccc17
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 3078593820860243491
+    second: anim_QuickSlot_Cooldown_0
+  - first:
+      213: -6271572685676170211
+    second: anim_QuickSlot_Cooldown_1
+  - first:
+      213: 8917745226526575700
+    second: anim_QuickSlot_Cooldown_2
+  - first:
+      213: 8142134260842564029
+    second: anim_QuickSlot_Cooldown_3
+  - first:
+      213: 7624103396366331306
+    second: anim_QuickSlot_Cooldown_4
+  - first:
+      213: 733185920660399865
+    second: anim_QuickSlot_Cooldown_5
+  - first:
+      213: 399547188238648802
+    second: anim_QuickSlot_Cooldown_6
+  - first:
+      213: -8225523719664520692
+    second: anim_QuickSlot_Cooldown_7
+  - first:
+      213: -8302042729327334905
+    second: anim_QuickSlot_Cooldown_8
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 48
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 8192
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: anim_QuickSlot_Cooldown_0
+      rect:
+        serializedVersion: 2
+        x: 5
+        y: 5
+        width: 74
+        height: 74
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 32e561cd4cc59ba20800000000000000
+      internalID: 3078593820860243491
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: anim_QuickSlot_Cooldown_1
+      rect:
+        serializedVersion: 2
+        x: 83
+        y: 5
+        width: 74
+        height: 74
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d14ba3fded5e6f8a0800000000000000
+      internalID: -6271572685676170211
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: anim_QuickSlot_Cooldown_2
+      rect:
+        serializedVersion: 2
+        x: 161
+        y: 5
+        width: 74
+        height: 74
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 45c4d88090232cb70800000000000000
+      internalID: 8917745226526575700
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: anim_QuickSlot_Cooldown_3
+      rect:
+        serializedVersion: 2
+        x: 239
+        y: 5
+        width: 74
+        height: 74
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: db90f0ba8fbaef070800000000000000
+      internalID: 8142134260842564029
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: anim_QuickSlot_Cooldown_4
+      rect:
+        serializedVersion: 2
+        x: 317
+        y: 5
+        width: 74
+        height: 74
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aada34f05a14ec960800000000000000
+      internalID: 7624103396366331306
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: anim_QuickSlot_Cooldown_5
+      rect:
+        serializedVersion: 2
+        x: 395
+        y: 5
+        width: 74
+        height: 74
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9f6e743d5bccc2a00800000000000000
+      internalID: 733185920660399865
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: anim_QuickSlot_Cooldown_6
+      rect:
+        serializedVersion: 2
+        x: 473
+        y: 5
+        width: 74
+        height: 74
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2e588f10d0a7b8500800000000000000
+      internalID: 399547188238648802
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: anim_QuickSlot_Cooldown_7
+      rect:
+        serializedVersion: 2
+        x: 551
+        y: 5
+        width: 74
+        height: 74
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c02b8d5f1c119dd80800000000000000
+      internalID: -8225523719664520692
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: anim_QuickSlot_Cooldown_8
+      rect:
+        serializedVersion: 2
+        x: 629
+        y: 5
+        width: 74
+        height: 74
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 70a6450bf1839cc80800000000000000
+      internalID: -8302042729327334905
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      anim_QuickSlot_Cooldown_0: 3078593820860243491
+      anim_QuickSlot_Cooldown_1: -6271572685676170211
+      anim_QuickSlot_Cooldown_2: 8917745226526575700
+      anim_QuickSlot_Cooldown_3: 8142134260842564029
+      anim_QuickSlot_Cooldown_4: 7624103396366331306
+      anim_QuickSlot_Cooldown_5: 733185920660399865
+      anim_QuickSlot_Cooldown_6: 399547188238648802
+      anim_QuickSlot_Cooldown_7: -8225523719664520692
+      anim_QuickSlot_Cooldown_8: -8302042729327334905
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

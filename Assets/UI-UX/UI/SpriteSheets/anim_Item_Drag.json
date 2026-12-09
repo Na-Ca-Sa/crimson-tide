@@ -1,0 +1,135 @@
+{
+ "frames": [
+  {
+   "filename": "anim_Item_Drag_00",
+   "frame": {
+    "x": 6,
+    "y": 6,
+    "w": 960,
+    "h": 852
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 960,
+    "h": 852
+   },
+   "sourceSize": {
+    "w": 960,
+    "h": 852
+   },
+   "duration": 130
+  },
+  {
+   "filename": "anim_Item_Drag_01",
+   "frame": {
+    "x": 972,
+    "y": 6,
+    "w": 960,
+    "h": 852
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 960,
+    "h": 852
+   },
+   "sourceSize": {
+    "w": 960,
+    "h": 852
+   },
+   "duration": 130
+  },
+  {
+   "filename": "anim_Item_Drag_02",
+   "frame": {
+    "x": 1938,
+    "y": 6,
+    "w": 960,
+    "h": 852
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 960,
+    "h": 852
+   },
+   "sourceSize": {
+    "w": 960,
+    "h": 852
+   },
+   "duration": 130
+  },
+  {
+   "filename": "anim_Item_Drag_03",
+   "frame": {
+    "x": 2904,
+    "y": 6,
+    "w": 960,
+    "h": 852
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 960,
+    "h": 852
+   },
+   "sourceSize": {
+    "w": 960,
+    "h": 852
+   },
+   "duration": 130
+  },
+  {
+   "filename": "anim_Item_Drag_04",
+   "frame": {
+    "x": 3870,
+    "y": 6,
+    "w": 960,
+    "h": 852
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 960,
+    "h": 852
+   },
+   "sourceSize": {
+    "w": 960,
+    "h": 852
+   },
+   "duration": 130
+  }
+ ],
+ "meta": {
+  "image": "anim_Item_Drag.png",
+  "size": {
+   "w": 4836,
+   "h": 864
+  },
+  "scale": "1",
+  "frameTags": [
+   {
+    "name": "Item_Drag",
+    "from": 0,
+    "to": 4,
+    "direction": "forward",
+    "repeat": 0
+   }
+  ],
+  "screenOffset1920x1080": {
+   "x": 960,
+   "y": 120
+  }
+ }
+}

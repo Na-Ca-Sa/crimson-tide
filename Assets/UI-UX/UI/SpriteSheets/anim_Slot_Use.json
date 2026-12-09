@@ -1,0 +1,113 @@
+{
+ "frames": [
+  {
+   "filename": "anim_Slot_Use_00",
+   "frame": {
+    "x": 6,
+    "y": 6,
+    "w": 72,
+    "h": 72
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 72,
+    "h": 72
+   },
+   "sourceSize": {
+    "w": 72,
+    "h": 72
+   },
+   "duration": 100
+  },
+  {
+   "filename": "anim_Slot_Use_01",
+   "frame": {
+    "x": 84,
+    "y": 6,
+    "w": 72,
+    "h": 72
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 72,
+    "h": 72
+   },
+   "sourceSize": {
+    "w": 72,
+    "h": 72
+   },
+   "duration": 80
+  },
+  {
+   "filename": "anim_Slot_Use_02",
+   "frame": {
+    "x": 162,
+    "y": 6,
+    "w": 72,
+    "h": 72
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 72,
+    "h": 72
+   },
+   "sourceSize": {
+    "w": 72,
+    "h": 72
+   },
+   "duration": 80
+  },
+  {
+   "filename": "anim_Slot_Use_03",
+   "frame": {
+    "x": 240,
+    "y": 6,
+    "w": 72,
+    "h": 72
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 72,
+    "h": 72
+   },
+   "sourceSize": {
+    "w": 72,
+    "h": 72
+   },
+   "duration": 200
+  }
+ ],
+ "meta": {
+  "image": "anim_Slot_Use.png",
+  "size": {
+   "w": 318,
+   "h": 84
+  },
+  "scale": "1",
+  "frameTags": [
+   {
+    "name": "Slot_Use",
+    "from": 0,
+    "to": 3,
+    "direction": "forward",
+    "repeat": 1
+   }
+  ],
+  "screenOffset1920x1080": {
+   "x": 639,
+   "y": 984
+  }
+ }
+}

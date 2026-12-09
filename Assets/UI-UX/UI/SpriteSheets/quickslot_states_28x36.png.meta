@@ -1,0 +1,1263 @@
+fileFormatVersion: 2
+guid: 031cfd431973d2243bffe2f00324e04d
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -6880886209827285185
+    second: quickslot_states_28x36_0
+  - first:
+      213: 1252799824620549723
+    second: quickslot_states_28x36_1
+  - first:
+      213: 7410216438277884819
+    second: quickslot_states_28x36_2
+  - first:
+      213: -1897009170972500623
+    second: quickslot_states_28x36_3
+  - first:
+      213: -6274848456549463483
+    second: quickslot_states_28x36_4
+  - first:
+      213: -329606556405078764
+    second: quickslot_states_28x36_5
+  - first:
+      213: 7124369401206316845
+    second: quickslot_states_28x36_6
+  - first:
+      213: -633655373700759887
+    second: quickslot_states_28x36_7
+  - first:
+      213: 8529614841107036749
+    second: quickslot_states_28x36_8
+  - first:
+      213: -8056221612498824186
+    second: quickslot_states_28x36_9
+  - first:
+      213: -7941276721058971965
+    second: quickslot_states_28x36_10
+  - first:
+      213: -7204261683624396461
+    second: quickslot_states_28x36_11
+  - first:
+      213: 6861166667455116548
+    second: quickslot_states_28x36_12
+  - first:
+      213: 5217987824670650547
+    second: quickslot_states_28x36_13
+  - first:
+      213: -2418712143608680133
+    second: quickslot_states_28x36_14
+  - first:
+      213: -259683931801928669
+    second: quickslot_states_28x36_15
+  - first:
+      213: 4216714301454691051
+    second: quickslot_states_28x36_16
+  - first:
+      213: -7900790715982936560
+    second: quickslot_states_28x36_17
+  - first:
+      213: -5507635396390381782
+    second: quickslot_states_28x36_18
+  - first:
+      213: 4018736758058974069
+    second: quickslot_states_28x36_19
+  - first:
+      213: 9000504110442944447
+    second: quickslot_states_28x36_20
+  - first:
+      213: 7642819948549481097
+    second: quickslot_states_28x36_21
+  - first:
+      213: 3531068934024639880
+    second: quickslot_states_28x36_22
+  - first:
+      213: 635460874053211246
+    second: quickslot_states_28x36_23
+  - first:
+      213: 549477060006941870
+    second: quickslot_states_28x36_24
+  - first:
+      213: -195408265517354142
+    second: quickslot_states_28x36_25
+  - first:
+      213: -7388488608840533155
+    second: quickslot_states_28x36_26
+  - first:
+      213: -3279091785658584389
+    second: quickslot_states_28x36_27
+  - first:
+      213: 77019439050670656
+    second: quickslot_states_28x36_28
+  - first:
+      213: 640852125417925919
+    second: quickslot_states_28x36_29
+  - first:
+      213: -844490997180891519
+    second: quickslot_states_28x36_30
+  - first:
+      213: -7410896212289723716
+    second: quickslot_states_28x36_31
+  - first:
+      213: 4166676523607182757
+    second: quickslot_states_28x36_32
+  - first:
+      213: -1249685955366988822
+    second: quickslot_states_28x36_33
+  - first:
+      213: 5700150357345264165
+    second: quickslot_states_28x36_34
+  - first:
+      213: -1018630373532975689
+    second: quickslot_states_28x36_35
+  - first:
+      213: 5394992506905975187
+    second: quickslot_states_28x36_36
+  - first:
+      213: 1202232386815615331
+    second: quickslot_states_28x36_37
+  - first:
+      213: 8728606590931758213
+    second: quickslot_states_28x36_38
+  - first:
+      213: -2726887034243601230
+    second: quickslot_states_28x36_39
+  - first:
+      213: 3988320327517465295
+    second: quickslot_states_28x36_40
+  - first:
+      213: -6720974003695525230
+    second: quickslot_states_28x36_41
+  - first:
+      213: -6910451315685860273
+    second: quickslot_states_28x36_42
+  - first:
+      213: 7409807028897322092
+    second: quickslot_states_28x36_43
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 48
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 8192
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: quickslot_states_28x36_0
+      rect:
+        serializedVersion: 2
+        x: 731
+        y: 92
+        width: 77
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f375c5bd27e2280a0800000000000000
+      internalID: -6880886209827285185
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: quickslot_states_28x36_1
+      rect:
+        serializedVersion: 2
+        x: 1181
+        y: 92
+        width: 77
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b56fd298dc6d26110800000000000000
+      internalID: 1252799824620549723
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: quickslot_states_28x36_2
+      rect:
+        serializedVersion: 2
+        x: 3611
+        y: 92
+        width: 77
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 39b4050f69066d660800000000000000
+      internalID: 7410216438277884819
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: quickslot_states_28x36_3
+      rect:
+        serializedVersion: 2
+        x: 11
+        y: 11
+        width: 74
+        height: 74
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 17d9684b5387ca5e0800000000000000
+      internalID: -1897009170972500623
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: quickslot_states_28x36_4
+      rect:
+        serializedVersion: 2
+        x: 101
+        y: 11
+        width: 74
+        height: 74
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 54a06f703924be8a0800000000000000
+      internalID: -6274848456549463483
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: quickslot_states_28x36_5
+      rect:
+        serializedVersion: 2
+        x: 191
+        y: 11
+        width: 74
+        height: 74
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 415e5d155900d6bf0800000000000000
+      internalID: -329606556405078764
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: quickslot_states_28x36_6
+      rect:
+        serializedVersion: 2
+        x: 275
+        y: 5
+        width: 86
+        height: 86
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d2f909f4938ded260800000000000000
+      internalID: 7124369401206316845
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: quickslot_states_28x36_7
+      rect:
+        serializedVersion: 2
+        x: 371
+        y: 11
+        width: 74
+        height: 74
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1be7c8c7bcdc437f0800000000000000
+      internalID: -633655373700759887
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: quickslot_states_28x36_8
+      rect:
+        serializedVersion: 2
+        x: 461
+        y: 11
+        width: 74
+        height: 74
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d4ab51391874f5670800000000000000
+      internalID: 8529614841107036749
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: quickslot_states_28x36_9
+      rect:
+        serializedVersion: 2
+        x: 551
+        y: 11
+        width: 74
+        height: 74
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 604de2b802d823090800000000000000
+      internalID: -8056221612498824186
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: quickslot_states_28x36_10
+      rect:
+        serializedVersion: 2
+        x: 641
+        y: 11
+        width: 74
+        height: 74
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3ce733a95eaeac190800000000000000
+      internalID: -7941276721058971965
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: quickslot_states_28x36_11
+      rect:
+        serializedVersion: 2
+        x: 731
+        y: 11
+        width: 74
+        height: 74
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3593c962b22550c90800000000000000
+      internalID: -7204261683624396461
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: quickslot_states_28x36_12
+      rect:
+        serializedVersion: 2
+        x: 821
+        y: 11
+        width: 74
+        height: 74
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 405b9666bb2c73f50800000000000000
+      internalID: 6861166667455116548
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: quickslot_states_28x36_13
+      rect:
+        serializedVersion: 2
+        x: 911
+        y: 11
+        width: 74
+        height: 74
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3b0becbc7440a6840800000000000000
+      internalID: 5217987824670650547
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: quickslot_states_28x36_14
+      rect:
+        serializedVersion: 2
+        x: 1001
+        y: 11
+        width: 74
+        height: 74
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b31f74ace120f6ed0800000000000000
+      internalID: -2418712143608680133
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: quickslot_states_28x36_15
+      rect:
+        serializedVersion: 2
+        x: 1091
+        y: 11
+        width: 74
+        height: 74
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 32cb11307da656cf0800000000000000
+      internalID: -259683931801928669
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: quickslot_states_28x36_16
+      rect:
+        serializedVersion: 2
+        x: 1181
+        y: 11
+        width: 74
+        height: 74
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bea2489e057c48a30800000000000000
+      internalID: 4216714301454691051
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: quickslot_states_28x36_17
+      rect:
+        serializedVersion: 2
+        x: 1271
+        y: 11
+        width: 74
+        height: 74
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 016022934b0ca5290800000000000000
+      internalID: -7900790715982936560
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: quickslot_states_28x36_18
+      rect:
+        serializedVersion: 2
+        x: 1361
+        y: 11
+        width: 74
+        height: 74
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a2798c5a9c2f093b0800000000000000
+      internalID: -5507635396390381782
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: quickslot_states_28x36_19
+      rect:
+        serializedVersion: 2
+        x: 1451
+        y: 11
+        width: 74
+        height: 74
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 57bf8ed0acb65c730800000000000000
+      internalID: 4018736758058974069
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: quickslot_states_28x36_20
+      rect:
+        serializedVersion: 2
+        x: 1541
+        y: 11
+        width: 74
+        height: 74
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fb7156e3dc638ec70800000000000000
+      internalID: 9000504110442944447
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: quickslot_states_28x36_21
+      rect:
+        serializedVersion: 2
+        x: 1631
+        y: 11
+        width: 74
+        height: 74
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 982af83ff30c01a60800000000000000
+      internalID: 7642819948549481097
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: quickslot_states_28x36_22
+      rect:
+        serializedVersion: 2
+        x: 1721
+        y: 11
+        width: 74
+        height: 74
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 885b4f1bc70e00130800000000000000
+      internalID: 3531068934024639880
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: quickslot_states_28x36_23
+      rect:
+        serializedVersion: 2
+        x: 1811
+        y: 11
+        width: 74
+        height: 74
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e64d9925c4c91d800800000000000000
+      internalID: 635460874053211246
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: quickslot_states_28x36_24
+      rect:
+        serializedVersion: 2
+        x: 1895
+        y: 5
+        width: 86
+        height: 86
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ea490fd897220a700800000000000000
+      internalID: 549477060006941870
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: quickslot_states_28x36_25
+      rect:
+        serializedVersion: 2
+        x: 1985
+        y: 5
+        width: 86
+        height: 86
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 263b9a3c735c94df0800000000000000
+      internalID: -195408265517354142
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: quickslot_states_28x36_26
+      rect:
+        serializedVersion: 2
+        x: 2075
+        y: 5
+        width: 86
+        height: 86
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d5b3a0391c0d67990800000000000000
+      internalID: -7388488608840533155
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: quickslot_states_28x36_27
+      rect:
+        serializedVersion: 2
+        x: 2165
+        y: 5
+        width: 86
+        height: 86
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bb23be1f4635e72d0800000000000000
+      internalID: -3279091785658584389
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: quickslot_states_28x36_28
+      rect:
+        serializedVersion: 2
+        x: 2261
+        y: 11
+        width: 74
+        height: 74
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0424a6195c0a11100800000000000000
+      internalID: 77019439050670656
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: quickslot_states_28x36_29
+      rect:
+        serializedVersion: 2
+        x: 2351
+        y: 11
+        width: 74
+        height: 74
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f1de619dc93c4e800800000000000000
+      internalID: 640852125417925919
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: quickslot_states_28x36_30
+      rect:
+        serializedVersion: 2
+        x: 2441
+        y: 11
+        width: 74
+        height: 74
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 18e740199e3c744f0800000000000000
+      internalID: -844490997180891519
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: quickslot_states_28x36_31
+      rect:
+        serializedVersion: 2
+        x: 2531
+        y: 11
+        width: 74
+        height: 74
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cb2ee27d825372990800000000000000
+      internalID: -7410896212289723716
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: quickslot_states_28x36_32
+      rect:
+        serializedVersion: 2
+        x: 2621
+        y: 11
+        width: 74
+        height: 74
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5adc093e83203d930800000000000000
+      internalID: 4166676523607182757
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: quickslot_states_28x36_33
+      rect:
+        serializedVersion: 2
+        x: 2711
+        y: 11
+        width: 74
+        height: 74
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ae35e85ae3938aee0800000000000000
+      internalID: -1249685955366988822
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: quickslot_states_28x36_34
+      rect:
+        serializedVersion: 2
+        x: 2801
+        y: 11
+        width: 74
+        height: 74
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 52261ef9c800b1f40800000000000000
+      internalID: 5700150357345264165
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: quickslot_states_28x36_35
+      rect:
+        serializedVersion: 2
+        x: 2891
+        y: 11
+        width: 74
+        height: 74
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7bdb42c72191dd1f0800000000000000
+      internalID: -1018630373532975689
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: quickslot_states_28x36_36
+      rect:
+        serializedVersion: 2
+        x: 2981
+        y: 11
+        width: 74
+        height: 74
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3995604e91ddeda40800000000000000
+      internalID: 5394992506905975187
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: quickslot_states_28x36_37
+      rect:
+        serializedVersion: 2
+        x: 3071
+        y: 11
+        width: 74
+        height: 74
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3616d917cff2fa010800000000000000
+      internalID: 1202232386815615331
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: quickslot_states_28x36_38
+      rect:
+        serializedVersion: 2
+        x: 3161
+        y: 11
+        width: 74
+        height: 74
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 58cee94c27d322970800000000000000
+      internalID: 8728606590931758213
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: quickslot_states_28x36_39
+      rect:
+        serializedVersion: 2
+        x: 3251
+        y: 11
+        width: 74
+        height: 74
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2bcaa45a0b6282ad0800000000000000
+      internalID: -2726887034243601230
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: quickslot_states_28x36_40
+      rect:
+        serializedVersion: 2
+        x: 3341
+        y: 11
+        width: 74
+        height: 74
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fcae524f43c595730800000000000000
+      internalID: 3988320327517465295
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: quickslot_states_28x36_41
+      rect:
+        serializedVersion: 2
+        x: 3431
+        y: 11
+        width: 74
+        height: 74
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 292e71db0cd4ab2a0800000000000000
+      internalID: -6720974003695525230
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: quickslot_states_28x36_42
+      rect:
+        serializedVersion: 2
+        x: 3521
+        y: 11
+        width: 74
+        height: 74
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f4cd9ea34252910a0800000000000000
+      internalID: -6910451315685860273
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: quickslot_states_28x36_43
+      rect:
+        serializedVersion: 2
+        x: 3611
+        y: 11
+        width: 74
+        height: 74
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c641e93eb3ce4d660800000000000000
+      internalID: 7409807028897322092
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      quickslot_states_28x36_0: -6880886209827285185
+      quickslot_states_28x36_1: 1252799824620549723
+      quickslot_states_28x36_10: -7941276721058971965
+      quickslot_states_28x36_11: -7204261683624396461
+      quickslot_states_28x36_12: 6861166667455116548
+      quickslot_states_28x36_13: 5217987824670650547
+      quickslot_states_28x36_14: -2418712143608680133
+      quickslot_states_28x36_15: -259683931801928669
+      quickslot_states_28x36_16: 4216714301454691051
+      quickslot_states_28x36_17: -7900790715982936560
+      quickslot_states_28x36_18: -5507635396390381782
+      quickslot_states_28x36_19: 4018736758058974069
+      quickslot_states_28x36_2: 7410216438277884819
+      quickslot_states_28x36_20: 9000504110442944447
+      quickslot_states_28x36_21: 7642819948549481097
+      quickslot_states_28x36_22: 3531068934024639880
+      quickslot_states_28x36_23: 635460874053211246
+      quickslot_states_28x36_24: 549477060006941870
+      quickslot_states_28x36_25: -195408265517354142
+      quickslot_states_28x36_26: -7388488608840533155
+      quickslot_states_28x36_27: -3279091785658584389
+      quickslot_states_28x36_28: 77019439050670656
+      quickslot_states_28x36_29: 640852125417925919
+      quickslot_states_28x36_3: -1897009170972500623
+      quickslot_states_28x36_30: -844490997180891519
+      quickslot_states_28x36_31: -7410896212289723716
+      quickslot_states_28x36_32: 4166676523607182757
+      quickslot_states_28x36_33: -1249685955366988822
+      quickslot_states_28x36_34: 5700150357345264165
+      quickslot_states_28x36_35: -1018630373532975689
+      quickslot_states_28x36_36: 5394992506905975187
+      quickslot_states_28x36_37: 1202232386815615331
+      quickslot_states_28x36_38: 8728606590931758213
+      quickslot_states_28x36_39: -2726887034243601230
+      quickslot_states_28x36_4: -6274848456549463483
+      quickslot_states_28x36_40: 3988320327517465295
+      quickslot_states_28x36_41: -6720974003695525230
+      quickslot_states_28x36_42: -6910451315685860273
+      quickslot_states_28x36_43: 7409807028897322092
+      quickslot_states_28x36_5: -329606556405078764
+      quickslot_states_28x36_6: 7124369401206316845
+      quickslot_states_28x36_7: -633655373700759887
+      quickslot_states_28x36_8: 8529614841107036749
+      quickslot_states_28x36_9: -8056221612498824186
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -1,0 +1,116 @@
+GIMP Palette
+Name: Crimson Tide
+Columns: 8
+#
+ 16  17  19	background
+ 27  29  32	panel_bg
+ 38  40  44	slot_bg
+ 66  68  73	border
+166  38  57	crimson
+100  29  42	deep_crimson
+212  74  83	highlight_red
+233 229 219	text
+164 165 167	text_2
+217  75  75	health
+226 192  79	stamina
+217 145  67	hunger
+ 79 169 216	thirst
+121 184 121	buff
+201  85  85	debuff
+145 184  92	poison
+164 123 199	infection
+131 185 223	cold
+229 171  72	warning
+212 180 119	selected
+133  62  62	broken
+  8   9  10	ink
+ 11  12  14	shadow
+ 92  95 102	border_hi
+ 48  50  55	border_lo
+110 112 117	text_dim
+ 80  56  42	wood_dark
+122  85  56	wood
+156 127  99	wood_light
+ 58  41  33	wood_d_dark
+ 87  60  42	wood_d
+131 109  89	wood_d_light
+ 87  90  97	steel_dark
+142 148 155	steel
+187 187 180	steel_light
+ 63  66  73	iron_dark
+ 95 100 107	iron
+136 138 136	iron_light
+ 90  55  40	rust_dark
+138  82  54	rust
+167 125  98	rust_light
+ 78  53  43	leather_dark
+118  80  58	leather
+153 123 101	leather_light
+118 112 101	cloth_dark
+183 174 152	cloth
+200 191 168	cloth_light
+156 152 145	white_dark
+217 213 200	white
+230 224 205	white_light
+107  27  42	red_dark
+188  93 100	red_light
+ 63  66  50	olive_dark
+ 94 100  70	olive
+136 138 109	olive_light
+ 42  50  64	denim_dark
+ 61  74  92	denim
+112 119 125	denim_light
+ 90  81  61	khaki_dark
+138 124  88	khaki
+167 155 122	khaki_light
+ 29  29  36	black_dark
+ 46  48  53	black
+ 89  89  88	black_light
+ 43  44  51	dark_dark
+ 68  71  78	dark
+106 107 107	dark_light
+130  98  81	skin_dark
+185 139 110	skin
+200 163 135	skin_light
+ 42  32  29	hair_dark
+ 62  46  37	hair
+ 98  84  72	hair_light
+ 63  89  58	green_dark
+ 94 138  82	green
+136 165 118	green_light
+ 54 109 141	blue_dark
+125 187 214	blue_light
+ 83 125 141	cyan_dark
+127 195 217	cyan
+159 206 215	cyan_light
+145 123  56	yellow_dark
+231 204 116	yellow_light
+139  94  48	orange_dark
+224 170 107	orange_light
+ 81  83  87	stone_dark
+124 127 130	stone
+157 157 152	stone_light
+147 137 113	paper_dark
+205 191 154	paper
+218 206 174	paper_light
+116  55  63	meat_dark
+180  82  90	meat
+198 125 124	meat_light
+ 91  50  34	cooked_dark
+139  74  43	cooked
+168 119  90	cooked_light
+125  89  51	bread_dark
+194 138  71	bread
+208 165 110	bread_light
+112  39  45	apple_dark
+178  58  63	apple
+201 120 114	apple_light
+106  80 130	purple_dark
+186 154 202	purple_light
+ 94 118  64	poison_dark
+172 198 125	poison_light
+ 86 118 145	cold_dark
+162 199 219	cold_light
+118  99  60	brass_dark
+183 154  85	brass
+200 176 120	brass_light

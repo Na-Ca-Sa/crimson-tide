@@ -1,0 +1,23 @@
+{
+ "background": "#101113",
+ "panel_bg": "#1B1D20",
+ "slot_bg": "#26282C",
+ "border": "#424449",
+ "crimson": "#A62639",
+ "deep_crimson": "#641D2A",
+ "highlight_red": "#D44A53",
+ "text": "#E9E5DB",
+ "text_2": "#A4A5A7",
+ "health": "#D94B4B",
+ "stamina": "#E2C04F",
+ "hunger": "#D99143",
+ "thirst": "#4FA9D8",
+ "buff": "#79B879",
+ "debuff": "#C95555",
+ "poison": "#91B85C",
+ "infection": "#A47BC7",
+ "cold": "#83B9DF",
+ "warning": "#E5AB48",
+ "selected": "#D4B477",
+ "broken": "#853E3E"
+}
