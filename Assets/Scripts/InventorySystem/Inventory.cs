@@ -50,6 +50,10 @@ public class Inventory : MonoBehaviour
         allSlots.AddRange(inventorySlots);
         allSlots.AddRange(hotbarSlots);
     }
+    private void Start()
+    {
+        container.SetActive(false);
+    }
 
     private void Start()
     {
@@ -252,7 +256,7 @@ public class Inventory : MonoBehaviour
         Vector3 mouseWorldPosition = Camera.main.ScreenToWorldPoint(screenPosition);
 
         // 2D items need a Collider2D (for example, BoxCollider2D or CircleCollider2D).
-        Collider2D hitCollider = Physics2D.OverlapPoint(mouseWorldPosition);
+        Collider2D hitCollider = Physics2D.OverlapPoint(mouseWorldPosition, Physics2D.AllLayers);
         if (hitCollider == null)
             return;
 

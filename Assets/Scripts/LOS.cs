@@ -4,8 +4,9 @@ using UnityEngine;
 public class LOS : MonoBehaviour
 {
     [SerializeField] private float moveSpeed = 4f;
+    [SerializeField] private Animator anim;
     private bool hasLOS = false;
-
+    
     private GameObject player;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -18,8 +19,18 @@ public class LOS : MonoBehaviour
     {
         if (hasLOS)
         {
+            Vector2 dir = player.transform.position - transform.position;
+
+            anim.SetBool("IsRun", true);
             transform.position = Vector2.MoveTowards(transform.position, player.transform.position, moveSpeed * Time.deltaTime);
 
+            float angle = Mathf.Atan2(dir.y, dir.x) * Mathf.Rad2Deg;
+            transform.rotation = Quaternion.Euler(0f, 0f, angle - 90f);
+
+        }
+        else
+        {
+            anim.SetBool("IsRun", false);
         }
     }
 
@@ -29,14 +40,7 @@ public class LOS : MonoBehaviour
         if (ray.collider!=null)
         {
             hasLOS = ray.collider.CompareTag("Player");
-            if (hasLOS)
-            {
-                Debug.DrawRay(transform.position, player.transform.position - transform.position, Color.green);
-            }
-            else
-            {
-                Debug.DrawRay(transform.position, player.transform.position - transform.position, Color.red);
-            }
+        
         }
     }
 }
