@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using TMPro;
 using Unity.VisualScripting;
+using Unity.VisualScripting.Antlr3.Runtime.Tree;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
@@ -19,7 +20,6 @@ public class Inventory : MonoBehaviour
 
     public Transform playerPosition;
     public float pickupRange = 2f;
-    public Color hoverColor = Color.yellow;
 
     private Item hoveredItem;
     private SpriteRenderer hoveredSpriteRenderer;
@@ -36,6 +36,11 @@ public class Inventory : MonoBehaviour
     public TextMeshProUGUI descriptionItemNameText;
     public TextMeshProUGUI itemDescriptionText;
 
+    public List<Recipe> allRecipes = new List<Recipe>();
+    public Transform craftingGrid;
+    public GameObject craftingBtnPrefab;
+    public GameObject itemNeededUIPrefab;
+
     private List<Slot> inventorySlots = new List<Slot>();
     private List<Slot> hotbarSlots = new List<Slot>();
     private List<Slot> allSlots = new List<Slot>();
@@ -49,13 +54,10 @@ public class Inventory : MonoBehaviour
         hotbarSlots.AddRange(hotbarObj.GetComponentsInChildren<Slot>());
         allSlots.AddRange(inventorySlots);
         allSlots.AddRange(hotbarSlots);
-    }
-    private void Start()
-    {
-        container.SetActive(false);
-    }
 
-    private void Start()
+        PopulateCraftingGrid();
+    }
+    void Start()
     {
         container.SetActive(false);
     }
@@ -105,6 +107,7 @@ public class Inventory : MonoBehaviour
                     
                     if (remaining <= 0)
                     {
+                        PopulateCraftingGrid();
                         return; // no remainder
                     }
                 }
@@ -121,6 +124,7 @@ public class Inventory : MonoBehaviour
 
                 if (remaining <= 0)
                 {
+                    PopulateCraftingGrid();
                     return; 
                 }
             }
@@ -130,6 +134,8 @@ public class Inventory : MonoBehaviour
         {
             Debug.Log("Not enough space in inventory for " + remaining + " " + itemToAdd.itemName);
         }
+
+        PopulateCraftingGrid();
     }
 
     private void StartDrag()
@@ -220,6 +226,8 @@ public class Inventory : MonoBehaviour
         // Empty slot
         to.SetItem(from.GetItem(), from.GetAmount());
         from.ClearSlot();
+
+        PopulateCraftingGrid();
     }
     private void UpdateDragItemPosition()
     {
@@ -420,4 +428,90 @@ public class Inventory : MonoBehaviour
         ItemSO equippedItem = equippedSlot.GetItem();
         return equippedItem;
     }
+
+    private void PopulateCraftingGrid()
+    {
+        for(int i = craftingGrid.childCount - 1; i >= 0; i--)
+        {
+            Destroy(craftingGrid.GetChild(i).gameObject);
+        }
+
+        foreach (Recipe recipe in allRecipes)
+        {
+            GameObject btnObj = Instantiate(craftingBtnPrefab, craftingGrid);
+            Image img = btnObj.transform.GetChild(0).GetComponent<Image>();
+            img.sprite = recipe.result.icon;
+            img.preserveAspect = true;
+
+            Button btn = btnObj.GetComponent<Button>();
+
+            btn.interactable = CanCraft(recipe);
+            btn.onClick.RemoveAllListeners();
+            btn.onClick.AddListener(() => Craft(recipe));
+
+            foreach (Ingredient ingredient in recipe.ingredients)
+            {
+                GameObject neededItem = Instantiate(itemNeededUIPrefab, btnObj.transform.GetChild(1));
+                neededItem.GetComponent<Image>().sprite = ingredient.item.icon;
+                neededItem.GetComponent<Image>().preserveAspect = true;
+                neededItem.transform.GetChild(0).GetComponent<TextMeshProUGUI>().text = "x" + ingredient.amount.ToString();
+            }
+        }
+    }
+
+    public void Craft(Recipe recipe)
+    {
+        if (!CanCraft(recipe)) return;
+        
+        ConsumeIngredients(recipe);
+        AddItem(recipe.result, recipe.resultAmount);
+
+        PopulateCraftingGrid();
+    }
+
+    private void ConsumeIngredients(Recipe recipe)
+    {
+        foreach (Ingredient ingredient in recipe.ingredients)
+        {
+            int remaining = ingredient.amount;
+
+            foreach (Slot slot in allSlots)
+            {
+                if (!slot.HasItem()) continue;
+                if (slot.GetItem() != ingredient.item) continue;
+
+                int take = Mathf.Min(slot.GetAmount(), remaining);
+                slot.SetItem(slot.GetItem(), slot.GetAmount() - take);
+
+                if (slot.GetAmount() <= 0)
+                {
+                    slot.ClearSlot();
+                }
+
+                remaining -= take;
+                if (remaining <= 0) break;
+            }
+        }
+    }
+
+    public bool CanCraft(Recipe recipe)
+    {
+        foreach(Ingredient ingredient in recipe.ingredients)
+        {
+            int totalFound = 0;
+
+            foreach (Slot slot in allSlots)
+            {
+                if (slot.HasItem() && slot.GetItem() == ingredient.item)
+                {
+                    totalFound += slot.GetAmount();
+                }
+                
+            }
+            if (totalFound < ingredient.amount) return false;
+        }
+
+        return true;
+    }
 }
+
