@@ -8,6 +8,9 @@ public class StatsManager : MonoBehaviour
     public int maxHealth = 100;
     public int currentHealth;
 
+    public int maxThirst = 100;
+    public int currentThirst;
+
     private void Awake()
     {
         if (Instance == null)

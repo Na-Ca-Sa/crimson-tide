@@ -43,6 +43,10 @@ public class Inventory : MonoBehaviour
         allSlots.AddRange(inventorySlots);
         allSlots.AddRange(hotbarSlots);
     }
+    private void Start()
+    {
+        container.SetActive(false);
+    }
 
     // Update is called once per frame
     void Update()
@@ -242,7 +246,7 @@ public class Inventory : MonoBehaviour
         Vector3 mouseWorldPosition = Camera.main.ScreenToWorldPoint(screenPosition);
 
         // 2D items need a Collider2D (for example, BoxCollider2D or CircleCollider2D).
-        Collider2D hitCollider = Physics2D.OverlapPoint(mouseWorldPosition);
+        Collider2D hitCollider = Physics2D.OverlapPoint(mouseWorldPosition, Physics2D.AllLayers);
         if (hitCollider == null)
             return;
 
@@ -360,5 +364,30 @@ public class Inventory : MonoBehaviour
             itemDescriptionParent.SetActive(false);
             
         }
+    }
+    public void ConsumeEquippedItem(int amount = 1)
+    {
+        Slot equippedSlot = hotbarSlots[equippedHotbarIndex];
+
+        if (!equippedSlot.HasItem()) return;
+
+        int newAmount = equippedSlot.GetAmount() - amount;
+
+        if (newAmount <= 0)
+        {
+            equippedSlot.ClearSlot();
+        }
+        else
+        {
+            equippedSlot.SetItem(equippedSlot.GetItem(), newAmount);
+        }
+    }
+
+    public ItemSO GetEquippedItem()
+    {
+        Slot equippedSlot = hotbarSlots[equippedHotbarIndex];
+        if (!equippedSlot.HasItem()) return null;
+        ItemSO equippedItem = equippedSlot.GetItem();
+        return equippedItem;
     }
 }
