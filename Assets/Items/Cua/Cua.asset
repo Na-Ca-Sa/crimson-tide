@@ -1,0 +1,19 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bd2bec453adaac846b5d8c8117b0da27, type: 3}
+  m_Name: Cua
+  m_EditorClassIdentifier: Assembly-CSharp::ItemSO
+  itemName: Cua
+  description: Su dung de tan cong
+  icon: {fileID: 3768092616001146148, guid: 9fb45607dc2302e48bf49750742629a9, type: 3}
+  itemPrefab: {fileID: 5866142415409895124, guid: 99bedf6f55014aa48bf252da81b9bcf3, type: 3}
+  maxStackSize: 5

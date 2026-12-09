@@ -46,5 +46,5 @@
    ```bash
    git push origin main
    ```
-2. Go to your forked repository on GitHub and click **Compare & pull request**.
+2. Go to your forked repository on GitHub and click **Contribute** and **Open pull request**.
 3. Add a clear title and description of what you changed, then click **Create pull request**.

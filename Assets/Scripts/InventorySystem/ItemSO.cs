@@ -7,6 +7,5 @@ public class ItemSO : ScriptableObject
     public string description;
     public Sprite icon;
     public GameObject itemPrefab;
-    public GameObject handItemPrefab;
     public int maxStackSize = 5;
 }

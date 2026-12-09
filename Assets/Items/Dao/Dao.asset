@@ -1,0 +1,19 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bd2bec453adaac846b5d8c8117b0da27, type: 3}
+  m_Name: Dao
+  m_EditorClassIdentifier: Assembly-CSharp::ItemSO
+  itemName: Dao
+  description: Su dung de tan cong
+  icon: {fileID: -591033187657118004, guid: d750ec65bb86c29448587d91ce975bcd, type: 3}
+  itemPrefab: {fileID: 2290943038962487203, guid: e40232c423fbe0c42a7a47d53a54ff13, type: 3}
+  maxStackSize: 5

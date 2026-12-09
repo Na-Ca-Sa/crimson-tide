@@ -1,0 +1,19 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bd2bec453adaac846b5d8c8117b0da27, type: 3}
+  m_Name: Dinh
+  m_EditorClassIdentifier: Assembly-CSharp::ItemSO
+  itemName: Dinh
+  description: Dih
+  icon: {fileID: 869516161, guid: 9b728db20ac85a04eb5b17ff393d26a2, type: 3}
+  itemPrefab: {fileID: 865469728647942930, guid: 6b12465d9103e8a4fa68637d36b91f7e, type: 3}
+  maxStackSize: 5

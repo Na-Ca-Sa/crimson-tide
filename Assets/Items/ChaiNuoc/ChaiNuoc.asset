@@ -1,0 +1,19 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bd2bec453adaac846b5d8c8117b0da27, type: 3}
+  m_Name: ChaiNuoc
+  m_EditorClassIdentifier: Assembly-CSharp::ItemSO
+  itemName: ChaiNuoc
+  description: Dung de uong :D
+  icon: {fileID: 379222950245257860, guid: 01ce23489fa619d4c96646b1c8326c90, type: 3}
+  itemPrefab: {fileID: 3657441434698828077, guid: 08b64f548a9113544a278d012895dcf7, type: 3}
+  maxStackSize: 5

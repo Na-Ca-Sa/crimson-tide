@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bd2bec453adaac846b5d8c8117b0da27, type: 3}
+  m_Name: BangGo
+  m_EditorClassIdentifier: Assembly-CSharp::ItemSO
+  itemName: BangGo
+  description: Use this item to restore health.
+  icon: {fileID: 1333348175665936123, guid: ba927c7ebb17f29409bfa43d07cb56e3, type: 3}
+  itemPrefab: {fileID: 7211654613131246131, guid: 1888e4417e7932147ae2689e76016ffa, type: 3}
+  handItemPrefab: {fileID: 7211654613131246131, guid: 744ae84b36eab444ab1efceb0e0fe4f2, type: 3}
+  maxStackSize: 5

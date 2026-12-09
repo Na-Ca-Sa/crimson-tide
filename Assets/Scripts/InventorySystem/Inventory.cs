@@ -6,9 +6,12 @@ using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
 using UnityEngine.tvOS;
 using UnityEngine.UI;
+using static UnityEditor.ShaderGraph.Internal.KeywordDependentCollection;
 
 public class Inventory : MonoBehaviour
 {
+    public static Inventory Instance;
+
     public GameObject hotbarObj;
     public GameObject inventorySlotParent;
     public GameObject container;
@@ -21,6 +24,8 @@ public class Inventory : MonoBehaviour
     private Item hoveredItem;
     private SpriteRenderer hoveredSpriteRenderer;
     private Color originalSpriteColor;
+    private SpriteRenderer currentSprite;
+    private GameObject glow;
 
     private int equippedHotbarIndex = 0;
     public float equippedOpacity = 0.9f;
@@ -38,11 +43,18 @@ public class Inventory : MonoBehaviour
     private bool isDragging = false;
     private void Awake()
     {
+        Instance = this;
+
         inventorySlots.AddRange(inventorySlotParent.GetComponentsInChildren<Slot>());
         hotbarSlots.AddRange(hotbarObj.GetComponentsInChildren<Slot>());
         allSlots.AddRange(inventorySlots);
         allSlots.AddRange(hotbarSlots);
     }
+    private void Start()
+    {
+        container.SetActive(false);
+    }
+
     private void Start()
     {
         container.SetActive(false);
@@ -78,7 +90,7 @@ public class Inventory : MonoBehaviour
 
         foreach (Slot slot in allSlots) // loop through all slots in the inventory and hotbar
         {
-            if (slot.HasItem() && slot.GetItem() == itemToAdd)
+            if (slot.HasItem() && slot.GetItem() == itemToAdd) // stack item
             {
                 int currentAmount = slot.GetAmount();
                 int maxStackSize = itemToAdd.maxStackSize;
@@ -101,7 +113,7 @@ public class Inventory : MonoBehaviour
 
         foreach (Slot slot in allSlots)
         {
-            if (!slot.HasItem())
+            if (!slot.HasItem()) // place item in empty slot
             {
                 int amountToPlace = Mathf.Min(itemToAdd.maxStackSize, remaining);
                 slot.SetItem(itemToAdd, amountToPlace);
@@ -133,6 +145,7 @@ public class Inventory : MonoBehaviour
 
                 // show drag icon
                 dragIcon.sprite = hovered.GetItem().icon;
+                dragIcon.preserveAspect = true; // keep the aspect ratio of the icon image
                 dragIcon.color = new Color(1, 1, 1, 0.5f); // change alpha value
                 dragIcon.enabled = true;
             }
@@ -144,14 +157,12 @@ public class Inventory : MonoBehaviour
         if(Mouse.current.leftButton.wasReleasedThisFrame && isDragging)
         {
             Slot hovered = GetHoveredSlot();
-            if (hovered != null)
-            {
-                HandleDrop(draggedSlot, hovered);
 
-                dragIcon.enabled = false;
-                draggedSlot = null;
-                isDragging = false;
-            }
+            HandleDrop(draggedSlot, hovered);
+
+            dragIcon.enabled = false;
+            draggedSlot = null;
+            isDragging = false;
         }
     }
 
@@ -169,9 +180,9 @@ public class Inventory : MonoBehaviour
 
     private void HandleDrop(Slot from, Slot to)
     {
-        if (from == to)
+        if (from == to || to == null) // do nothing if the same slot or target slot is null
         {
-            return; // do nothing if the same slot
+            return; 
         }
 
         // Stack items if same item
@@ -220,8 +231,7 @@ public class Inventory : MonoBehaviour
 
     private void DetectHoveredItem()
     {
-        // removes the previous highlight
-        RestorePreviousHighlight();
+        RestoreGlow();
         hoveredItem = null;
 
         // check camera and mouse
@@ -231,7 +241,7 @@ public class Inventory : MonoBehaviour
         // prevent interact with world objects through UI elements.
         if (EventSystem.current != null && EventSystem.current.IsPointerOverGameObject())
         {
-            Debug.Log("Pointer is over a UI game object.");
+            // Debug.Log("Pointer is over a UI game object.");
             return;
         }
 
@@ -258,19 +268,37 @@ public class Inventory : MonoBehaviour
         hoveredItem = item;
         hoveredSpriteRenderer = item.GetComponentInChildren<SpriteRenderer>();
 
-        if (hoveredSpriteRenderer != null)
-        {
-            originalSpriteColor = hoveredSpriteRenderer.color;
-            hoveredSpriteRenderer.color = hoverColor;
-        }
+        SetGlow(hoveredSpriteRenderer);
     }
 
-    private void RestorePreviousHighlight()
+    private void SetGlow(SpriteRenderer target)
     {
-        if (hoveredSpriteRenderer != null)
-            hoveredSpriteRenderer.color = originalSpriteColor;
+        if (target == currentSprite) return;
 
-        hoveredSpriteRenderer = null;
+        RestoreGlow();
+
+        if (target == null) return;
+
+        currentSprite = target;
+
+        glow = new GameObject("Hover Glow");
+        glow.transform.SetParent(target.transform, false);
+        glow.transform.localScale = Vector3.one * 1.08f;
+
+        SpriteRenderer sr = glow.AddComponent<SpriteRenderer>();
+        sr.sprite = target.sprite;
+        sr.color = new Color(4f, 2.5f, 0f, 1f); // HDR yellow
+        sr.sortingLayerID = target.sortingLayerID;
+        sr.sortingOrder = target.sortingOrder - 1;
+    }
+
+    private void RestoreGlow()
+    {
+        if (glow != null)
+            Destroy(glow);
+
+        glow = null;
+        currentSprite = null;
     }
 
     private void PickupHoveredItem()
@@ -357,6 +385,7 @@ public class Inventory : MonoBehaviour
             {
                 itemDescriptionParent.SetActive(true);
                 itemDescriptionImage.sprite = hoveredItem.icon;
+                itemDescriptionImage.preserveAspect = true;
                 descriptionItemNameText.text = hoveredItem.itemName;
                 itemDescriptionText.text = hoveredItem.description;
                 return;
@@ -365,12 +394,13 @@ public class Inventory : MonoBehaviour
             
         }
     }
+
     public void ConsumeEquippedItem(int amount = 1)
     {
         Slot equippedSlot = hotbarSlots[equippedHotbarIndex];
 
         if (!equippedSlot.HasItem()) return;
-
+        
         int newAmount = equippedSlot.GetAmount() - amount;
 
         if (newAmount <= 0)

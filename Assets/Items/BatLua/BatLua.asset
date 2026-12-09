@@ -1,0 +1,19 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bd2bec453adaac846b5d8c8117b0da27, type: 3}
+  m_Name: BatLua
+  m_EditorClassIdentifier: Assembly-CSharp::ItemSO
+  itemName: BatLua
+  description: Chi la cai bat lua thoi :p
+  icon: {fileID: 4052385803479440057, guid: 71904ed7c5d617047917e58fdb166e37, type: 3}
+  itemPrefab: {fileID: 9067720481520448588, guid: 16d78ceb19e2f8a4488e6a588d12cdfa, type: 3}
+  maxStackSize: 5
