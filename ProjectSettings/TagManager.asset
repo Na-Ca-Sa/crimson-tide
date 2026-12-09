@@ -47,6 +47,9 @@ TagManager:
   - name: Foreground
     uniqueID: 1879342013
     locked: 0
+  - name: BlockLight
+    uniqueID: 2820329353
+    locked: 0
   m_RenderingLayers:
   - Default
   m_MigratedRenderPipelines: []
