@@ -178,7 +178,7 @@ ScriptedImporter:
     rect:
       serializedVersion: 2
       x: 4
-      y: 104
+      y: 105
       width: 20
       height: 17
     spriteID: a67419cc4d907af47a32cb9304f83d55
@@ -189,10 +189,10 @@ ScriptedImporter:
     indices: 
     edges: []
     tessellationDetail: 0
-    uvTransform: {x: 4, y: 104}
+    uvTransform: {x: 4, y: 105}
   - name: Frame_3
     originalName: 
-    pivot: {x: 0.5, y: -1.1}
+    pivot: {x: 0.5, y: -1.0476191}
     alignment: 9
     border: {x: 0, y: 0, z: 0, w: 0}
     customData: 
@@ -201,7 +201,7 @@ ScriptedImporter:
       x: 4
       y: 76
       width: 20
-      height: 20
+      height: 21
     spriteID: bab82193c2ac545408ce86eb05d4179e
     spriteBone: []
     spriteOutline: []
@@ -281,7 +281,7 @@ ScriptedImporter:
         x: 22
         y: 22
         width: 20
-        height: 20
+        height: 21
       spriteId: bab82193c2ac545408ce86eb05d4179e
     - name: Frame_4
       frameIndex: 4
