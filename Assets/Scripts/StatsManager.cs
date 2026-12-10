@@ -17,9 +17,9 @@ public class StatsManager : MonoBehaviour
     public int currentHunger;
 
 
-    [Header("Toxic")]
-    [SerializeField]public int maxToxic = 100;
-    public int currentToxic;
+    [Header("Stamina")]
+    [SerializeField]public int maxStamina = 100;
+    public int currentStamina;
 
     [Header("Movement Stats")]
     [SerializeField]public float moveSpeed = 5f;

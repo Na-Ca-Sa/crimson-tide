@@ -1,7 +1,7 @@
 using UnityEngine;
 using UnityEngine.UI;
 
-public class Thirsty : MonoBehaviour
+public class Thirst : MonoBehaviour
 {
     public Image targetImage;
     public Image BackgroundImage;
@@ -21,7 +21,7 @@ public class Thirsty : MonoBehaviour
     public void setScaleByRatio()
     {
         // Debug.Log(StatsManager.Instance.currentHunger + " " + StatsManager.Instance.maxHunger);
-        float ratio = Mathf.Clamp01((float)StatsManager.Instance.currentThirsty / (float)StatsManager.Instance.maxThirsty);
+        float ratio = Mathf.Clamp01((float)StatsManager.Instance.currentThirst / (float)StatsManager.Instance.maxThirst);
         targetImage.transform.localScale = new Vector3(ratio, 1f, 1f);
         BackgroundImage.transform.localScale = new Vector3(1f - ratio, 1f, 1f);
     }
