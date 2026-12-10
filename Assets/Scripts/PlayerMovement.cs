@@ -1,3 +1,4 @@
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -6,6 +7,10 @@ public sealed class Player : MonoBehaviour
 {
     private Rigidbody2D rb;
     private Vector2 moveInput;
+
+    [SerializeField] private Animator anim;
+
+    private bool IsRun;
 
     private void Awake()
     {
@@ -37,6 +42,16 @@ public sealed class Player : MonoBehaviour
         // Keeps diagonal movement at the same speed as horizontal/vertical movement.
         // Opposite directions cancel each other out.
         moveInput = Vector2.ClampMagnitude(new Vector2(horizontal, vertical), 1f);
+
+        if (horizontal!=0 || vertical!=0)
+        {
+            anim.SetBool("IsRun", true);
+        }
+        else
+        {
+            anim.SetBool("IsRun", false);
+
+        }
     }
 
     // Apply Rigidbody2D movement on the physics timestep.
