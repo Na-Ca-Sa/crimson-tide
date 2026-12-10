@@ -8,6 +8,7 @@ public class PlayerStats : MonoBehaviour
         // StatsManager.Instance.currentHealth = StatsManager.Instance.maxHealth;
         StatsManager.Instance.currentHealth = 60;
         StatsManager.Instance.currentThirst = 60;
+        StatsManager.Instance.currentHunger = 60;
     }
 
     public void TakeDamage(int damage)
