@@ -12,7 +12,7 @@ EditorBuildSettings:
     path: Assets/Scenes/MainMenu.unity
     guid: 2877d1dfb7fcd864da8caeaa72cbef9f
   - enabled: 1
-    path: Assets/Scenes/UI.unity
+    path: Assets/Scenes/SampleScene.unity
     guid: 7e97155c874f36f46bfb0f66f03ef443
   m_configObjects:
     com.unity.dt.app-ui: {fileID: 11400000, guid: 1b1c20d82303e4b5781c3ef50ac1449f, type: 2}
