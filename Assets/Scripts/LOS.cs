@@ -34,13 +34,17 @@ public class LOS : MonoBehaviour
         }
     }
 
-    private void FixedUpdate()
+    private void OnTriggerStay2D(Collider2D collision)
     {
-        RaycastHit2D ray = Physics2D.Raycast(transform.position, player.transform.position -  transform.position);
-        if (ray.collider!=null)
+        if (collision.CompareTag("Player"))
         {
-            hasLOS = ray.collider.CompareTag("Player");
-        
+            RaycastHit2D ray = Physics2D.Raycast(transform.position, player.transform.position - transform.position);
+            if (ray.collider != null)
+            {
+                hasLOS = ray.collider.CompareTag("Player");
+
+            }
         }
+            
     }
 }

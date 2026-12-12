@@ -33,7 +33,7 @@ public class DayNightCycle : MonoBehaviour
         }
         else
         {
-            playerLightMask.transform.localScale = new Vector3(1f, 1f, 1f);
+            playerLightMask.transform.localScale = new Vector3(3.67f, 3.67f, 3.67f);
         }
     }
 }

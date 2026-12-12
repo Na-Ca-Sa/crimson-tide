@@ -670,8 +670,8 @@ GameObject:
   - component: {fileID: 115740860}
   - component: {fileID: 115740857}
   - component: {fileID: 115740862}
-  - component: {fileID: 115740863}
   - component: {fileID: 115740864}
+  - component: {fileID: 115740868}
   - component: {fileID: 115740865}
   - component: {fileID: 115740866}
   - component: {fileID: 115740867}
@@ -696,7 +696,7 @@ Rigidbody2D:
   m_UseAutoMass: 0
   m_Mass: 1
   m_LinearDamping: 0
-  m_AngularDamping: 0.05
+  m_AngularDamping: 0
   m_GravityScale: 0
   m_Material: {fileID: 0}
   m_IncludeLayers:
@@ -1022,11 +1022,11 @@ MonoBehaviour:
         m_Cache:
         - m_Key:
             m_TypeName: ShadowShape2DProvider_Collider2D
-            m_Component: {fileID: 115740863}
+            m_Component: {fileID: 115740864}
             m_UsesComponent: 1
           m_Value:
             m_Provider:
-              rid: 6976863189670297836
+              rid: 6976863189670297850
         - m_Key:
             m_TypeName: ShadowShape2DProvider_Collider2D
             m_Component: {fileID: 115740864}
@@ -1043,9 +1043,6 @@ MonoBehaviour:
               rid: 5439894869878243343
     - rid: 5439894869878243343
       type: {class: ShadowShape2DProvider_SpriteRenderer, ns: UnityEngine.Rendering.Universal, asm: Unity.RenderPipelines.Universal.2D.Runtime}
-      data: 
-    - rid: 6976863189670297836
-      type: {class: ShadowShape2DProvider_Collider2D, ns: UnityEngine.Rendering.Universal, asm: Unity.RenderPipelines.Universal.2D.Runtime}
       data: 
     - rid: 6976863189670297850
       type: {class: ShadowShape2DProvider_Collider2D, ns: UnityEngine.Rendering.Universal, asm: Unity.RenderPipelines.Universal.2D.Runtime}
@@ -1064,146 +1061,6 @@ MonoBehaviour:
         m_Provider:
           rid: 6976863189670297850
         m_Component: {fileID: 115740864}
---- !u!60 &115740863
-PolygonCollider2D:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 115740856}
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Density: 1
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_ForceSendLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_ForceReceiveLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_ContactCaptureLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_CallbackLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_IsTrigger: 0
-  m_UsedByEffector: 0
-  m_CompositeOperation: 0
-  m_CompositeOrder: 0
-  m_Offset: {x: 0, y: 0}
-  m_SpriteTilingProperty:
-    border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 2.375, y: 1.5625}
-    newSize: {x: 2.375, y: 1.5625}
-    adaptiveTilingThreshold: 0.5
-    drawMode: 0
-    adaptiveTiling: 0
-  m_AutoTiling: 0
-  m_Points:
-    m_Paths:
-    - - {x: 0.375, y: -0.65625}
-      - {x: 0.5, y: -0.65625}
-      - {x: 0.5, y: -0.59375}
-      - {x: 0.625, y: -0.59375}
-      - {x: 0.625, y: -0.53125}
-      - {x: 0.75, y: -0.53125}
-      - {x: 0.75, y: -0.46875}
-      - {x: 0.8125, y: -0.46875}
-      - {x: 0.8125, y: -0.40625}
-      - {x: 0.875, y: -0.40625}
-      - {x: 0.875, y: -0.34375}
-      - {x: 0.9375, y: -0.34375}
-      - {x: 0.9375, y: -0.28125}
-      - {x: 1, y: -0.28125}
-      - {x: 1, y: -0.21875}
-      - {x: 1.0625, y: -0.21875}
-      - {x: 1.0625, y: 0.65625}
-      - {x: 1, y: 0.65625}
-      - {x: 1, y: 0.71875}
-      - {x: 0.875, y: 0.71875}
-      - {x: 0.875, y: 0.65625}
-      - {x: 0.8125, y: 0.65625}
-      - {x: 0.75, y: 0.65625}
-      - {x: 0.75, y: 0.03125}
-      - {x: 0.625, y: 0.03125}
-      - {x: 0.625, y: -0.03125}
-      - {x: 0.5625, y: -0.03125}
-      - {x: 0.5625, y: -0.09375}
-      - {x: 0.5, y: -0.09375}
-      - {x: 0.5, y: 0.21875}
-      - {x: 0.4375, y: 0.21875}
-      - {x: 0.4375, y: 0.34375}
-      - {x: 0.375, y: 0.34375}
-      - {x: 0.375, y: 0.40625}
-      - {x: 0.25, y: 0.40625}
-      - {x: 0.25, y: 0.46875}
-      - {x: 0, y: 0.46875}
-      - {x: 0, y: 0.40625}
-      - {x: -0.125, y: 0.40625}
-      - {x: -0.125, y: 0.34375}
-      - {x: -0.1875, y: 0.34375}
-      - {x: -0.1875, y: 0.15625}
-      - {x: -0.25, y: 0.15625}
-      - {x: -0.25, y: 0.09375}
-      - {x: -0.3125, y: 0.09375}
-      - {x: -0.3125, y: 0.03125}
-      - {x: -0.375, y: 0.03125}
-      - {x: -0.375, y: -0.03125}
-      - {x: -0.5, y: -0.03125}
-      - {x: -0.5, y: -0.09375}
-      - {x: -0.5625, y: -0.09375}
-      - {x: -0.5625, y: -0.03125}
-      - {x: -0.625, y: -0.03125}
-      - {x: -0.625, y: 0.03125}
-      - {x: -0.75, y: 0.03125}
-      - {x: -0.75, y: 0.65625}
-      - {x: -0.8125, y: 0.65625}
-      - {x: -0.875, y: 0.65625}
-      - {x: -0.875, y: 0.71875}
-      - {x: -1, y: 0.71875}
-      - {x: -1, y: 0.65625}
-      - {x: -1.0625, y: 0.65625}
-      - {x: -1.0625, y: -0.21875}
-      - {x: -1.0625, y: -0.21875}
-      - {x: -1, y: -0.21875}
-      - {x: -1, y: -0.28125}
-      - {x: -0.9375, y: -0.28125}
-      - {x: -0.9375, y: -0.34375}
-      - {x: -0.875, y: -0.34375}
-      - {x: -0.875, y: -0.40625}
-      - {x: -0.8125, y: -0.40625}
-      - {x: -0.813601, y: -0.46764898}
-      - {x: -0.75, y: -0.46875}
-      - {x: -0.75, y: -0.53125}
-      - {x: -0.625, y: -0.53125}
-      - {x: -0.625, y: -0.59375}
-      - {x: -0.5, y: -0.59375}
-      - {x: -0.5, y: -0.65625}
-      - {x: -0.375, y: -0.65625}
-      - {x: -0.375, y: -0.71875}
-      - {x: 0.375, y: -0.71875}
-    - - {x: -1, y: 0.71875}
-      - {x: -1, y: 0.71875}
-      - {x: -1, y: 0.71875}
-      - {x: -1, y: 0.71875}
-    - - {x: 0.8125, y: 0.65625}
-      - {x: 0.8125, y: 0.65625}
-      - {x: 0.8125, y: 0.65625}
-      - {x: 0.8125, y: 0.65625}
-    - - {x: -0.875, y: -0.34375}
-      - {x: -0.875, y: -0.34375}
-      - {x: -0.875, y: -0.34375}
-      - {x: -0.875, y: -0.34375}
-  m_UseDelaunayMesh: 1
 --- !u!58 &115740864
 CircleCollider2D:
   m_ObjectHideFlags: 0
@@ -1291,6 +1148,42 @@ MonoBehaviour:
   maxHealth: 200
   anim: {fileID: 115740866}
   los: {fileID: 115740865}
+--- !u!58 &115740868
+CircleCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 115740856}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 1
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: 0, y: 0}
+  m_Radius: 3.67
 --- !u!1 &117191992
 GameObject:
   m_ObjectHideFlags: 0
@@ -2058,11 +1951,11 @@ GameObject:
   - component: {fileID: 274441359}
   - component: {fileID: 274441358}
   - component: {fileID: 274441355}
-  - component: {fileID: 274441360}
   - component: {fileID: 274441361}
   - component: {fileID: 274441362}
   - component: {fileID: 274441363}
   - component: {fileID: 274441364}
+  - component: {fileID: 274441365}
   m_Layer: 2
   m_Name: enemy_Female
   m_TagString: Untagged
@@ -2084,7 +1977,7 @@ Rigidbody2D:
   m_UseAutoMass: 0
   m_Mass: 1
   m_LinearDamping: 0
-  m_AngularDamping: 0.05
+  m_AngularDamping: 0
   m_GravityScale: 0
   m_Material: {fileID: 0}
   m_IncludeLayers:
@@ -2096,7 +1989,7 @@ Rigidbody2D:
   m_Interpolate: 0
   m_SleepingMode: 1
   m_CollisionDetection: 0
-  m_Constraints: 7
+  m_Constraints: 4
 --- !u!212 &274441358
 SpriteRenderer:
   serializedVersion: 3
@@ -2177,132 +2070,6 @@ RectTransform:
   m_AnchoredPosition: {x: 1.72, y: 8.68}
   m_SizeDelta: {x: 4.75, y: 3.5}
   m_Pivot: {x: 0.5, y: 0.5}
---- !u!60 &274441360
-PolygonCollider2D:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 274441353}
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Density: 1
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_ForceSendLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_ForceReceiveLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_ContactCaptureLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_CallbackLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_IsTrigger: 0
-  m_UsedByEffector: 0
-  m_CompositeOperation: 0
-  m_CompositeOrder: 0
-  m_Offset: {x: 0, y: 0}
-  m_SpriteTilingProperty:
-    border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 1.875, y: 1.375}
-    newSize: {x: 3.75, y: 2.75}
-    adaptiveTilingThreshold: 0.5
-    drawMode: 0
-    adaptiveTiling: 0
-  m_AutoTiling: 0
-  m_Points:
-    m_Paths:
-    - - {x: 0.3125, y: -0.5625}
-      - {x: 0.4375, y: -0.5625}
-      - {x: 0.4375, y: -0.5}
-      - {x: 0.5625, y: -0.5}
-      - {x: 0.5625, y: -0.4375}
-      - {x: 0.6875, y: -0.4375}
-      - {x: 0.6875, y: -0.3125}
-      - {x: 0.75, y: -0.3125}
-      - {x: 0.75, y: -0.125}
-      - {x: 0.8125, y: -0.125}
-      - {x: 0.8125, y: 0.3125}
-      - {x: 0.875, y: 0.3125}
-      - {x: 0.875, y: 0.5625}
-      - {x: 0.8125, y: 0.5625}
-      - {x: 0.8125, y: 0.625}
-      - {x: 0.625, y: 0.625}
-      - {x: 0.625, y: 0.5625}
-      - {x: 0.6875, y: 0.5625}
-      - {x: 0.6875, y: 0.375}
-      - {x: 0.625, y: 0.375}
-      - {x: 0.625, y: 0.4375}
-      - {x: 0.5625, y: 0.4375}
-      - {x: 0.5625, y: 0.3125}
-      - {x: 0.625, y: 0.3125}
-      - {x: 0.625, y: 0.25}
-      - {x: 0.6875, y: 0.25}
-      - {x: 0.6875, y: 0}
-      - {x: 0.625, y: 0}
-      - {x: 0.625, y: -0.125}
-      - {x: 0.5625, y: -0.125}
-      - {x: 0.5625, y: -0.1875}
-      - {x: 0.5, y: -0.1875}
-      - {x: 0.5, y: -0.0625}
-      - {x: 0.4375, y: -0.0625}
-      - {x: 0.4375, y: 0.0625}
-      - {x: 0, y: 0.0625}
-      - {x: 0, y: 0.125}
-      - {x: -0.1875, y: 0.125}
-      - {x: -0.1875, y: 0.0625}
-      - {x: -0.375, y: 0.0625}
-      - {x: -0.375, y: -0.0625}
-      - {x: -0.4375, y: -0.0625}
-      - {x: -0.4375, y: -0.25}
-      - {x: -0.5, y: -0.25}
-      - {x: -0.5, y: -0.1875}
-      - {x: -0.5625, y: -0.1875}
-      - {x: -0.5625, y: -0.125}
-      - {x: -0.625, y: -0.125}
-      - {x: -0.625, y: 0}
-      - {x: -0.6875, y: 0}
-      - {x: -0.6875, y: 0.25}
-      - {x: -0.625, y: 0.25}
-      - {x: -0.625, y: 0.3125}
-      - {x: -0.5625, y: 0.3125}
-      - {x: -0.5625, y: 0.4375}
-      - {x: -0.625, y: 0.4375}
-      - {x: -0.625, y: 0.375}
-      - {x: -0.6875, y: 0.375}
-      - {x: -0.6875, y: 0.5625}
-      - {x: -0.625, y: 0.5625}
-      - {x: -0.625, y: 0.625}
-      - {x: -0.8125, y: 0.625}
-      - {x: -0.8125, y: 0.5625}
-      - {x: -0.875, y: 0.5625}
-      - {x: -0.875, y: 0.3125}
-      - {x: -0.8125, y: 0.3125}
-      - {x: -0.8125, y: -0.125}
-      - {x: -0.75, y: -0.125}
-      - {x: -0.75, y: -0.1875}
-      - {x: -0.75, y: -0.3125}
-      - {x: -0.6875, y: -0.3125}
-      - {x: -0.6875, y: -0.4375}
-      - {x: -0.5625, y: -0.4375}
-      - {x: -0.5625, y: -0.5}
-      - {x: -0.4375, y: -0.5}
-      - {x: -0.4375, y: -0.5625}
-      - {x: -0.3125, y: -0.5625}
-      - {x: -0.3125, y: -0.625}
-      - {x: 0.3125, y: -0.625}
-  m_UseDelaunayMesh: 1
 --- !u!114 &274441361
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2536,11 +2303,11 @@ MonoBehaviour:
         m_Cache:
         - m_Key:
             m_TypeName: ShadowShape2DProvider_Collider2D
-            m_Component: {fileID: 274441360}
+            m_Component: {fileID: 274441362}
             m_UsesComponent: 1
           m_Value:
             m_Provider:
-              rid: 6976863189670297833
+              rid: 6976863189670297849
         - m_Key:
             m_TypeName: ShadowShape2DProvider_Collider2D
             m_Component: {fileID: 274441362}
@@ -2555,9 +2322,6 @@ MonoBehaviour:
           m_Value:
             m_Provider:
               rid: 6976863189670297834
-    - rid: 6976863189670297833
-      type: {class: ShadowShape2DProvider_Collider2D, ns: UnityEngine.Rendering.Universal, asm: Unity.RenderPipelines.Universal.2D.Runtime}
-      data: 
     - rid: 6976863189670297834
       type: {class: ShadowShape2DProvider_SpriteRenderer, ns: UnityEngine.Rendering.Universal, asm: Unity.RenderPipelines.Universal.2D.Runtime}
       data: 
@@ -2650,6 +2414,42 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!58 &274441365
+CircleCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 274441353}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 1
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: 0, y: 0}
+  m_Radius: 3.67
 --- !u!1 &280436345
 GameObject:
   m_ObjectHideFlags: 0
@@ -5528,8 +5328,8 @@ GameObject:
   - component: {fileID: 984215306}
   - component: {fileID: 984215303}
   - component: {fileID: 984215302}
-  - component: {fileID: 984215308}
   - component: {fileID: 984215309}
+  - component: {fileID: 984215312}
   - component: {fileID: 984215310}
   - component: {fileID: 984215311}
   m_Layer: 2
@@ -5772,11 +5572,11 @@ MonoBehaviour:
         m_Cache:
         - m_Key:
             m_TypeName: ShadowShape2DProvider_Collider2D
-            m_Component: {fileID: 984215308}
+            m_Component: {fileID: 984215309}
             m_UsesComponent: 1
           m_Value:
             m_Provider:
-              rid: 6976863189670297610
+              rid: 6976863189670297851
         - m_Key:
             m_TypeName: ShadowShape2DProvider_Collider2D
             m_Component: {fileID: 984215309}
@@ -5793,9 +5593,6 @@ MonoBehaviour:
               rid: 5439894869878243343
     - rid: 5439894869878243343
       type: {class: ShadowShape2DProvider_SpriteRenderer, ns: UnityEngine.Rendering.Universal, asm: Unity.RenderPipelines.Universal.2D.Runtime}
-      data: 
-    - rid: 6976863189670297610
-      type: {class: ShadowShape2DProvider_Collider2D, ns: UnityEngine.Rendering.Universal, asm: Unity.RenderPipelines.Universal.2D.Runtime}
       data: 
     - rid: 6976863189670297851
       type: {class: ShadowShape2DProvider_Collider2D, ns: UnityEngine.Rendering.Universal, asm: Unity.RenderPipelines.Universal.2D.Runtime}
@@ -5828,7 +5625,7 @@ Rigidbody2D:
   m_UseAutoMass: 0
   m_Mass: 1
   m_LinearDamping: 0
-  m_AngularDamping: 0.05
+  m_AngularDamping: 0
   m_GravityScale: 0
   m_Material: {fileID: 0}
   m_IncludeLayers:
@@ -5921,188 +5718,6 @@ RectTransform:
   m_AnchoredPosition: {x: 10.53, y: -4.28}
   m_SizeDelta: {x: 4.75, y: 3.5}
   m_Pivot: {x: 0.5, y: 0.5}
---- !u!60 &984215308
-PolygonCollider2D:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 984215301}
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Density: 1
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_ForceSendLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_ForceReceiveLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_ContactCaptureLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_CallbackLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_IsTrigger: 0
-  m_UsedByEffector: 0
-  m_CompositeOperation: 0
-  m_CompositeOrder: 0
-  m_Offset: {x: 0, y: 0}
-  m_SpriteTilingProperty:
-    border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 2.5, y: 1.75}
-    newSize: {x: 3.75, y: 2.75}
-    adaptiveTilingThreshold: 0.5
-    drawMode: 0
-    adaptiveTiling: 0
-  m_AutoTiling: 0
-  m_Points:
-    m_Paths:
-    - - {x: -0.6875, y: -0.5}
-      - {x: -0.6875, y: -0.5625}
-      - {x: -0.5625, y: -0.5625}
-      - {x: -0.5625, y: -0.625}
-      - {x: -0.5, y: -0.625}
-      - {x: -0.5, y: -0.6875}
-      - {x: 0.375, y: -0.6875}
-      - {x: 0.375, y: -0.625}
-      - {x: 0.4375, y: -0.625}
-      - {x: 0.4375, y: -0.5}
-      - {x: 0.5, y: -0.5}
-      - {x: 0.5, y: -0.5625}
-      - {x: 0.5625, y: -0.5625}
-      - {x: 0.5625, y: -0.4375}
-      - {x: 0.625, y: -0.4375}
-      - {x: 0.625, y: -0.375}
-      - {x: 0.6875, y: -0.375}
-      - {x: 0.6875, y: -0.3125}
-      - {x: 0.7508116, y: -0.3116883}
-      - {x: 0.75, y: -0.25}
-      - {x: 0.81476855, y: -0.24773145}
-      - {x: 0.8125, y: -0.1875}
-      - {x: 0.875, y: -0.1875}
-      - {x: 0.875, y: -0.125}
-      - {x: 0.9375, y: -0.125}
-      - {x: 0.9375, y: -0.0625}
-      - {x: 1, y: -0.0625}
-      - {x: 1, y: 0}
-      - {x: 1.0625, y: 0}
-      - {x: 1.0625, y: 0.1875}
-      - {x: 1.125, y: 0.1875}
-      - {x: 1.125, y: 0.375}
-      - {x: 1.125, y: 0.5625}
-      - {x: 1.1875, y: 0.5625}
-      - {x: 1.1875, y: 0.75}
-      - {x: 1.125, y: 0.8125}
-      - {x: 0.8125, y: 0.8125}
-      - {x: 0.8125, y: 0.75}
-      - {x: 0.875, y: 0.75}
-      - {x: 0.875, y: 0.625}
-      - {x: 0.9375, y: 0.625}
-      - {x: 0.9375, y: 0.375}
-      - {x: 0.875, y: 0.375}
-      - {x: 0.875, y: 0.25}
-      - {x: 0.8125, y: 0.25}
-      - {x: 0.8125, y: 0.1875}
-      - {x: 0.75, y: 0.1875}
-      - {x: 0.75, y: 0.0625}
-      - {x: 0.8125, y: 0.0625}
-      - {x: 0.8125, y: 0}
-      - {x: 0.5625, y: 0}
-      - {x: 0.5625, y: -0.0625}
-      - {x: 0.375, y: -0.0625}
-      - {x: 0.375, y: 0.0625}
-      - {x: 0.4375, y: 0.0625}
-      - {x: 0.4375, y: 0.125}
-      - {x: 0.375, y: 0.125}
-      - {x: 0.375, y: 0.1875}
-      - {x: 0.4375, y: 0.1875}
-      - {x: 0.4375, y: 0.375}
-      - {x: 0.375, y: 0.375}
-      - {x: 0.375, y: 0.4375}
-      - {x: 0.1875, y: 0.4375}
-      - {x: 0.1875, y: 0.375}
-      - {x: 0.125, y: 0.375}
-      - {x: 0.125, y: 0.3125}
-      - {x: 0.0625, y: 0.3125}
-      - {x: 0.0625, y: 0.375}
-      - {x: 0, y: 0.375}
-      - {x: 0, y: 0.4375}
-      - {x: -0.0625, y: 0.4375}
-      - {x: -0.0625, y: 0.375}
-      - {x: -0.125, y: 0.375}
-      - {x: -0.125, y: 0.3125}
-      - {x: -0.1875, y: 0.3125}
-      - {x: -0.1875, y: 0.4375}
-      - {x: -0.25, y: 0.4375}
-      - {x: -0.25, y: 0.5}
-      - {x: -0.3125, y: 0.5}
-      - {x: -0.3125, y: 0.4375}
-      - {x: -0.375, y: 0.4375}
-      - {x: -0.375, y: 0.375}
-      - {x: -0.4375, y: 0.375}
-      - {x: -0.4375, y: 0.25}
-      - {x: -0.375, y: 0.25}
-      - {x: -0.375, y: 0.125}
-      - {x: -0.5, y: 0.125}
-      - {x: -0.5, y: 0.0625}
-      - {x: -0.5625, y: 0.0625}
-      - {x: -0.5625, y: 0}
-      - {x: -0.5625, y: 0}
-      - {x: -0.5, y: 0}
-      - {x: -0.5, y: -0.0625}
-      - {x: -0.5625, y: -0.0625}
-      - {x: -0.625, y: -0.0625}
-      - {x: -0.625, y: 0}
-      - {x: -0.625, y: 0}
-      - {x: -0.75, y: 0}
-      - {x: -0.75, y: 0.0625}
-      - {x: -0.8125, y: 0.0625}
-      - {x: -0.8125, y: 0.1875}
-      - {x: -0.875, y: 0.1875}
-      - {x: -0.875, y: 0.25}
-      - {x: -0.875, y: 0.375}
-      - {x: -0.9375, y: 0.375}
-      - {x: -0.9375, y: 0.625}
-      - {x: -0.875, y: 0.625}
-      - {x: -0.875, y: 0.75}
-      - {x: -0.8125, y: 0.75}
-      - {x: -0.8125, y: 0.8125}
-      - {x: -1.125, y: 0.8125}
-      - {x: -1.125, y: 0.75}
-      - {x: -1.1875, y: 0.75}
-      - {x: -1.1875, y: 0.5625}
-      - {x: -1.125, y: 0.5625}
-      - {x: -1.125, y: 0.375}
-      - {x: -1.1875, y: 0.375}
-      - {x: -1.1875, y: 0.25}
-      - {x: -1.125, y: 0.25}
-      - {x: -1.125, y: 0.1875}
-      - {x: -1.0625, y: 0.1875}
-      - {x: -1.0625, y: 0.125}
-      - {x: -1.0625, y: 0}
-      - {x: -1, y: 0}
-      - {x: -1, y: -0.0625}
-      - {x: -0.9375, y: -0.0625}
-      - {x: -0.9375, y: -0.125}
-      - {x: -0.875, y: -0.125}
-      - {x: -0.875, y: -0.1875}
-      - {x: -0.8125, y: -0.1875}
-      - {x: -0.8125, y: -0.3125}
-      - {x: -0.75, y: -0.3125}
-      - {x: -0.75, y: -0.375}
-      - {x: -0.625, y: -0.375}
-      - {x: -0.625, y: -0.5}
-  m_UseDelaunayMesh: 1
 --- !u!58 &984215309
 CircleCollider2D:
   m_ObjectHideFlags: 0
@@ -6175,6 +5790,42 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!58 &984215312
+CircleCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 984215301}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 1
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: 0, y: 0}
+  m_Radius: 4
 --- !u!1 &1091279966
 GameObject:
   m_ObjectHideFlags: 0
@@ -9050,7 +8701,7 @@ MonoBehaviour:
   currentHunger: 0
   maxStamina: 100
   currentStamina: -148
-  moveSpeed: 3.6
+  moveSpeed: 5
 --- !u!1 &1809383163
 GameObject:
   m_ObjectHideFlags: 0
