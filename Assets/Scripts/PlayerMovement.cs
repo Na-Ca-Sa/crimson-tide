@@ -11,6 +11,7 @@ public sealed class Player : MonoBehaviour
     [SerializeField] private Animator anim;
 
     private bool IsRun;
+    private bool IsWalk;
 
     private void Awake()
     {
@@ -43,21 +44,31 @@ public sealed class Player : MonoBehaviour
         // Opposite directions cancel each other out.
         moveInput = Vector2.ClampMagnitude(new Vector2(horizontal, vertical), 1f);
 
-        if (horizontal!=0 || vertical!=0)
+        if (moveInput != Vector2.zero)
         {
+            anim.SetBool("IsWalk", true);
+        }
+        else
+        {
+            anim.SetBool("IsWalk", false);
+
+        }
+        IsRun = keyboard.leftShiftKey.isPressed && moveInput != Vector2.zero;
+    }
+
+    // Apply Rigidbody2D movement on the physics timestep.
+    private void FixedUpdate()
+    {
+        rb.linearVelocity = moveInput * StatsManager.Instance.WalkSpeed;
+        if (IsRun)
+        {
+            rb.linearVelocity = moveInput * StatsManager.Instance.RunSpeed;
             anim.SetBool("IsRun", true);
         }
         else
         {
             anim.SetBool("IsRun", false);
-
         }
-    }
-
-    // Apply Rigidbody2D movement on the physics timestep.
-    private void LateUpdate()
-    {
-        rb.linearVelocity = moveInput * StatsManager.Instance.moveSpeed;
     }
 
     private void OnDisable()

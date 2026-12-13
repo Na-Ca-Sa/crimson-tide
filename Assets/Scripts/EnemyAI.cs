@@ -58,7 +58,6 @@ public class EnemyAI : MonoBehaviour
     void FixedUpdate()
     {
         rb.MovePosition(rb.position + direction * moveSpeed * Time.fixedDeltaTime);
-        Debug.Log("RB Position: " + rb.position);
 
     }
 }
