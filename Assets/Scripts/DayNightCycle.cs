@@ -7,10 +7,11 @@ public class DayNightCycle : MonoBehaviour
     public static bool isNight;
     public Light2D globalLight;
     public Gradient lightCol;
-    public float DayTime = 2f;
+    public float DayTime = 20f;
     public AnimationCurve globalIntensity;
     float t;
     public Light2D playerLight;
+    [SerializeField] SpriteMask playerLightMask;
     public Light2D flashLight;
 
     // Update is called once per frame
@@ -26,5 +27,13 @@ public class DayNightCycle : MonoBehaviour
         playerLight.shadowIntensity = 1f-g;
         flashLight.intensity = 2f + g;
         flashLight.shadowIntensity = 1f - g;
+        if (g>0.6f)
+        {
+            playerLightMask.transform.localScale = new Vector3(50f, 50f, 50f);
+        }
+        else
+        {
+            playerLightMask.transform.localScale = new Vector3(3.67f, 3.67f, 3.67f);
+        }
     }
 }
