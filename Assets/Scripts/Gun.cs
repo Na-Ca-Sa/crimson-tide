@@ -3,13 +3,19 @@ using UnityEngine.InputSystem;
 
 public class Gun : MonoBehaviour
 {
+    private Rigidbody2D rb;
     [SerializeField] private Transform firePos;
     [SerializeField] private GameObject bulletPrefabs;
-    [SerializeField] private float timeBtwShots = 0.15f;
+    [SerializeField] private float timeBtwShots = 0.2f;
+    [SerializeField] private float timeBtwAttacks = 0.5f;
     private float nextShot;
+    private float nextAttack;
     [SerializeField] private int maxAmmo = 24;
 
     [SerializeField] private Animator anim;
+    private bool IsHoldingGun;
+    private bool IsHoldingAxe;
+    private bool IsReloading;
     public int currentAmmo;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -18,35 +24,91 @@ public class Gun : MonoBehaviour
     }
 
     // Update is called once per frame
-    void Update()
+    void LateUpdate()
     {
         Shoot();
         useGun();
+        reload();
+        useAxe();
+        Attack();
     }
     void Shoot()
     {
-        if(Mouse.current.rightButton.isPressed && Time.time > nextShot && currentAmmo > 0)
+        if(Mouse.current.leftButton.isPressed && Time.time > nextShot && currentAmmo > 0 && IsHoldingGun == true && IsReloading == false && Player.Instance.IsRun==false)
         {
+            anim.Play("Gun.Shoot", 0, 0f);
             nextShot = Time.time + timeBtwShots;
             Instantiate(bulletPrefabs, firePos.position, firePos.rotation);
             currentAmmo--;
             Debug.Log("Current Ammo: " + currentAmmo);
-            anim.SetBool("IsShoot", true);
+
         }
-        else
-        {
-            anim.SetBool("IsShoot", false);
-        }
+        
     }
     void useGun()
     {
-        if (Keyboard.current.gKey.wasPressedThisFrame && Time.time > nextShot && currentAmmo > 0)
+        if (Keyboard.current.digit2Key.wasPressedThisFrame && IsHoldingGun == false)
         {
-            anim.SetBool("IsGun", true);
+            anim.SetInteger("WeaponType", 1);
+            IsHoldingGun = true;
+            IsHoldingAxe = false;
+            Debug.Log("EQUIP: " + anim.GetInteger("WeaponType"));
+
+
         }
-        else
+        else if (Keyboard.current.digit2Key.wasPressedThisFrame && IsHoldingGun==true)
         {
-            anim.SetBool("IsGun", false);
+            anim.SetInteger("WeaponType", 0);
+            IsHoldingGun = false;
+            Debug.Log("UNEQUIP: " + anim.GetInteger("WeaponType"));
+
         }
     }
+    async void reload()
+    {
+        if (Keyboard.current.rKey.wasPressedThisFrame && currentAmmo < maxAmmo && IsReloading==false && IsHoldingGun == true)
+        {
+            IsReloading = true;
+            anim.SetBool("IsReload", true);
+            await Awaitable.WaitForSecondsAsync(2f);
+            currentAmmo = maxAmmo;
+            anim.SetBool("IsReload", false);
+            IsReloading = false;
+            Debug.Log("Reloaded! Current Ammo: " + currentAmmo);
+            
+        }
+        if (currentAmmo == maxAmmo)
+        {
+            IsReloading = false;
+            anim.SetBool("IsReload", false);
+        }
+    }
+
+    void useAxe()
+    {
+        if (Keyboard.current.digit1Key.wasPressedThisFrame && IsHoldingAxe == false)
+        {
+            anim.SetInteger("WeaponType", 2);
+            IsHoldingAxe = true;
+            IsHoldingGun = false;
+            Debug.Log("EQUIP: " + anim.GetInteger("WeaponType"));
+
+
+        }
+        else if (Keyboard.current.digit1Key.wasPressedThisFrame && IsHoldingAxe == true)
+        {
+            anim.SetInteger("WeaponType", 0);
+            IsHoldingAxe = false;
+            Debug.Log("UNEQUIP: " + anim.GetInteger("WeaponType"));
+        }
+    }
+    void Attack()
+    {
+        if (Mouse.current.leftButton.isPressed && Time.time > nextAttack && IsHoldingAxe==true && Player.Instance.IsRun == false)
+        {
+            anim.Play("Axe.Axe_attack", 0, 0f);
+            nextAttack = Time.time + timeBtwAttacks;
+        }
+    }
+      
 }
