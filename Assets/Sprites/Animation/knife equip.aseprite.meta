@@ -129,7 +129,7 @@ ScriptedImporter:
   animatedSpriteImportData:
   - name: Frame_0
     originalName: 
-    pivot: {x: 0.5, y: -0.3529412}
+    pivot: {x: 0.5, y: -0.5294118}
     alignment: 9
     border: {x: 0, y: 0, z: 0, w: 0}
     customData: 
@@ -150,7 +150,7 @@ ScriptedImporter:
     uvTransform: {x: 4, y: 38}
   - name: Frame_1
     originalName: 
-    pivot: {x: 0.5, y: -0.3529412}
+    pivot: {x: 0.5, y: -0.5294118}
     alignment: 9
     border: {x: 0, y: 0, z: 0, w: 0}
     customData: 
@@ -171,7 +171,7 @@ ScriptedImporter:
     uvTransform: {x: 32, y: 38}
   - name: Frame_2
     originalName: 
-    pivot: {x: 0.5, y: -0.27272728}
+    pivot: {x: 0.5, y: -0.18181819}
     alignment: 9
     border: {x: 0, y: 0, z: 0, w: 0}
     customData: 
@@ -192,7 +192,7 @@ ScriptedImporter:
     uvTransform: {x: 32, y: 4}
   - name: Frame_3
     originalName: 
-    pivot: {x: 0.5, y: -0.23076925}
+    pivot: {x: 0.5, y: 0}
     alignment: 9
     border: {x: 0, y: 0, z: 0, w: 0}
     customData: 
@@ -231,7 +231,7 @@ ScriptedImporter:
       additiveSortOrder: 0
       cellRect:
         x: 6
-        y: 6
+        y: 9
         width: 20
         height: 17
       spriteId: ae065e89b95e64c4b9cfbba47a29e6e9
@@ -240,7 +240,7 @@ ScriptedImporter:
       additiveSortOrder: 0
       cellRect:
         x: 6
-        y: 6
+        y: 9
         width: 20
         height: 17
       spriteId: fe3415e38e501644fb5d7c9791ad53fc
@@ -249,7 +249,7 @@ ScriptedImporter:
       additiveSortOrder: 0
       cellRect:
         x: 6
-        y: 6
+        y: 4
         width: 20
         height: 22
       spriteId: 1c2cb05704419704daff634e087809e6
@@ -258,7 +258,7 @@ ScriptedImporter:
       additiveSortOrder: 0
       cellRect:
         x: 6
-        y: 6
+        y: 0
         width: 20
         height: 26
       spriteId: 153a2546f7ce7974b8450599be604af4

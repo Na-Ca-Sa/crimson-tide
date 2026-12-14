@@ -1,13 +1,9 @@
 using System.Collections.Generic;
 using TMPro;
-using Unity.VisualScripting;
-using Unity.VisualScripting.Antlr3.Runtime.Tree;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
-using UnityEngine.tvOS;
 using UnityEngine.UI;
-using static UnityEditor.ShaderGraph.Internal.KeywordDependentCollection;
 
 public class Inventory : MonoBehaviour
 {
@@ -46,6 +42,11 @@ public class Inventory : MonoBehaviour
     private List<Slot> allSlots = new List<Slot>();
     private Slot draggedSlot = null;
     private bool isDragging = false;
+    private int lastPickupFrame = -1;
+
+    // Cho MeleeCombat biết khi nào chuột đang được dùng cho việc khác.
+    public bool IsOpen => container.activeSelf;
+    public bool IsUsingMouseOnItem => isDragging || hoveredItem != null || lastPickupFrame == Time.frameCount;
     private void Awake()
     {
         Instance = this;
@@ -87,7 +88,8 @@ public class Inventory : MonoBehaviour
         UpdateItemDescription();
     }
 
-    public void AddItem(ItemSO itemToAdd, int amount)
+    // Trả về số lượng KHÔNG nhét vừa túi.
+    public int AddItem(ItemSO itemToAdd, int amount, int durability = -1)
     {
         int remaining = amount;
 
@@ -109,7 +111,7 @@ public class Inventory : MonoBehaviour
                     if (remaining <= 0)
                     {
                         PopulateCraftingGrid();
-                        return; // no remainder
+                        return 0; // no remainder
                     }
                 }
             }
@@ -120,13 +122,13 @@ public class Inventory : MonoBehaviour
             if (!slot.HasItem()) // place item in empty slot
             {
                 int amountToPlace = Mathf.Min(itemToAdd.maxStackSize, remaining);
-                slot.SetItem(itemToAdd, amountToPlace);
+                slot.SetItem(itemToAdd, amountToPlace, durability);
                 remaining -= amountToPlace;
 
                 if (remaining <= 0)
                 {
                     PopulateCraftingGrid();
-                    return; 
+                    return 0;
                 }
             }
         }
@@ -137,6 +139,7 @@ public class Inventory : MonoBehaviour
         }
 
         PopulateCraftingGrid();
+        return remaining;
     }
 
     private void StartDrag()
@@ -218,14 +221,15 @@ public class Inventory : MonoBehaviour
         {
             ItemSO tempItem = to.GetItem();
             int tempAmount = to.GetAmount();
+            int tempDurability = to.GetDurability();
 
-            to.SetItem(from.GetItem(), from.GetAmount());
-            from.SetItem(tempItem, tempAmount);
+            to.SetItem(from.GetItem(), from.GetAmount(), from.GetDurability());
+            from.SetItem(tempItem, tempAmount, tempDurability);
             return;
         }
 
         // Empty slot
-        to.SetItem(from.GetItem(), from.GetAmount());
+        to.SetItem(from.GetItem(), from.GetAmount(), from.GetDurability());
         from.ClearSlot();
 
         PopulateCraftingGrid();
@@ -324,8 +328,13 @@ public class Inventory : MonoBehaviour
         if (distanceToItem > pickupRange)
             return;
 
-        AddItem(hoveredItem.item, hoveredItem.amount);
-        Destroy(hoveredItem.gameObject);
+        lastPickupFrame = Time.frameCount;
+
+        int leftover = AddItem(hoveredItem.item, hoveredItem.amount, hoveredItem.durability);
+        if (leftover > 0)
+            hoveredItem.amount = leftover; // túi đầy: phần dư nằm lại dưới đất
+        else
+            Destroy(hoveredItem.gameObject);
         hoveredItem = null;
         hoveredSpriteRenderer = null;
     }
@@ -378,6 +387,7 @@ public class Inventory : MonoBehaviour
         Item item = dropped.GetComponent<Item>();
         item.item = itemSO;
         item.amount = equippedSlot.GetAmount();
+        item.durability = equippedSlot.GetDurability();
 
         equippedSlot.ClearSlot();
     }
@@ -420,6 +430,12 @@ public class Inventory : MonoBehaviour
         {
             equippedSlot.SetItem(equippedSlot.GetItem(), newAmount);
         }
+    }
+
+    public void DamageEquippedWeapon(int amount)
+    {
+        hotbarSlots[equippedHotbarIndex].ReduceDurability(amount);
+        PopulateCraftingGrid();
     }
 
     public ItemSO GetEquippedItem()
