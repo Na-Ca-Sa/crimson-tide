@@ -1425,6 +1425,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Controiler
   anim: {fileID: 257982147}
+  IsRun: 0
+  IsWalk: 0
 --- !u!114 &257982142
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1607,7 +1609,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Gun
   firePos: {fileID: 747104908}
   bulletPrefabs: {fileID: 8648055169999384000, guid: abe02401327259f409096083ac060aab, type: 3}
-  timeBtwShots: 0.15
+  timeBtwShots: 0.2
+  timeBtwAttacks: 0.5
   maxAmmo: 24
   anim: {fileID: 257982147}
   currentAmmo: 24

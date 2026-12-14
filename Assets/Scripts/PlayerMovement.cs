@@ -5,17 +5,19 @@ using UnityEngine.InputSystem;
 [RequireComponent(typeof(Rigidbody2D))]
 public sealed class Player : MonoBehaviour
 {
+    public static Player Instance;
     private Rigidbody2D rb;
     private Vector2 moveInput;
 
     [SerializeField] private Animator anim;
 
-    private bool IsRun;
-    private bool IsWalk;
+    public bool IsRun;
+    public bool IsWalk;
 
     private void Awake()
     {
         rb = GetComponent<Rigidbody2D>();
+        Instance = this;
     }
 
     private void Start()
