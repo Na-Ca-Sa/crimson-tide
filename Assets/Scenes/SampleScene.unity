@@ -1613,6 +1613,8 @@ MonoBehaviour:
   timeBtwShots: 0.2
   maxAmmo: 24
   anim: {fileID: 257982147}
+  IsHoldingGun: 0
+  IsHoldingAxe: 0
   currentAmmo: 24
 --- !u!114 &257982150
 MonoBehaviour:
@@ -1846,6 +1848,14 @@ PrefabInstance:
       propertyPath: m_SortingOrder
       value: -99
       objectReference: {fileID: 0}
+    - target: {fileID: 1676935898284960976, guid: 1479ef79f3351ba4fac08f516bbe77a9, type: 3}
+      propertyPath: m_Enabled
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1746359870154194047, guid: 1479ef79f3351ba4fac08f516bbe77a9, type: 3}
+      propertyPath: m_Enabled
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 2067522237661070376, guid: 1479ef79f3351ba4fac08f516bbe77a9, type: 3}
       propertyPath: m_LocalPosition.x
       value: 13.61675
@@ -1901,6 +1911,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 8195175784099398908, guid: 1479ef79f3351ba4fac08f516bbe77a9, type: 3}
       insertIndex: -1
       addedObject: {fileID: 268957424}
+    - targetCorrespondingSourceObject: {fileID: 5029158977730676025, guid: 1479ef79f3351ba4fac08f516bbe77a9, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1870108710}
   m_SourcePrefab: {fileID: 100100000, guid: 1479ef79f3351ba4fac08f516bbe77a9, type: 3}
 --- !u!1 &268957423 stripped
 GameObject:
@@ -7402,6 +7415,52 @@ MonoBehaviour:
   playerLight: {fileID: 1231415187}
   playerLightMask: {fileID: 1591813393}
   flashLight: {fileID: 1231415187}
+--- !u!1 &1431232687
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1431232688}
+  - component: {fileID: 1431232689}
+  m_Layer: 0
+  m_Name: CursorManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1431232688
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1431232687}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1431232689
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1431232687}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ef1965cda0f86bd4ea33ac5ccb03df76, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CursorManager
+  NormalCursor: {fileID: 2800000, guid: 77d9e63f2a5bea54ba3131c5af7b11e6, type: 3}
+  ShootCursor: {fileID: 2800000, guid: 2531fb81d65a8bb43b53243334d2ebcb, type: 3}
 --- !u!1 &1479887754
 GameObject:
   m_ObjectHideFlags: 0
@@ -9622,6 +9681,49 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1853048624}
   m_CullTransparentMesh: 1
+--- !u!1 &1870108705 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5029158977730676025, guid: 1479ef79f3351ba4fac08f516bbe77a9, type: 3}
+  m_PrefabInstance: {fileID: 268957422}
+  m_PrefabAsset: {fileID: 0}
+--- !u!19719996 &1870108710
+TilemapCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1870108705}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 1
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: 0, y: 0}
+  m_MaximumTileChangeCount: 1000
+  m_ExtrusionFactor: 0
+  m_UseDelaunayMesh: 0
 --- !u!1001 &1874897399
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -11454,6 +11556,7 @@ SceneRoots:
   - {fileID: 1410680837}
   - {fileID: 519420032}
   - {fileID: 619394802}
+  - {fileID: 1431232688}
   - {fileID: 257982138}
   - {fileID: 1809383167}
   - {fileID: 115740861}
