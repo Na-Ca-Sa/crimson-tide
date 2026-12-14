@@ -17,6 +17,16 @@ public class Inventory : MonoBehaviour
     public GameObject inventorySlotParent;
     public GameObject container;
 
+    public GameObject inventoryPanel;
+    public GameObject craftingPanel;
+
+    public Image inventoryTabBTN;
+    public Sprite defaultInventorySprite;
+    public Sprite selectedInventorySprite;
+    public Image craftingTabBTN;
+    public Sprite defaultCraftingSprite;
+    public Sprite selectedCraftingSprite;
+
     public Sprite defaultSlotSprite;
     public Sprite selectedSlotSprite;
     public Sprite hoveringSlot;
@@ -71,6 +81,8 @@ public class Inventory : MonoBehaviour
         itemDescriptionParent.SetActive(false);
 
         dragContainer.SetActive(false);
+
+        ShowInventoryTab();
     }
 
     // Update is called once per frame
@@ -103,11 +115,23 @@ public class Inventory : MonoBehaviour
         UpdateItemDescription();
     }
 
-    public void AddItem(ItemSO itemToAdd, int amount)
+    public int AddItem(ItemSO itemToAdd, int amount, bool hotbarFirst = false)
     {
         int remaining = amount;
 
-        foreach (Slot slot in allSlots) // loop through all slots in the inventory and hotbar
+        List<Slot> targetSlots = new List<Slot>();
+
+        if (hotbarFirst)
+        {
+            targetSlots.AddRange(hotbarSlots);
+            targetSlots.AddRange(inventorySlots);
+        }
+        else
+        {
+            targetSlots.AddRange(allSlots);
+        }
+
+        foreach (Slot slot in targetSlots) // loop through all slots in the inventory and hotbar
         {
             if (slot.HasItem() && slot.GetItem() == itemToAdd) // stack item
             {
@@ -125,25 +149,26 @@ public class Inventory : MonoBehaviour
                     if (remaining <= 0)
                     {
                         PopulateCraftingGrid();
-                        return; // no remainder
+                        break; // no remainder
                     }
                 }
             }
         }
 
-        foreach (Slot slot in allSlots)
+        foreach (Slot slot in targetSlots)
         {
+            if (remaining <= 0)
+            {
+                PopulateCraftingGrid();
+                break;
+            }
+
             if (!slot.HasItem()) // place item in empty slot
             {
                 int amountToPlace = Mathf.Min(itemToAdd.maxStackSize, remaining);
+
                 slot.SetItem(itemToAdd, amountToPlace);
                 remaining -= amountToPlace;
-
-                if (remaining <= 0)
-                {
-                    PopulateCraftingGrid();
-                    return; 
-                }
             }
         }
 
@@ -153,6 +178,8 @@ public class Inventory : MonoBehaviour
         }
 
         PopulateCraftingGrid();
+
+        return remaining;
     }
 
     private void StartDrag()
@@ -353,11 +380,21 @@ public class Inventory : MonoBehaviour
         }
 
         float distanceToItem = Vector2.Distance(playerPosition.position, hoveredItem.transform.position);
+
         if (distanceToItem > pickupRange)
             return;
 
-        AddItem(hoveredItem.item, hoveredItem.amount);
-        Destroy(hoveredItem.gameObject);
+        int remaining = AddItem(hoveredItem.item, hoveredItem.amount, true);
+
+        if (remaining <= 0)
+        {
+            Destroy(hoveredItem.gameObject);
+        }
+        else
+        {
+            hoveredItem.amount = remaining;
+        }
+
         hoveredItem = null;
         hoveredSpriteRenderer = null;
     }
@@ -559,5 +596,25 @@ public class Inventory : MonoBehaviour
 
         return true;
     }
+
+    public void ShowInventoryTab()
+    {
+        inventoryPanel.SetActive(true);
+        craftingPanel.SetActive(false);
+
+        inventoryTabBTN.sprite = selectedInventorySprite;
+        craftingTabBTN.sprite = defaultCraftingSprite;
+    }
+
+    public void ShowCraftingTab()
+    {
+        inventoryPanel.SetActive(false);
+        craftingPanel.SetActive(true);
+
+        inventoryTabBTN.sprite = defaultInventorySprite;
+        craftingTabBTN.sprite = selectedCraftingSprite;
+    }
 }
+
+
 
