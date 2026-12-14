@@ -26,7 +26,7 @@ public class EnemyHealth : MonoBehaviour
 
     void Update()
     {
-        currentHealth -= 10;
+        currentHealth -= 1;
         Debug.Log("Enemy Health: " + currentHealth);
         if (currentHealth <= 0)
         {

@@ -22,7 +22,8 @@ public class StatsManager : MonoBehaviour
     public int currentStamina;
 
     [Header("Movement Stats")]
-    [SerializeField]public float moveSpeed = 5f;
+    [SerializeField]public float WalkSpeed = 3f;
+    [SerializeField] public float RunSpeed = 6f;
 
     private void Awake()
     {

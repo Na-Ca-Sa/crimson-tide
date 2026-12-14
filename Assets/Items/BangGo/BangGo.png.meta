@@ -110,12 +110,20 @@ TextureImporter:
         width: 32
         height: 12
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
-      physicsShape: []
-      tessellationDetail: -1
+      physicsShape:
+      - - {x: 15, y: -2}
+        - {x: 15, y: 2}
+        - {x: 12, y: 5}
+        - {x: -12, y: 5}
+        - {x: -15, y: 2}
+        - {x: -15, y: -2}
+        - {x: -12, y: -5}
+        - {x: 12, y: -5}
+      tessellationDetail: 1
       bones: []
       spriteID: bf6bb74f911018210800000000000000
       internalID: 1333348175665936123
@@ -127,7 +135,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: 61c30a61fa488d746ad4e2e3956b56f4
     internalID: 0
     vertices: []
     indices: 
