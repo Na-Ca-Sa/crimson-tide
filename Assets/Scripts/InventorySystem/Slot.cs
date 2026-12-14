@@ -94,6 +94,7 @@ public class Slot : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
 
     public void OnPointerEnter(PointerEventData eventData)
     {
+        if (!Inventory.Instance.container.activeInHierarchy) return;
         hovering = true;
     }
 

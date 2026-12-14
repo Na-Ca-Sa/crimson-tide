@@ -16,7 +16,14 @@ public class Inventory : MonoBehaviour
     public GameObject hotbarObj;
     public GameObject inventorySlotParent;
     public GameObject container;
+
+    public Sprite defaultSlotSprite;
+    public Sprite selectedSlotSprite;
+    public Sprite hoveringSlot;
+
+    public GameObject dragContainer;
     public Image dragIcon;
+    public Image dragBackground;
 
     public Transform playerPosition;
     public float pickupRange = 2f;
@@ -44,6 +51,7 @@ public class Inventory : MonoBehaviour
     private List<Slot> inventorySlots = new List<Slot>();
     private List<Slot> hotbarSlots = new List<Slot>();
     private List<Slot> allSlots = new List<Slot>();
+
     private Slot draggedSlot = null;
     private bool isDragging = false;
     private void Awake()
@@ -61,15 +69,23 @@ public class Inventory : MonoBehaviour
     {
         container.SetActive(false);
         itemDescriptionParent.SetActive(false);
+
+        dragContainer.SetActive(false);
     }
 
     // Update is called once per frame
     void Update()
     {
         if (Keyboard.current != null && Keyboard.current.iKey.wasPressedThisFrame)
-        { 
+        {
             // Debug.Log("Key pressed");
             container.SetActive(!container.activeInHierarchy);
+
+            dragContainer.SetActive(false);
+
+            draggedSlot = null;
+            isDragging = false;
+
         }
         // Debug.Log(container.activeInHierarchy);
 
@@ -80,9 +96,9 @@ public class Inventory : MonoBehaviour
         UpdateDragItemPosition();
         EndDrag();
 
+        UpdateSlotVisuals();
         HandleHotbarSelection();
         HandleDropEquippedItem();
-        UpdateHotbarOpacity();
 
         UpdateItemDescription();
     }
@@ -141,6 +157,7 @@ public class Inventory : MonoBehaviour
 
     private void StartDrag()
     {
+        if (!container.activeInHierarchy) return;
         if (Mouse.current != null && Mouse.current.leftButton.wasPressedThisFrame)
         {
             Slot hovered = GetHoveredSlot();
@@ -150,11 +167,18 @@ public class Inventory : MonoBehaviour
                 draggedSlot = hovered;
                 isDragging = true;
 
-                // show drag icon
+                // Show the entire drag object
+                dragContainer.SetActive(true);
+                //dragContainer.transform.SetAsLastSibling();
+
+                // Set item icon
                 dragIcon.sprite = hovered.GetItem().icon;
-                dragIcon.preserveAspect = true; // keep the aspect ratio of the icon image
-                dragIcon.color = new Color(1, 1, 1, 0.5f); // change alpha value
+                dragIcon.preserveAspect = true;
+                dragIcon.color = new Color(1, 1, 1, 0.5f);
                 dragIcon.enabled = true;
+
+                // Show background
+                dragBackground.enabled = true;
             }
         }
     }
@@ -163,11 +187,18 @@ public class Inventory : MonoBehaviour
     {
         if(Mouse.current.leftButton.wasReleasedThisFrame && isDragging)
         {
+            Debug.Log("enddrag");
+
             Slot hovered = GetHoveredSlot();
+
+            Debug.Log(hovered != null
+            ? "Dropped on: " + hovered.name
+            : "No slot detected!");
 
             HandleDrop(draggedSlot, hovered);
 
-            dragIcon.enabled = false;
+            dragContainer.SetActive(false);
+
             draggedSlot = null;
             isDragging = false;
         }
@@ -230,11 +261,12 @@ public class Inventory : MonoBehaviour
 
         PopulateCraftingGrid();
     }
+
     private void UpdateDragItemPosition()
     {
         if (isDragging)
         {
-            dragIcon.transform.position = Mouse.current.position.ReadValue();
+            dragContainer.transform.position = Mouse.current.position.ReadValue();
         }
     }
 
@@ -330,18 +362,32 @@ public class Inventory : MonoBehaviour
         hoveredSpriteRenderer = null;
     }
 
-    private void UpdateHotbarOpacity()
+    private void UpdateSlotVisuals()
     {
-        for (int i = 0; i < hotbarSlots.Count; i++)
+        foreach (Slot slot in allSlots)
         {
-            Image icon = hotbarSlots[i].GetComponent<Image>();
-            if (icon != null)
+            Image slotImage = slot.GetComponent<Image>();
+
+            if (slotImage == null)
+                continue;
+
+            bool isSelected = hotbarSlots.IndexOf(slot) == equippedHotbarIndex;
+
+            if (slot.hovering)
             {
-                icon.color = (i == equippedHotbarIndex) ? new Color(1, 1, 1, equippedOpacity) : new Color(1, 1, 1, normalOpacity);
+                slotImage.sprite = hoveringSlot;
+            }
+            else if (isSelected)
+            {
+                slotImage.sprite = selectedSlotSprite;
+            }
+            else
+            {
+                slotImage.sprite = defaultSlotSprite;
             }
         }
     }
-    
+
     private void HandleHotbarSelection()
     {
         for (int i = 0; i < hotbarSlots.Count; i++)
@@ -354,7 +400,6 @@ public class Inventory : MonoBehaviour
             if (Keyboard.current[targetKey].wasPressedThisFrame)
             {
                 equippedHotbarIndex = i;
-                UpdateHotbarOpacity();
             }
         }
     }

@@ -10329,8 +10329,8 @@ MonoBehaviour:
   currentThirst: 0
   maxHunger: 100
   currentHunger: 0
-  maxToxic: 100
-  currentToxic: 0
+  maxStamina: 100
+  currentStamina: 0
   moveSpeed: 3.6
 --- !u!1 &1809383163
 GameObject:
