@@ -1,13 +1,9 @@
 using System.Collections.Generic;
 using TMPro;
-using Unity.VisualScripting;
-using Unity.VisualScripting.Antlr3.Runtime.Tree;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
-using UnityEngine.tvOS;
 using UnityEngine.UI;
-using static UnityEditor.ShaderGraph.Internal.KeywordDependentCollection;
 
 public class Inventory : MonoBehaviour
 {
@@ -16,7 +12,24 @@ public class Inventory : MonoBehaviour
     public GameObject hotbarObj;
     public GameObject inventorySlotParent;
     public GameObject container;
+
+    public GameObject inventoryPanel;
+    public GameObject craftingPanel;
+
+    public Image inventoryTabBTN;
+    public Sprite defaultInventorySprite;
+    public Sprite selectedInventorySprite;
+    public Image craftingTabBTN;
+    public Sprite defaultCraftingSprite;
+    public Sprite selectedCraftingSprite;
+
+    public Sprite defaultSlotSprite;
+    public Sprite selectedSlotSprite;
+    public Sprite hoveringSlot;
+
+    public GameObject dragContainer;
     public Image dragIcon;
+    public Image dragBackground;
 
     public Transform playerPosition;
     public float pickupRange = 2f;
@@ -44,8 +57,14 @@ public class Inventory : MonoBehaviour
     private List<Slot> inventorySlots = new List<Slot>();
     private List<Slot> hotbarSlots = new List<Slot>();
     private List<Slot> allSlots = new List<Slot>();
+
     private Slot draggedSlot = null;
     private bool isDragging = false;
+    private int lastPickupFrame = -1;
+
+    // Cho MeleeCombat biết khi nào chuột đang được dùng cho việc khác.
+    public bool IsOpen => container.activeSelf;
+    public bool IsUsingMouseOnItem => isDragging || hoveredItem != null || lastPickupFrame == Time.frameCount;
     private void Awake()
     {
         Instance = this;
@@ -61,15 +80,25 @@ public class Inventory : MonoBehaviour
     {
         container.SetActive(false);
         itemDescriptionParent.SetActive(false);
+
+        dragContainer.SetActive(false);
+
+        ShowInventoryTab();
     }
 
     // Update is called once per frame
     void Update()
     {
         if (Keyboard.current != null && Keyboard.current.iKey.wasPressedThisFrame)
-        { 
+        {
             // Debug.Log("Key pressed");
             container.SetActive(!container.activeInHierarchy);
+
+            dragContainer.SetActive(false);
+
+            draggedSlot = null;
+            isDragging = false;
+
         }
         // Debug.Log(container.activeInHierarchy);
 
@@ -80,18 +109,30 @@ public class Inventory : MonoBehaviour
         UpdateDragItemPosition();
         EndDrag();
 
+        UpdateSlotVisuals();
         HandleHotbarSelection();
         HandleDropEquippedItem();
-        UpdateHotbarOpacity();
 
         UpdateItemDescription();
     }
 
-    public void AddItem(ItemSO itemToAdd, int amount)
+    public int AddItem(ItemSO itemToAdd, int amount, bool hotbarFirst = false, int durability = -1)
     {
         int remaining = amount;
 
-        foreach (Slot slot in allSlots) // loop through all slots in the inventory and hotbar
+        List<Slot> targetSlots = new List<Slot>();
+
+        if (hotbarFirst)
+        {
+            targetSlots.AddRange(hotbarSlots);
+            targetSlots.AddRange(inventorySlots);
+        }
+        else
+        {
+            targetSlots.AddRange(allSlots);
+        }
+
+        foreach (Slot slot in targetSlots) // loop through all slots in the inventory and hotbar
         {
             if (slot.HasItem() && slot.GetItem() == itemToAdd) // stack item
             {
@@ -109,24 +150,31 @@ public class Inventory : MonoBehaviour
                     if (remaining <= 0)
                     {
                         PopulateCraftingGrid();
-                        return; // no remainder
+                        return 0; // no remainder
                     }
                 }
             }
         }
 
-        foreach (Slot slot in allSlots)
+        foreach (Slot slot in targetSlots)
         {
+            if (remaining <= 0)
+            {
+                PopulateCraftingGrid();
+                break;
+            }
+
             if (!slot.HasItem()) // place item in empty slot
             {
                 int amountToPlace = Mathf.Min(itemToAdd.maxStackSize, remaining);
-                slot.SetItem(itemToAdd, amountToPlace);
+
+                slot.SetItem(itemToAdd, amountToPlace, durability);
                 remaining -= amountToPlace;
 
                 if (remaining <= 0)
                 {
                     PopulateCraftingGrid();
-                    return; 
+                    return 0;
                 }
             }
         }
@@ -137,10 +185,13 @@ public class Inventory : MonoBehaviour
         }
 
         PopulateCraftingGrid();
+
+        return remaining;
     }
 
     private void StartDrag()
     {
+        if (!container.activeInHierarchy) return;
         if (Mouse.current != null && Mouse.current.leftButton.wasPressedThisFrame)
         {
             Slot hovered = GetHoveredSlot();
@@ -150,11 +201,18 @@ public class Inventory : MonoBehaviour
                 draggedSlot = hovered;
                 isDragging = true;
 
-                // show drag icon
+                // Show the entire drag object
+                dragContainer.SetActive(true);
+                //dragContainer.transform.SetAsLastSibling();
+
+                // Set item icon
                 dragIcon.sprite = hovered.GetItem().icon;
-                dragIcon.preserveAspect = true; // keep the aspect ratio of the icon image
-                dragIcon.color = new Color(1, 1, 1, 0.5f); // change alpha value
+                dragIcon.preserveAspect = true;
+                dragIcon.color = new Color(1, 1, 1, 0.5f);
                 dragIcon.enabled = true;
+
+                // Show background
+                dragBackground.enabled = true;
             }
         }
     }
@@ -163,11 +221,18 @@ public class Inventory : MonoBehaviour
     {
         if(Mouse.current.leftButton.wasReleasedThisFrame && isDragging)
         {
+            Debug.Log("enddrag");
+
             Slot hovered = GetHoveredSlot();
+
+            Debug.Log(hovered != null
+            ? "Dropped on: " + hovered.name
+            : "No slot detected!");
 
             HandleDrop(draggedSlot, hovered);
 
-            dragIcon.enabled = false;
+            dragContainer.SetActive(false);
+
             draggedSlot = null;
             isDragging = false;
         }
@@ -218,23 +283,25 @@ public class Inventory : MonoBehaviour
         {
             ItemSO tempItem = to.GetItem();
             int tempAmount = to.GetAmount();
+            int tempDurability = to.GetDurability();
 
-            to.SetItem(from.GetItem(), from.GetAmount());
-            from.SetItem(tempItem, tempAmount);
+            to.SetItem(from.GetItem(), from.GetAmount(), from.GetDurability());
+            from.SetItem(tempItem, tempAmount, tempDurability);
             return;
         }
 
         // Empty slot
-        to.SetItem(from.GetItem(), from.GetAmount());
+        to.SetItem(from.GetItem(), from.GetAmount(), from.GetDurability());
         from.ClearSlot();
 
         PopulateCraftingGrid();
     }
+
     private void UpdateDragItemPosition()
     {
         if (isDragging)
         {
-            dragIcon.transform.position = Mouse.current.position.ReadValue();
+            dragContainer.transform.position = Mouse.current.position.ReadValue();
         }
     }
 
@@ -321,27 +388,57 @@ public class Inventory : MonoBehaviour
         }
 
         float distanceToItem = Vector2.Distance(playerPosition.position, hoveredItem.transform.position);
+
         if (distanceToItem > pickupRange)
             return;
 
-        AddItem(hoveredItem.item, hoveredItem.amount);
-        Destroy(hoveredItem.gameObject);
+        lastPickupFrame = Time.frameCount;
+
+        int remaining = AddItem(hoveredItem.item, hoveredItem.amount, true, hoveredItem.durability);
+
+        if (remaining <= 0)
+        {
+            Destroy(hoveredItem.gameObject);
+        }
+        else
+        {
+            hoveredItem.amount = remaining;
+        }
+
+        lastPickupFrame = Time.frameCount;
+
+        lastPickupFrame = Time.frameCount;
+
         hoveredItem = null;
         hoveredSpriteRenderer = null;
     }
 
-    private void UpdateHotbarOpacity()
+    private void UpdateSlotVisuals()
     {
-        for (int i = 0; i < hotbarSlots.Count; i++)
+        foreach (Slot slot in allSlots)
         {
-            Image icon = hotbarSlots[i].GetComponent<Image>();
-            if (icon != null)
+            Image slotImage = slot.GetComponent<Image>();
+
+            if (slotImage == null)
+                continue;
+
+            bool isSelected = hotbarSlots.IndexOf(slot) == equippedHotbarIndex;
+
+            if (slot.hovering)
             {
-                icon.color = (i == equippedHotbarIndex) ? new Color(1, 1, 1, equippedOpacity) : new Color(1, 1, 1, normalOpacity);
+                slotImage.sprite = hoveringSlot;
+            }
+            else if (isSelected)
+            {
+                slotImage.sprite = selectedSlotSprite;
+            }
+            else
+            {
+                slotImage.sprite = defaultSlotSprite;
             }
         }
     }
-    
+
     private void HandleHotbarSelection()
     {
         for (int i = 0; i < hotbarSlots.Count; i++)
@@ -354,7 +451,6 @@ public class Inventory : MonoBehaviour
             if (Keyboard.current[targetKey].wasPressedThisFrame)
             {
                 equippedHotbarIndex = i;
-                UpdateHotbarOpacity();
             }
         }
     }
@@ -378,6 +474,7 @@ public class Inventory : MonoBehaviour
         Item item = dropped.GetComponent<Item>();
         item.item = itemSO;
         item.amount = equippedSlot.GetAmount();
+        item.durability = equippedSlot.GetDurability();
 
         equippedSlot.ClearSlot();
     }
@@ -420,6 +517,12 @@ public class Inventory : MonoBehaviour
         {
             equippedSlot.SetItem(equippedSlot.GetItem(), newAmount);
         }
+    }
+
+    public void DamageEquippedWeapon(int amount)
+    {
+        hotbarSlots[equippedHotbarIndex].ReduceDurability(amount);
+        PopulateCraftingGrid();
     }
 
     public ItemSO GetEquippedItem()
@@ -514,5 +617,25 @@ public class Inventory : MonoBehaviour
 
         return true;
     }
+
+    public void ShowInventoryTab()
+    {
+        inventoryPanel.SetActive(true);
+        craftingPanel.SetActive(false);
+
+        inventoryTabBTN.sprite = selectedInventorySprite;
+        craftingTabBTN.sprite = defaultCraftingSprite;
+    }
+
+    public void ShowCraftingTab()
+    {
+        inventoryPanel.SetActive(false);
+        craftingPanel.SetActive(true);
+
+        inventoryTabBTN.sprite = defaultInventorySprite;
+        craftingTabBTN.sprite = selectedCraftingSprite;
+    }
 }
+
+
 

@@ -1,41 +1,53 @@
+using System.Collections;
 using UnityEngine;
-using UnityEngine.Rendering.Universal;
 
 public class EnemyHealth : MonoBehaviour
 {
-    [SerializeField]int maxHealth = 200;
+    [SerializeField] int maxHealth = 100;
     int currentHealth;
+    bool isDead;
     [SerializeField] private Animator anim;
     [SerializeField] LOS los;
     SpriteRenderer sr;
     Color c;
 
-
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-        currentHealth = maxHealth;
-    }
-
-    // Update is called once per frame
     void Awake()
     {
         sr = GetComponent<SpriteRenderer>();
         c = sr.color;
+        currentHealth = maxHealth;
     }
 
-    void Update()
+    public void TakeDamage(int damage)
     {
-        currentHealth -= 1;
-        Debug.Log("Enemy Health: " + currentHealth);
+        if (isDead) return;
+
+        currentHealth -= damage;
+        Debug.Log(name + " Health: " + currentHealth);
+
         if (currentHealth <= 0)
-        {
-            anim.SetBool("Dead", true);
-            los.enabled = false;
-            GetComponent<Rigidbody2D>().simulated = false;
-            Destroy(gameObject, 0.67f);
-            
-        }
+            Die();
+        else
+            StartCoroutine(Flash());
+    }
+
+    private IEnumerator Flash()
+    {
+        sr.color = Color.red;
+        yield return new WaitForSeconds(0.1f);
+        sr.color = c;
+    }
+
+    private void Die()
+    {
+        isDead = true;
+        sr.color = c;
+
+        if (anim != null) anim.SetBool("Dead", true);
+        if (los != null) los.enabled = false;
+        if (TryGetComponent(out EnemyAI ai)) ai.enabled = false;
+        if (TryGetComponent(out Rigidbody2D body)) body.simulated = false;
+
+        Destroy(gameObject, 0.67f);
     }
 }
-
