@@ -64,6 +64,7 @@ public class Gun : MonoBehaviour
     {
         if (Keyboard.current.digit2Key.wasPressedThisFrame && IsHoldingGun == false)
         {
+            anim.SetTrigger("EquipGun");
             anim.SetInteger("WeaponType", 1);
             IsHoldingGun = true;
             Debug.Log("EQUIP: " + anim.GetInteger("WeaponType"));
@@ -72,6 +73,7 @@ public class Gun : MonoBehaviour
         }
         else if (Keyboard.current.digit2Key.wasPressedThisFrame && IsHoldingGun==true)
         {
+            anim.SetTrigger("UnequipGun");
             anim.SetInteger("WeaponType", 0);
             IsHoldingGun = false;
             Debug.Log("UNEQUIP: " + anim.GetInteger("WeaponType"));
