@@ -139,7 +139,7 @@ public class Inventory : MonoBehaviour
     {
         if (Keyboard.current != null && Keyboard.current.iKey.wasPressedThisFrame)
         {
-            // Debug.Log("Key pressed");
+            SfxManager.Play("OpenInventory");
             container.SetActive(!container.activeInHierarchy);
 
             if (animateUI && IsOpen)

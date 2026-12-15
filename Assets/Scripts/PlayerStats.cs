@@ -21,7 +21,10 @@ public class PlayerStats : MonoBehaviour
 
     public void TakeDamage(int damage)
     {
-        StatsManager.Instance.currentHealth = Mathf.Max(0, StatsManager.Instance.currentHealth - damage);
+        int previousHealth = StatsManager.Instance.currentHealth;
+        StatsManager.Instance.currentHealth = Mathf.Max(0, previousHealth - damage);
+        if (StatsManager.Instance.currentHealth < previousHealth)
+            SfxManager.Play("PlayerHit");
         if (StatsManager.Instance.currentHealth <= 0)
         {
             Destroy(gameObject);
