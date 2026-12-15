@@ -2411,11 +2411,13 @@ MonoBehaviour:
   firePos: {fileID: 747104908}
   bulletPrefabs: {fileID: 8648055169999384000, guid: abe02401327259f409096083ac060aab, type: 3}
   timeBtwShots: 0.2
+  timeBtwAttacks: 0.5
   maxAmmo: 24
   anim: {fileID: 257982147}
   IsHoldingGun: 0
   IsHoldingAxe: 0
   currentAmmo: 24
+  axeDamage: {fileID: 0}
 --- !u!114 &257982150
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6049,7 +6051,7 @@ MonoBehaviour:
   dragContainer: {fileID: 662835771}
   dragIcon: {fileID: 662835769}
   dragBackground: {fileID: 662835770}
-  playerPosition: {fileID: 0}
+  playerPosition: {fileID: 257982138}
   pickupRange: 2
   equippedOpacity: 0.9
   normalOpacity: 0.5
