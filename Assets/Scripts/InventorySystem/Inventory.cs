@@ -49,14 +49,20 @@ public class Inventory : MonoBehaviour
     public TextMeshProUGUI descriptionItemNameText;
     public TextMeshProUGUI itemDescriptionText;
 
+    public TextMeshProUGUI itemName;
+
     public List<Recipe> allRecipes = new List<Recipe>();
     public Transform craftingGrid;
+    public GameObject itemNeededPanel;
+    public Transform itemNeededGrid;
     public GameObject craftingBtnPrefab;
     public GameObject itemNeededUIPrefab;
 
     private List<Slot> inventorySlots = new List<Slot>();
     private List<Slot> hotbarSlots = new List<Slot>();
     private List<Slot> allSlots = new List<Slot>();
+    private readonly Dictionary<Recipe, Button> craftingButtons = new Dictionary<Recipe, Button>();
+    private CraftingSlotHover hoveredCraftingSlot;
 
     private Slot draggedSlot = null;
     private bool isDragging = false;
@@ -75,6 +81,7 @@ public class Inventory : MonoBehaviour
         allSlots.AddRange(hotbarSlots);
 
         PopulateCraftingGrid();
+        HideCraftingIngredients();
     }
     void Start()
     {
@@ -93,6 +100,11 @@ public class Inventory : MonoBehaviour
         {
             // Debug.Log("Key pressed");
             container.SetActive(!container.activeInHierarchy);
+
+            if (!container.activeInHierarchy)
+                HideCraftingIngredients();
+            else if (craftingPanel != null && craftingPanel.activeInHierarchy)
+                RefreshCraftingButtons();
 
             dragContainer.SetActive(false);
 
@@ -114,6 +126,7 @@ public class Inventory : MonoBehaviour
         HandleDropEquippedItem();
 
         UpdateItemDescription();
+        GetHoverItemName();
     }
 
     public int AddItem(ItemSO itemToAdd, int amount, bool hotbarFirst = false, int durability = -1)
@@ -148,10 +161,7 @@ public class Inventory : MonoBehaviour
                     remaining -= amountToAdd;
                     
                     if (remaining <= 0)
-                    {
-                        PopulateCraftingGrid();
-                        return 0; // no remainder
-                    }
+                        break;
                 }
             }
         }
@@ -159,10 +169,7 @@ public class Inventory : MonoBehaviour
         foreach (Slot slot in targetSlots)
         {
             if (remaining <= 0)
-            {
-                PopulateCraftingGrid();
                 break;
-            }
 
             if (!slot.HasItem()) // place item in empty slot
             {
@@ -171,11 +178,6 @@ public class Inventory : MonoBehaviour
                 slot.SetItem(itemToAdd, amountToPlace, durability);
                 remaining -= amountToPlace;
 
-                if (remaining <= 0)
-                {
-                    PopulateCraftingGrid();
-                    return 0;
-                }
             }
         }
 
@@ -184,8 +186,7 @@ public class Inventory : MonoBehaviour
             Debug.Log("Not enough space in inventory for " + remaining + " " + itemToAdd.itemName);
         }
 
-        PopulateCraftingGrid();
-
+        RefreshCraftingButtons();
         return remaining;
     }
 
@@ -293,8 +294,6 @@ public class Inventory : MonoBehaviour
         // Empty slot
         to.SetItem(from.GetItem(), from.GetAmount(), from.GetDurability());
         from.ClearSlot();
-
-        PopulateCraftingGrid();
     }
 
     private void UpdateDragItemPosition()
@@ -394,6 +393,7 @@ public class Inventory : MonoBehaviour
 
         lastPickupFrame = Time.frameCount;
 
+
         int remaining = AddItem(hoveredItem.item, hoveredItem.amount, true, hoveredItem.durability);
         SfxManager.Play("Pickup");
 
@@ -478,6 +478,7 @@ public class Inventory : MonoBehaviour
         item.durability = equippedSlot.GetDurability();
 
         equippedSlot.ClearSlot();
+        RefreshCraftingButtons();
     }
 
     private void UpdateItemDescription()
@@ -518,12 +519,16 @@ public class Inventory : MonoBehaviour
         {
             equippedSlot.SetItem(equippedSlot.GetItem(), newAmount);
         }
+        RefreshCraftingButtons();
     }
 
     public void DamageEquippedWeapon(int amount)
     {
-        hotbarSlots[equippedHotbarIndex].ReduceDurability(amount);
-        PopulateCraftingGrid();
+        Slot equippedSlot = hotbarSlots[equippedHotbarIndex];
+        bool hadItem = equippedSlot.HasItem();
+        equippedSlot.ReduceDurability(amount);
+        if (hadItem && !equippedSlot.HasItem())
+            RefreshCraftingButtons();
     }
 
     public ItemSO GetEquippedItem()
@@ -536,84 +541,148 @@ public class Inventory : MonoBehaviour
 
     private void PopulateCraftingGrid()
     {
-        for(int i = craftingGrid.childCount - 1; i >= 0; i--)
-        {
-            Destroy(craftingGrid.GetChild(i).gameObject);
-        }
+        if (craftingGrid == null || craftingBtnPrefab == null)
+            return;
 
         foreach (Recipe recipe in allRecipes)
         {
-            GameObject btnObj = Instantiate(craftingBtnPrefab, craftingGrid);
-            Image img = btnObj.transform.GetChild(0).GetComponent<Image>();
-            img.sprite = recipe.result.icon;
-            img.preserveAspect = true;
+            if (!TryGetRequirements(recipe, out _) || craftingButtons.ContainsKey(recipe))
+                continue;
 
-            Button btn = btnObj.GetComponent<Button>();
+            GameObject buttonObject = Instantiate(craftingBtnPrefab, craftingGrid);
+            Image icon = buttonObject.transform.GetChild(0).GetComponent<Image>();
+            icon.sprite = recipe.result.icon;
+            icon.enabled = icon.sprite != null;
+            icon.preserveAspect = true;
+            icon.raycastTarget = false;
 
-            btn.interactable = CanCraft(recipe);
-            btn.onClick.RemoveAllListeners();
-            btn.onClick.AddListener(() => Craft(recipe));
-
-            foreach (Ingredient ingredient in recipe.ingredients)
-            {
-                GameObject neededItem = Instantiate(itemNeededUIPrefab, btnObj.transform.GetChild(1));
-                neededItem.GetComponent<Image>().sprite = ingredient.item.icon;
-                neededItem.GetComponent<Image>().preserveAspect = true;
-                neededItem.transform.GetChild(0).GetComponent<TextMeshProUGUI>().text = "x" + ingredient.amount.ToString();
-            }
+            Button button = buttonObject.GetComponent<Button>();
+            button.onClick.AddListener(() => Craft(recipe));
+            craftingButtons.Add(recipe, button);
+            buttonObject.AddComponent<CraftingSlotHover>().Initialize(this, recipe);
         }
+
+        RefreshCraftingButtons();
+    }
+
+    private void RefreshCraftingButtons()
+    {
+        foreach (var entry in craftingButtons)
+            entry.Value.interactable = CanCraft(entry.Key);
+    }
+
+    internal void ShowCraftingIngredients(CraftingSlotHover slot, Recipe recipe)
+    {
+        if (itemNeededPanel == null || itemNeededGrid == null || itemNeededUIPrefab == null ||
+            !container.activeInHierarchy ||
+            (craftingPanel != null && !craftingPanel.activeInHierarchy) ||
+            !TryGetRequirements(recipe, out var requirements))
+        {
+            return;
+        }
+
+        hoveredCraftingSlot = slot;
+        for (int i = itemNeededGrid.childCount - 1; i >= 0; i--)
+        {
+            GameObject row = itemNeededGrid.GetChild(i).gameObject;
+            row.SetActive(false);
+            Destroy(row);
+        }
+
+        foreach (var requirement in requirements)
+        {
+            GameObject row = Instantiate(itemNeededUIPrefab, itemNeededGrid);
+            Image icon = row.transform.GetChild(0).GetComponent<Image>();
+            icon.sprite = requirement.Key.icon;
+            icon.enabled = icon.sprite != null;
+            icon.preserveAspect = true;
+            row.transform.GetChild(1).GetComponent<TextMeshProUGUI>().text = $"x{requirement.Value}";
+        }
+
+        itemNeededPanel.SetActive(true);
+    }
+
+    internal void HideCraftingIngredients(CraftingSlotHover slot)
+    {
+        if (hoveredCraftingSlot == slot)
+            HideCraftingIngredients();
+    }
+
+    private void HideCraftingIngredients()
+    {
+        hoveredCraftingSlot = null;
+        if (itemNeededPanel != null)
+            itemNeededPanel.SetActive(false);
+    }
+
+    private static bool TryGetRequirements(Recipe recipe, out Dictionary<ItemSO, int> requirements)
+    {
+        requirements = null;
+        if (recipe == null || recipe.result == null || recipe.resultAmount <= 0 ||
+            recipe.ingredients == null || recipe.ingredients.Count == 0)
+        {
+            return false;
+        }
+
+        requirements = new Dictionary<ItemSO, int>();
+        foreach (Ingredient ingredient in recipe.ingredients)
+        {
+            if (ingredient == null || ingredient.item == null || ingredient.amount <= 0)
+                return false;
+
+            requirements.TryGetValue(ingredient.item, out int amount);
+            requirements[ingredient.item] = amount + ingredient.amount;
+        }
+
+        return true;
     }
 
     public void Craft(Recipe recipe)
     {
-        if (!CanCraft(recipe)) return;
-        
-        ConsumeIngredients(recipe);
-        AddItem(recipe.result, recipe.resultAmount);
+        if (!TryGetRequirements(recipe, out var requirements) || !HasIngredients(requirements))
+            return;
 
-        PopulateCraftingGrid();
+        ConsumeIngredients(requirements);
+        AddItem(recipe.result, recipe.resultAmount);
     }
 
-    private void ConsumeIngredients(Recipe recipe)
+    private void ConsumeIngredients(Dictionary<ItemSO, int> requirements)
     {
-        foreach (Ingredient ingredient in recipe.ingredients)
+        foreach (var requirement in requirements)
         {
-            int remaining = ingredient.amount;
-
+            int remaining = requirement.Value;
             foreach (Slot slot in allSlots)
             {
-                if (!slot.HasItem()) continue;
-                if (slot.GetItem() != ingredient.item) continue;
+                if (slot.GetItem() != requirement.Key)
+                    continue;
 
                 int take = Mathf.Min(slot.GetAmount(), remaining);
-                slot.SetItem(slot.GetItem(), slot.GetAmount() - take);
-
-                if (slot.GetAmount() <= 0)
-                {
-                    slot.ClearSlot();
-                }
-
+                slot.RemoveAmount(take);
                 remaining -= take;
-                if (remaining <= 0) break;
+                if (remaining <= 0)
+                    break;
             }
         }
     }
 
     public bool CanCraft(Recipe recipe)
     {
-        foreach(Ingredient ingredient in recipe.ingredients)
+        return TryGetRequirements(recipe, out var requirements) && HasIngredients(requirements);
+    }
+
+    private bool HasIngredients(Dictionary<ItemSO, int> requirements)
+    {
+        foreach (var requirement in requirements)
         {
             int totalFound = 0;
 
             foreach (Slot slot in allSlots)
             {
-                if (slot.HasItem() && slot.GetItem() == ingredient.item)
-                {
+                if (slot.GetItem() == requirement.Key)
                     totalFound += slot.GetAmount();
-                }
-                
             }
-            if (totalFound < ingredient.amount) return false;
+            if (totalFound < requirement.Value)
+                return false;
         }
 
         return true;
@@ -621,6 +690,10 @@ public class Inventory : MonoBehaviour
 
     public void ShowInventoryTab()
     {
+        HideCraftingIngredients();
+        if (inventoryPanel == null || craftingPanel == null)
+            return;
+
         inventoryPanel.SetActive(true);
         craftingPanel.SetActive(false);
 
@@ -632,9 +705,28 @@ public class Inventory : MonoBehaviour
     {
         inventoryPanel.SetActive(false);
         craftingPanel.SetActive(true);
+        RefreshCraftingButtons();
 
         inventoryTabBTN.sprite = defaultInventorySprite;
         craftingTabBTN.sprite = selectedCraftingSprite;
+    }
+
+    private void GetHoverItemName()
+    {
+        if (hoveredItem == null || Mouse.current == null)
+        {
+            itemName.text = "";
+            return;
+        }
+
+        if (playerPosition == null) return;
+
+        float distanceToItem = Vector2.Distance(playerPosition.position, hoveredItem.transform.position);
+
+        if (distanceToItem > pickupRange + 2f) return;
+
+        itemName.text = hoveredItem.item.itemName.ToString();
+
     }
 }
 

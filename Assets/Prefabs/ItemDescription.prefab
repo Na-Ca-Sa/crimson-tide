@@ -34,7 +34,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0.5}
   m_AnchorMax: {x: 0, y: 0.5}
-  m_AnchoredPosition: {x: 10, y: 32}
+  m_AnchoredPosition: {x: 10, y: 21}
   m_SizeDelta: {x: 195, y: 50}
   m_Pivot: {x: 0, y: 0.5}
 --- !u!222 &5905789269897308896
@@ -67,8 +67,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: ItemName
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 93b4c9ca9cc53f240be6e43bd0019801, type: 2}
-  m_sharedMaterial: {fileID: -5887179562181214779, guid: 93b4c9ca9cc53f240be6e43bd0019801, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 56f47fc9eaa7de242b0b4008c412ed35, type: 2}
+  m_sharedMaterial: {fileID: -9213462198991311410, guid: 56f47fc9eaa7de242b0b4008c412ed35, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -92,8 +92,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 15.9
-  m_fontSizeBase: 15.9
+  m_fontSize: 16
+  m_fontSizeBase: 16
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
@@ -171,7 +171,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0.5}
   m_AnchorMax: {x: 0, y: 0.5}
-  m_AnchoredPosition: {x: 10, y: -7}
+  m_AnchoredPosition: {x: 10, y: -13.74}
   m_SizeDelta: {x: 195, y: 75}
   m_Pivot: {x: 0, y: 0.5}
 --- !u!222 &9060833509310604652
@@ -204,8 +204,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: This is the description of the item
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 93b4c9ca9cc53f240be6e43bd0019801, type: 2}
-  m_sharedMaterial: {fileID: -5887179562181214779, guid: 93b4c9ca9cc53f240be6e43bd0019801, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 56f47fc9eaa7de242b0b4008c412ed35, type: 2}
+  m_sharedMaterial: {fileID: -9213462198991311410, guid: 56f47fc9eaa7de242b0b4008c412ed35, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -229,13 +229,13 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 9.6
-  m_fontSizeBase: 9.6
+  m_fontSize: 10
+  m_fontSizeBase: 10
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
   m_fontSizeMax: 72
-  m_fontStyle: 1
+  m_fontStyle: 0
   m_HorizontalAlignment: 1
   m_VerticalAlignment: 256
   m_textAlignment: 65535

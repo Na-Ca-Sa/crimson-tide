@@ -1,0 +1,19 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bd2bec453adaac846b5d8c8117b0da27, type: 3}
+  m_Name: KimLoai
+  m_EditorClassIdentifier: Assembly-CSharp::ItemSO
+  itemName: KimLoai
+  description: "D\xF9ng \u0111\u1EC3 ch\u1EBF t\u1EA1o \u0111\u1ED3"
+  icon: {fileID: -262108834630032882, guid: 817ebe66827649149b5881dca72418f8, type: 3}
+  itemPrefab: {fileID: 331586768501813374, guid: 5d6f4c08d856d2343bf8ee726816ec86, type: 3}
+  maxStackSize: 5

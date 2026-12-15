@@ -1,0 +1,19 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bd2bec453adaac846b5d8c8117b0da27, type: 3}
+  m_Name: Alcohol
+  m_EditorClassIdentifier: Assembly-CSharp::ItemSO
+  itemName: Alcohol
+  description: "D\xF9ng \u0111\u1EC3 ch\u1EBF t\u1EA1o \u0111\u1ED3"
+  icon: {fileID: -8623554539279329139, guid: 8f398b1e77e352c448cfd999ce3a9fac, type: 3}
+  itemPrefab: {fileID: 7628297395648953124, guid: b69653db71f04df458ba1f50e7c94fd2, type: 3}
+  maxStackSize: 5

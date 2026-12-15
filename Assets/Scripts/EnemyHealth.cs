@@ -1,53 +1,59 @@
-using System.Collections;
 using UnityEngine;
+using UnityEngine.Rendering.Universal;
+using static UnityEditor.PlayerSettings;
 
 public class EnemyHealth : MonoBehaviour
 {
-    [SerializeField] int maxHealth = 100;
-    int currentHealth;
-    bool isDead;
+    public static EnemyHealth Instance;
+    [SerializeField] public int maxHealth = 200;
+    public int currentHealth;
+    public int health;
     [SerializeField] private Animator anim;
-    [SerializeField] LOS los;
     SpriteRenderer sr;
     Color c;
+    private bool dead;
+    [SerializeField] public float deadTime = 1f;
 
+
+    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    void Start()
+    {
+        currentHealth = maxHealth;
+        health = maxHealth;
+    }
+
+    // Update is called once per frame
     void Awake()
     {
+        Instance = this;
+
         sr = GetComponent<SpriteRenderer>();
         c = sr.color;
-        currentHealth = maxHealth;
+    }
+
+    void Update()
+    {
+        if (currentHealth <= 0 && !dead)
+        {
+            dead = true;
+
+            Rigidbody2D rb = GetComponent<Rigidbody2D>();
+            rb.linearVelocity = Vector2.zero;
+            rb.angularVelocity = 0f;
+
+            Destroy(rb);
+
+            foreach (Collider2D col in GetComponentsInChildren<Collider2D>())
+            {
+                Destroy(col);
+            }
+
+            Destroy(gameObject, deadTime);
+        }
     }
 
     public void TakeDamage(int damage)
     {
-        if (isDead) return;
-
         currentHealth -= damage;
-        Debug.Log(name + " Health: " + currentHealth);
-
-        if (currentHealth <= 0)
-            Die();
-        else
-            StartCoroutine(Flash());
-    }
-
-    private IEnumerator Flash()
-    {
-        sr.color = Color.red;
-        yield return new WaitForSeconds(0.1f);
-        sr.color = c;
-    }
-
-    private void Die()
-    {
-        isDead = true;
-        sr.color = c;
-
-        if (anim != null) anim.SetBool("Dead", true);
-        if (los != null) los.enabled = false;
-        if (TryGetComponent(out EnemyAI ai)) ai.enabled = false;
-        if (TryGetComponent(out Rigidbody2D body)) body.simulated = false;
-
-        Destroy(gameObject, 0.67f);
     }
 }
