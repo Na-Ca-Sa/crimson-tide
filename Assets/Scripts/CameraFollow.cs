@@ -14,6 +14,12 @@ public class CameraFollow : MonoBehaviour
     [SerializeField] private float mouseFollowStrength = 0.15f;
     [SerializeField] private float maxMouseOffset = 1.5f;
 
+    [Header("Hit Shake")]
+    [SerializeField, Min(0f)] private float shakeAmplitude = 0.08f;
+    [SerializeField, Min(0f)] private float shakeDuration = 0.16f;
+    private Vector3 shakeOffset;
+    private float shakeRemaining;
+
     private Camera cam;
     private Vector3 velocity;
     private float cameraZ;
@@ -25,6 +31,19 @@ public class CameraFollow : MonoBehaviour
     }
 
     private void LateUpdate()
+    {
+        transform.position -= shakeOffset;
+        FollowPlayer();
+        shakeOffset = Vector3.zero;
+        if (shakeRemaining > 0f && shakeDuration > 0f)
+        {
+            shakeRemaining = Mathf.Max(0f, shakeRemaining - Time.deltaTime);
+            shakeOffset = Random.insideUnitCircle * (shakeAmplitude * shakeRemaining / shakeDuration);
+            transform.position += shakeOffset;
+        }
+    }
+
+    private void FollowPlayer()
     {
         if (player == null)
             return;
@@ -70,15 +89,15 @@ public class CameraFollow : MonoBehaviour
             smoothTime
         );
     }
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    public void ShakeOnHit()
     {
-        
+        shakeRemaining = shakeDuration;
     }
 
-    // Update is called once per frame
-    void Update()
+    private void OnDisable()
     {
-        
+        transform.position -= shakeOffset;
+        shakeOffset = Vector3.zero;
+        shakeRemaining = 0f;
     }
 }

@@ -25,7 +25,7 @@ public class Bullets : MonoBehaviour
     private void OnTriggerEnter2D(Collider2D collision)
     {
         EnemyHealth enemy = collision.GetComponentInParent<EnemyHealth>();
-        if (!collision.isTrigger && enemy != null && !hasHit)
+        if (enemy != null && !hasHit)
         {
             hasHit = true;
             enemy.TakeDamage(damage, -transform.up);

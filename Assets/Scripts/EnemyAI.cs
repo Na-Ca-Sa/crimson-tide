@@ -11,6 +11,7 @@ public class EnemyAI : MonoBehaviour
     [SerializeField] private EnemyHealth enemyHealth;
     [SerializeField] private float attackCooldown = 1.5f;
     [SerializeField] private float attackDuration = 0.5f;
+    [SerializeField, Min(0)] private int attackDamage = 10;
 
     private Rigidbody2D rb;
     private Vector2 direction;
@@ -61,7 +62,7 @@ public class EnemyAI : MonoBehaviour
                     if (!isAttacking && Time.time >= nextAttackTime)
                     {
                         anim.SetBool("IsRun", false);
-                        StartCoroutine(Attack());
+                        StartCoroutine(Attack(detection.player.GetComponentInParent<PlayerStats>()));
                     }
 
                 
@@ -78,7 +79,7 @@ public class EnemyAI : MonoBehaviour
         }
     }
 
-    IEnumerator Attack()
+    IEnumerator Attack(PlayerStats target)
     {
         Debug.Log(gameObject.name + " PLAY ATTACK");
 
@@ -88,7 +89,13 @@ public class EnemyAI : MonoBehaviour
         anim.SetBool("IsRun", false);
         anim.Play("Attack");
 
-        yield return new WaitForSeconds(attackDuration);
+        float halfDuration = attackDuration * 0.5f;
+        yield return new WaitForSeconds(halfDuration);
+
+        if (isActiveAndEnabled && enemyHealth.currentHealth > 0 && target != null && attackRange.Attack)
+            target.TakeHit(attackDamage, transform.position);
+
+        yield return new WaitForSeconds(halfDuration);
 
         anim.Play("Idle");
 

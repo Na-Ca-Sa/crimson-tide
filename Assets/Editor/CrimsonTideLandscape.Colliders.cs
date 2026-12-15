@@ -214,10 +214,13 @@ internal sealed partial class CrimsonTideLandscape
             if(max<.19f){overlapsSkipped++;return;}
             radius=Mathf.Min(radius,max);
         }
+        bool hasCanopy = label == "Trunk" || label == "Tile tree";
+        if (hasCanopy && radius < .30f) return;
         if(placedTrunks.Any(other=>(point-other.Point).sqrMagnitude<Mathf.Pow(Mathf.Min(.59f,(radius+other.Radius)*.50f),2)))
         {overlapsSkipped++;return;}
         var go=new GameObject($"{label} | {point.x:0.0}, {point.y:0.0}",typeof(CircleCollider2D));
         go.layer=layer;go.transform.SetParent(group,false);go.transform.position=point;
+        if (hasCanopy) go.tag = "CanopyTrunk";
         Undo.RegisterCreatedObjectUndo(go,"Add trunk obstacle");
         go.GetComponent<CircleCollider2D>().radius=radius;
         placedTrunks.Add((point,radius));
