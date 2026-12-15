@@ -279,6 +279,195 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &50852647
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 50852648}
+  - component: {fileID: 50852651}
+  - component: {fileID: 50852650}
+  - component: {fileID: 50852649}
+  m_Layer: 0
+  m_Name: SoundEffectManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &50852648
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 50852647}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 5.13152, y: -0.31844, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &50852649
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 50852647}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cb5bd1a976a8ea646b2fde509cc0ae23, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
+  sfxslider: {fileID: 0}
+--- !u!114 &50852650
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 50852647}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a305fe13b6d82294d9a28a4b32c5129c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
+  soundEffectGroups:
+  - name: Pickup
+    audioClips:
+    - {fileID: 8300000, guid: 38842b43a3e9c4a43be4da893378afe0, type: 3}
+    - {fileID: 8300000, guid: ffbc103455754fb428c4375fc8ce4dfc, type: 3}
+    - {fileID: 8300000, guid: 052c6cec08507b54da7534b92c026a76, type: 3}
+  - name: 'BladeHit '
+    audioClips:
+    - {fileID: 8300000, guid: 7a1299756eea73e499d78b15f1ec19b3, type: 3}
+    - {fileID: 8300000, guid: 60f502f53155a674ab54f92a2c5b43e1, type: 3}
+    - {fileID: 8300000, guid: 0003f6e3f664da045bb44e0480252a4f, type: 3}
+  - name: BluntHit
+    audioClips:
+    - {fileID: 8300000, guid: 7a1299756eea73e499d78b15f1ec19b3, type: 3}
+    - {fileID: 8300000, guid: 60f502f53155a674ab54f92a2c5b43e1, type: 3}
+    - {fileID: 8300000, guid: 0003f6e3f664da045bb44e0480252a4f, type: 3}
+  - name: PlayerHit
+    audioClips:
+    - {fileID: 8300000, guid: 4fc7d79c307b0304ea0713ab35014c23, type: 3}
+    - {fileID: 8300000, guid: 699342d7836718a4d9d1bcec1cd22b62, type: 3}
+  - name: BodyThud
+    audioClips:
+    - {fileID: 8300000, guid: f16945e60bff79a419064072618092ff, type: 3}
+    - {fileID: 8300000, guid: 0fb825a4951bd9d46aaaca9c3f138fbe, type: 3}
+  - name: Footstep
+    audioClips:
+    - {fileID: 8300000, guid: d7d2ddf6a7c4074429f33c1e8ce05333, type: 3}
+    - {fileID: 8300000, guid: 909321248c0b69742a891ea05c4e121f, type: 3}
+    - {fileID: 8300000, guid: dca57fe8f16519e49b462b268beed360, type: 3}
+  - name: 
+    audioClips: []
+  - name: 
+    audioClips: []
+--- !u!82 &50852651
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 50852647}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: 0}
+  m_audioClip: {fileID: 0}
+  m_Resource: {fileID: 0}
+  m_PlayOnAwake: 1
+  m_Volume: 1
+  m_Pitch: 1
+  Loop: 0
+  Mute: 0
+  Spatialize: 0
+  SpatializePostEffects: 0
+  Priority: 128
+  DopplerLevel: 1
+  MinDistance: 1
+  MaxDistance: 500
+  Pan2D: 0
+  rolloffMode: 0
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
+  rolloffCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  panLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  spreadCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  reverbZoneMixCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
 --- !u!1 &62648500
 GameObject:
   m_ObjectHideFlags: 0
@@ -1428,6 +1617,8 @@ MonoBehaviour:
   anim: {fileID: 257982147}
   IsRun: 0
   IsWalk: 0
+  walkStepInterval: 0.4
+  runStepInterval: 0.25
 --- !u!114 &257982142
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1592,8 +1783,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3053bbcdb718af442be3d24750f4d880, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FlashlightController
-  aimCamera: {fileID: 0}
-  angleOffset: 90
   flashlightMask: {fileID: 559457672}
   flashlight: {fileID: 1231415187}
 --- !u!114 &257982149
@@ -7515,7 +7704,20 @@ MonoBehaviour:
   hotbarObj: {fileID: 1547481659}
   inventorySlotParent: {fileID: 521579553}
   container: {fileID: 1878366774}
+  inventoryPanel: {fileID: 0}
+  craftingPanel: {fileID: 0}
+  inventoryTabBTN: {fileID: 0}
+  defaultInventorySprite: {fileID: 0}
+  selectedInventorySprite: {fileID: 0}
+  craftingTabBTN: {fileID: 0}
+  defaultCraftingSprite: {fileID: 0}
+  selectedCraftingSprite: {fileID: 0}
+  defaultSlotSprite: {fileID: 0}
+  selectedSlotSprite: {fileID: 0}
+  hoveringSlot: {fileID: 0}
+  dragContainer: {fileID: 0}
   dragIcon: {fileID: 467684402}
+  dragBackground: {fileID: 0}
   playerPosition: {fileID: 257982138}
   pickupRange: 2
   equippedOpacity: 0.9
@@ -11552,6 +11754,7 @@ PrefabInstance:
 SceneRoots:
   m_ObjectHideFlags: 0
   m_Roots:
+  - {fileID: 50852648}
   - {fileID: 1805553973}
   - {fileID: 1410680837}
   - {fileID: 519420032}
