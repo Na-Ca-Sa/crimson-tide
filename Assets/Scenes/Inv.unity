@@ -8877,6 +8877,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Inventory
   hotbarObj: {fileID: 1547481659}
+  fixedHotbarItems: []
   inventorySlotParent: {fileID: 521579553}
   container: {fileID: 1878366774}
   inventoryPanel: {fileID: 381910157}

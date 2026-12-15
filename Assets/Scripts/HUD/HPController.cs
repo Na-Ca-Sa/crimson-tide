@@ -5,10 +5,13 @@ using UnityEngine.UI;
 public class HPController : MonoBehaviour
 {
     [SerializeField] private Image hpBackground;
+    [SerializeField] private Image healthFill;
+    [SerializeField] private Image healthTrack;
 
     private static readonly int IsFull = Animator.StringToHash("IsFull");
     private Animator animator;
     private int? displayedHealth;
+    private StatBarMotion motion;
 
     private void Awake()
     {
@@ -21,7 +24,17 @@ public class HPController : MonoBehaviour
         Refresh();
     }
 
-    private void Update() => Refresh();
+    private void OnDisable() => motion?.Reset();
+
+    private void Update()
+    {
+        Refresh();
+        StatsManager stats = StatsManager.Instance;
+        if (stats == null || healthFill == null || healthTrack == null) return;
+
+        motion ??= new StatBarMotion(healthFill, healthTrack, false);
+        motion.Refresh(stats.currentHealth, stats.maxHealth);
+    }
 
     private void Refresh()
     {

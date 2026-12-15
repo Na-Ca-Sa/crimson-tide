@@ -5,16 +5,26 @@ using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
 
+[DefaultExecutionOrder(-100)]
 public class Inventory : MonoBehaviour
 {
     public static Inventory Instance;
 
+    private const int GunHotbarIndex = 1;
+
     public GameObject hotbarObj;
+    [SerializeField] private ItemSO[] fixedHotbarItems = System.Array.Empty<ItemSO>();
     public GameObject inventorySlotParent;
     public GameObject container;
 
     public GameObject inventoryPanel;
     public GameObject craftingPanel;
+    [SerializeField] private bool animateUI;
+
+    private CanvasGroup containerFade;
+    private CanvasGroup inventoryFade;
+    private CanvasGroup craftingFade;
+    private CanvasGroup activeTabFade;
 
     public Image inventoryTabBTN;
     public Sprite defaultInventorySprite;
@@ -51,6 +61,12 @@ public class Inventory : MonoBehaviour
     public TextMeshProUGUI itemDescriptionText;
 
     public TextMeshProUGUI itemName;
+    [SerializeField] private ItemSO ammoItem;
+    [SerializeField] private GameObject bulletCountPanel;
+    public TextMeshProUGUI bulletCount;
+    private (int magazine, int reserve)? displayedBulletCount;
+    private Color bulletCountColor;
+    private float emptyAmmoSince;
 
     public List<Recipe> allRecipes = new List<Recipe>();
     public Transform craftingGrid;
@@ -71,21 +87,45 @@ public class Inventory : MonoBehaviour
 
     // Cho MeleeCombat biết khi nào chuột đang được dùng cho việc khác.
     public bool IsOpen => container.activeSelf;
+    internal bool AnimatesUI => animateUI;
+    internal bool HasFixedGunSlot => hotbarSlots.Count > GunHotbarIndex
+        && fixedHotbarItems.Length > GunHotbarIndex
+        && fixedHotbarItems[GunHotbarIndex] != null
+        && fixedHotbarItems[GunHotbarIndex].itemName == "Sung";
+    internal bool IsGunSlotSelected => equippedHotbarIndex == GunHotbarIndex;
     public bool IsUsingMouseOnItem => isDragging || hoveredItem != null || lastPickupFrame == Time.frameCount;
     private void Awake()
     {
         Instance = this;
+        if (bulletCount != null)
+            bulletCountColor = bulletCount.color;
 
         inventorySlots.AddRange(inventorySlotParent.GetComponentsInChildren<Slot>());
         hotbarSlots.AddRange(hotbarObj.GetComponentsInChildren<Slot>());
         allSlots.AddRange(inventorySlots);
         allSlots.AddRange(hotbarSlots);
 
+        Debug.Assert(fixedHotbarItems.Length <= hotbarSlots.Count, "Fixed items must fit in the hotbar.", this);
+        for (int i = 0; i < Mathf.Min(fixedHotbarItems.Length, hotbarSlots.Count); i++)
+        {
+            ItemSO item = fixedHotbarItems[i];
+            if (item != null)
+                hotbarSlots[i].SetItem(item);
+        }
+
         PopulateCraftingGrid();
         HideCraftingIngredients();
     }
     void Start()
     {
+        if (animateUI)
+        {
+            containerFade = GetCanvasGroup(container);
+            inventoryFade = GetCanvasGroup(inventoryPanel);
+            craftingFade = GetCanvasGroup(craftingPanel);
+            GetCanvasGroup(itemDescriptionParent).blocksRaycasts = false;
+        }
+
         container.SetActive(false);
         itemDescriptionParent.SetActive(false);
 
@@ -101,6 +141,13 @@ public class Inventory : MonoBehaviour
         {
             // Debug.Log("Key pressed");
             container.SetActive(!container.activeInHierarchy);
+
+            if (animateUI && IsOpen)
+            {
+                containerFade.alpha = 0f;
+                if (activeTabFade != null)
+                    activeTabFade.alpha = 1f;
+            }
 
             if (!container.activeInHierarchy)
                 HideCraftingIngredients();
@@ -122,16 +169,74 @@ public class Inventory : MonoBehaviour
         UpdateDragItemPosition();
         EndDrag();
 
-        UpdateSlotVisuals();
         HandleHotbarSelection();
+        UpdateSlotVisuals();
         HandleDropEquippedItem();
 
+        if (animateUI && container.activeInHierarchy)
+        {
+            AdvanceFade(containerFade, 0.20f);
+            AdvanceFade(activeTabFade, 0.15f);
+        }
         UpdateItemDescription();
         GetHoverItemName();
     }
 
+    internal void UpdateBulletCount(bool visible, int magazine, int reserve)
+    {
+        if (bulletCountPanel == null || bulletCount == null)
+            return;
+
+        if (visible)
+        {
+            bool isEmpty = magazine == 0 && reserve == 0;
+            if (displayedBulletCount != (magazine, reserve))
+            {
+                bulletCount.text = $"{magazine}/{reserve}";
+                displayedBulletCount = (magazine, reserve);
+                if (isEmpty)
+                    emptyAmmoSince = Time.unscaledTime;
+            }
+
+            bool flashRed = isEmpty && Mathf.Repeat(Time.unscaledTime - emptyAmmoSince, 1f) < 0.5f;
+            Color countColor = flashRed ? new Color(1f, 0f, 0f, bulletCountColor.a) : bulletCountColor;
+            if (bulletCount.color != countColor)
+                bulletCount.color = countColor;
+        }
+
+        if (bulletCountPanel.activeSelf != visible)
+            bulletCountPanel.SetActive(visible);
+    }
+
+    private static CanvasGroup GetCanvasGroup(GameObject panel)
+    {
+        return panel.TryGetComponent(out CanvasGroup group) ? group : panel.AddComponent<CanvasGroup>();
+    }
+
+    private static void AdvanceFade(CanvasGroup group, float duration)
+    {
+        if (group != null && group.alpha < 1f)
+            group.alpha = Mathf.MoveTowards(group.alpha, 1f, Time.unscaledDeltaTime / duration);
+    }
+
+    private bool IsFixedHotbarSlot(Slot slot)
+    {
+        int index = hotbarSlots.IndexOf(slot);
+        return index >= 0 && index < fixedHotbarItems.Length && fixedHotbarItems[index] != null;
+    }
+
     public int AddItem(ItemSO itemToAdd, int amount, bool hotbarFirst = false, int durability = -1)
     {
+        if (amount <= 0)
+            return 0;
+
+        if (ammoItem != null && itemToAdd == ammoItem && Gun.Instance != null)
+        {
+            Gun.Instance.AddAmmo(amount);
+            RefreshCraftingButtons();
+            return 0;
+        }
+
         int remaining = amount;
 
         List<Slot> targetSlots = new List<Slot>();
@@ -145,6 +250,8 @@ public class Inventory : MonoBehaviour
         {
             targetSlots.AddRange(allSlots);
         }
+
+        targetSlots.RemoveAll(IsFixedHotbarSlot);
 
         foreach (Slot slot in targetSlots) // loop through all slots in the inventory and hotbar
         {
@@ -198,7 +305,7 @@ public class Inventory : MonoBehaviour
         {
             Slot hovered = GetHoveredSlot();
 
-            if (hovered != null && hovered.HasItem())
+            if (hovered != null && hovered.HasItem() && !IsFixedHotbarSlot(hovered))
             {
                 draggedSlot = hovered;
                 isDragging = true;
@@ -221,7 +328,7 @@ public class Inventory : MonoBehaviour
 
     private void EndDrag()
     {
-        if(Mouse.current.leftButton.wasReleasedThisFrame && isDragging)
+        if (isDragging && Mouse.current != null && Mouse.current.leftButton.wasReleasedThisFrame)
         {
             Debug.Log("enddrag");
 
@@ -244,7 +351,7 @@ public class Inventory : MonoBehaviour
     {
         foreach (Slot slot in allSlots)
         {
-            if (slot.hovering)
+            if (slot.hovering && (!animateUI || slot.isActiveAndEnabled))
             {
                 return slot;
             }
@@ -254,7 +361,7 @@ public class Inventory : MonoBehaviour
 
     private void HandleDrop(Slot from, Slot to)
     {
-        if (from == to || to == null) // do nothing if the same slot or target slot is null
+        if (from == to || to == null || IsFixedHotbarSlot(from) || IsFixedHotbarSlot(to))
         {
             return; 
         }
@@ -394,25 +501,24 @@ public class Inventory : MonoBehaviour
 
         lastPickupFrame = Time.frameCount;
 
-
-        int remaining = AddItem(hoveredItem.item, hoveredItem.amount, true, hoveredItem.durability);
-        SfxManager.Play("Pickup");
+        int originalAmount = hoveredItem.amount;
+        int remaining = AddItem(hoveredItem.item, originalAmount, true, hoveredItem.durability);
 
         if (remaining <= 0)
         {
             Destroy(hoveredItem.gameObject);
         }
-        else
+        else if (remaining < originalAmount)
         {
             hoveredItem.amount = remaining;
         }
 
-        lastPickupFrame = Time.frameCount;
-
-        lastPickupFrame = Time.frameCount;
-
         hoveredItem = null;
         hoveredSpriteRenderer = null;
+        RestoreGlow();
+
+        if (remaining < originalAmount)
+            SfxManager.Play("Pickup");
     }
 
     private void UpdateSlotVisuals()
@@ -426,7 +532,7 @@ public class Inventory : MonoBehaviour
 
             bool isSelected = hotbarSlots.IndexOf(slot) == equippedHotbarIndex;
 
-            if (slot.hovering)
+            if (slot.hovering && (!animateUI || IsOpen))
             {
                 slotImage.sprite = hoveringSlot;
             }
@@ -464,7 +570,7 @@ public class Inventory : MonoBehaviour
         
         Slot equippedSlot = hotbarSlots[equippedHotbarIndex];
 
-        if(!equippedSlot.HasItem()) return;
+        if (!equippedSlot.HasItem() || IsFixedHotbarSlot(equippedSlot)) return;
 
         ItemSO itemSO = equippedSlot.GetItem();
         GameObject prefab = itemSO.itemPrefab;
@@ -484,31 +590,29 @@ public class Inventory : MonoBehaviour
 
     private void UpdateItemDescription()
     {
-        Slot hoveredSlot = GetHoveredSlot();
-        
-        if (hoveredSlot != null)
+        Slot hoveredSlot = !animateUI || container.activeInHierarchy ? GetHoveredSlot() : null;
+        ItemSO item = hoveredSlot != null ? hoveredSlot.GetItem() : null;
+        if (item == null)
         {
-            ItemSO hoveredItem = hoveredSlot.GetItem();
-
-            if (hoveredItem != null)
-            {
-                itemDescriptionParent.SetActive(true);
-                itemDescriptionImage.sprite = hoveredItem.icon;
-                itemDescriptionImage.preserveAspect = true;
-                descriptionItemNameText.text = hoveredItem.itemName;
-                itemDescriptionText.text = hoveredItem.description;
-                return;
-            }
-            itemDescriptionParent.SetActive(false); 
+            itemDescriptionParent.SetActive(false);
+            return;
         }
-        itemDescriptionParent.SetActive(false);
+
+        if (itemDescriptionImage != null && itemDescriptionImage != dragIcon)
+        {
+            itemDescriptionImage.sprite = item.icon;
+            itemDescriptionImage.preserveAspect = true;
+        }
+        descriptionItemNameText.text = item.itemName;
+        itemDescriptionText.text = item.description;
+        itemDescriptionParent.SetActive(true);
     }
 
     public void ConsumeEquippedItem(int amount = 1)
     {
         Slot equippedSlot = hotbarSlots[equippedHotbarIndex];
 
-        if (!equippedSlot.HasItem()) return;
+        if (!equippedSlot.HasItem() || IsFixedHotbarSlot(equippedSlot)) return;
         
         int newAmount = equippedSlot.GetAmount() - amount;
 
@@ -526,6 +630,8 @@ public class Inventory : MonoBehaviour
     public void DamageEquippedWeapon(int amount)
     {
         Slot equippedSlot = hotbarSlots[equippedHotbarIndex];
+        if (IsFixedHotbarSlot(equippedSlot)) return;
+
         bool hadItem = equippedSlot.HasItem();
         equippedSlot.ReduceDurability(amount);
         if (hadItem && !equippedSlot.HasItem())
@@ -654,7 +760,7 @@ public class Inventory : MonoBehaviour
             int remaining = requirement.Value;
             foreach (Slot slot in allSlots)
             {
-                if (slot.GetItem() != requirement.Key)
+                if (slot.GetItem() != requirement.Key || IsFixedHotbarSlot(slot))
                     continue;
 
                 int take = Mathf.Min(slot.GetAmount(), remaining);
@@ -679,7 +785,7 @@ public class Inventory : MonoBehaviour
 
             foreach (Slot slot in allSlots)
             {
-                if (slot.GetItem() == requirement.Key)
+                if (slot.GetItem() == requirement.Key && !IsFixedHotbarSlot(slot))
                     totalFound += slot.GetAmount();
             }
             if (totalFound < requirement.Value)
@@ -695,6 +801,7 @@ public class Inventory : MonoBehaviour
         if (inventoryPanel == null || craftingPanel == null)
             return;
 
+        StartTabFade(inventoryPanel, inventoryFade);
         inventoryPanel.SetActive(true);
         craftingPanel.SetActive(false);
 
@@ -704,12 +811,25 @@ public class Inventory : MonoBehaviour
 
     public void ShowCraftingTab()
     {
+        StartTabFade(craftingPanel, craftingFade);
         inventoryPanel.SetActive(false);
         craftingPanel.SetActive(true);
         RefreshCraftingButtons();
 
         inventoryTabBTN.sprite = defaultInventorySprite;
         craftingTabBTN.sprite = selectedCraftingSprite;
+    }
+
+    private void StartTabFade(GameObject panel, CanvasGroup fade)
+    {
+        if (fade == null || !IsOpen || panel.activeSelf)
+            return;
+
+        if (activeTabFade != null)
+            activeTabFade.alpha = 1f;
+
+        activeTabFade = fade;
+        fade.alpha = 0f;
     }
 
     private void GetHoverItemName()

@@ -24,6 +24,9 @@ public class SfxManager : MonoBehaviour
     }
     public static void Play(string soundName)
     {
+        if (sfxLibrary == null || audioSource == null)
+            return;
+
         AudioClip audioClip = sfxLibrary.GetRandomClip(soundName);
         if (audioClip != null)
         {

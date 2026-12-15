@@ -41,7 +41,10 @@ public class MeleeCombat : MonoBehaviour
 
         currentWeapon = weapon;
         IsHoldingMelee = weapon != null;
-        anim.SetInteger("WeaponType", weapon != null ? weapon.animatorWeaponType : 0);
+
+        // Gun.Update owns WeaponType while the fixed gun slot is selected.
+        if (!Inventory.Instance.HasFixedGunSlot || !Inventory.Instance.IsGunSlotSelected)
+            anim.SetInteger("WeaponType", weapon != null ? weapon.animatorWeaponType : 0);
     }
 
     private bool CanAttack()
