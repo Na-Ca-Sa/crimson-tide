@@ -5,6 +5,7 @@ using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
 
 // Gắn vào GameObject Player.
+[DefaultExecutionOrder(10)] // Read the slot selected by Inventory.Update this frame.
 public class MeleeCombat : MonoBehaviour
 {
     // Gun.cs đọc biến này để không bắn khi đang cầm vũ khí cận chiến.
@@ -32,6 +33,10 @@ public class MeleeCombat : MonoBehaviour
     private void RefreshEquippedWeapon()
     {
         WeaponSO weapon = Inventory.Instance.GetEquippedItem() as WeaponSO;
+        // Key 2 is also the gun shortcut. Yield the selected slot to the gun.
+        if (Gun.Instance != null && Inventory.Instance.EquippedHotbarIndex == 1 &&
+            (Gun.Instance.IsHoldingGun || Keyboard.current?.digit2Key.wasPressedThisFrame == true))
+            weapon = null;
         if (weapon == currentWeapon) return;
 
         currentWeapon = weapon;
@@ -59,7 +64,7 @@ public class MeleeCombat : MonoBehaviour
         yield return new WaitForSeconds(weapon.hitDelay);
 
         // Đổi sang món khác giữa chừng thì hủy đòn.
-        if (Inventory.Instance.GetEquippedItem() != weapon) yield break;
+        if (currentWeapon != weapon || Inventory.Instance.GetEquippedItem() != weapon) yield break;
 
         if (HitEnemies(weapon))
         {
@@ -76,7 +81,7 @@ public class MeleeCombat : MonoBehaviour
         // Mỗi địch chỉ trúng 1 lần cho 1 đòn.
         HashSet<EnemyHealth> damaged = new HashSet<EnemyHealth>();
 
-        foreach (Collider2D hit in Physics2D.OverlapCircleAll(origin, weapon.range))
+        foreach (Collider2D hit in Physics2D.OverlapCircleAll(origin, weapon.range, Physics2D.AllLayers))
         {
             if (hit.isTrigger) continue; // bỏ qua vùng phát hiện, chỉ tính thân địch
 
@@ -86,7 +91,7 @@ public class MeleeCombat : MonoBehaviour
             Vector2 toEnemy = (Vector2)enemy.transform.position - origin;
             if (Vector2.Angle(forward, toEnemy) > weapon.arcAngle * 0.5f) continue;
 
-            enemy.TakeDamage(weapon.damage);
+            enemy.TakeDamage(weapon.damage, toEnemy.sqrMagnitude > 0f ? toEnemy : forward);
             damaged.Add(enemy);
         }
 
