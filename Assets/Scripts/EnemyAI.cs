@@ -81,7 +81,6 @@ public class EnemyAI : MonoBehaviour
 
     IEnumerator Attack(PlayerStats target)
     {
-        Debug.Log(gameObject.name + " PLAY ATTACK");
 
         isAttacking = true;
         nextAttackTime = Time.time + attackCooldown;
