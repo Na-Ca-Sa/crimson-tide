@@ -3,6 +3,7 @@ using UnityEngine.InputSystem;
 
 public class Gun : MonoBehaviour
 {
+    public static Gun Instance;
     private Rigidbody2D rb;
     [SerializeField] private Transform firePos;
     [SerializeField] private GameObject bulletPrefabs;
@@ -11,9 +12,21 @@ public class Gun : MonoBehaviour
     [SerializeField] private int maxAmmo = 24;
 
     [SerializeField] private Animator anim;
-    private bool IsHoldingGun;
+    public bool IsHoldingGun;
+    public bool IsHoldingAxe;
     private bool IsReloading;
     public int currentAmmo;
+    void Awake()
+    {
+        if (Instance == null)
+        {
+            Instance = this;
+        }
+        else
+        {
+            Destroy(gameObject);
+        }
+    }
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
