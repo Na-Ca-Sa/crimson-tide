@@ -10,8 +10,12 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 9ace947f80a4fc249bbabecb8bed4c55, type: 3}
-  m_Name: Molotov
+  m_Name: Medkit
   m_EditorClassIdentifier: Assembly-CSharp::Recipe
-  ingredients: []
-  result: {fileID: 0}
+  ingredients:
+  - item: {fileID: 11400000, guid: 8d5c6c95375724f4ca9221d0f80fb69a, type: 2}
+    amount: 1
+  - item: {fileID: 11400000, guid: 09c8a2d7ad8834c47bb5fefdb22ec7a8, type: 2}
+    amount: 2
+  result: {fileID: 11400000, guid: 238e4a9778c5c5c4d8bd911512b1eb80, type: 2}
   resultAmount: 1

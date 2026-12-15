@@ -12,6 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9ace947f80a4fc249bbabecb8bed4c55, type: 3}
   m_Name: Bandage
   m_EditorClassIdentifier: Assembly-CSharp::Recipe
-  ingredients: []
-  result: {fileID: 0}
+  ingredients:
+  - item: {fileID: 11400000, guid: 33fa12f5a9b8c98449dec76e4a7dd021, type: 2}
+    amount: 2
+  result: {fileID: 11400000, guid: 09c8a2d7ad8834c47bb5fefdb22ec7a8, type: 2}
   resultAmount: 1
