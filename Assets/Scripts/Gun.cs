@@ -26,16 +26,14 @@ public class Gun : MonoBehaviour
     private int ReserveAmmo => totalAmmo - currentAmmo;
 
     [SerializeField] private AxeAttack axeDamage;
+    private bool usesHotbarSelection;
+    private Texture2D hotbarCombatCursor;
 
     void Awake()
     {
         if (Instance == null)
         {
             Instance = this;
-            if (axeDamage == null)
-                axeDamage = GetComponentInChildren<AxeAttack>();
-            if (axeDamage == null)
-                axeDamage = gameObject.AddComponent<AxeAttack>();
         }
         else
         {
@@ -104,15 +102,12 @@ public class Gun : MonoBehaviour
         if (MeleeCombat.IsHoldingMelee)
         {
             IsHoldingGun = false;
-            IsHoldingAxe = false;
             return;
         }
 
-        useGun();
-        useAxe();
         Shoot();
-        reload();
-        Attack();
+        useGun();
+        StartReload();
     }
     void Shoot()
     {
@@ -128,7 +123,7 @@ public class Gun : MonoBehaviour
             Debug.Log("Current Ammo: " + currentAmmo);
 
         }
-        
+
     }
     void useGun()
     {
@@ -139,12 +134,11 @@ public class Gun : MonoBehaviour
             anim.SetTrigger("EquipGun");
             anim.SetInteger("WeaponType", 1);
             IsHoldingGun = true;
-            IsHoldingAxe = false;
             Debug.Log("EQUIP: " + anim.GetInteger("WeaponType"));
 
 
         }
-        else if (Keyboard.current.digit2Key.wasPressedThisFrame && IsHoldingGun==true)
+        else if (Keyboard.current.digit2Key.wasPressedThisFrame && IsHoldingGun == true)
         {
             anim.SetTrigger("UnequipGun");
             anim.SetInteger("WeaponType", 0);
@@ -228,12 +222,19 @@ public class Gun : MonoBehaviour
     void Attack()
     {
 
-        if (Mouse.current.leftButton.isPressed && Time.time > nextAttack && IsHoldingAxe==true && Player.Instance.IsRun == false)
+        if (Mouse.current.leftButton.isPressed && Time.time > nextAttack && IsHoldingAxe == true && Player.Instance.IsRun == false)
         {
             anim.Play("Axe.Axe_attack", 0, 0f);
-            axeDamage.Attack();
+
+            if (axeDamage != null)
+            {
+                axeDamage.Attack();
+            }
+            else
+            {
+            }
             nextAttack = Time.time + timeBtwAttacks;
         }
     }
-      
+
 }
