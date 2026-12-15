@@ -395,6 +395,7 @@ public class Inventory : MonoBehaviour
         lastPickupFrame = Time.frameCount;
 
         int remaining = AddItem(hoveredItem.item, hoveredItem.amount, true, hoveredItem.durability);
+        SfxManager.Play("Pickup");
 
         if (remaining <= 0)
         {
