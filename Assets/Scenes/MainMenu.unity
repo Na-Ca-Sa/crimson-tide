@@ -147,7 +147,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 01614664b831546d2ae94a42149d80ac, type: 3}
-  m_Name: 
+  m_Name:
   m_EditorClassIdentifier: Unity.InputSystem::UnityEngine.InputSystem.UI.InputSystemUIInputModule
   m_SendPointerHoverToParent: 1
   m_MoveRepeatDelay: 0.5
@@ -178,7 +178,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 76c392e42b5098c458856cdf6ecaaaa1, type: 3}
-  m_Name: 
+  m_Name:
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.EventSystems.EventSystem
   m_FirstSelected: {fileID: 0}
   m_sendNavigationEvents: 1
@@ -198,413 +198,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &778369623
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 778369624}
-  - component: {fileID: 778369626}
-  - component: {fileID: 778369625}
-  m_Layer: 5
-  m_Name: Text (TMP)
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!224 &778369624
-RectTransform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 778369623}
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 1571119143}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
-  m_Pivot: {x: 0.5, y: 0.5}
---- !u!114 &778369625
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 778369623}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
-  m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_RaycastTarget: 1
-  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
-  m_Maskable: 1
-  m_OnCullStateChanged:
-    m_PersistentCalls:
-      m_Calls: []
-  m_text: Play
-  m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_fontSharedMaterials: []
-  m_fontMaterial: {fileID: 0}
-  m_fontMaterials: []
-  m_fontColor32:
-    serializedVersion: 2
-    rgba: 4281479730
-  m_fontColor: {r: 0.19607843, g: 0.19607843, b: 0.19607843, a: 1}
-  m_enableVertexGradient: 0
-  m_colorMode: 3
-  m_fontColorGradient:
-    topLeft: {r: 1, g: 1, b: 1, a: 1}
-    topRight: {r: 1, g: 1, b: 1, a: 1}
-    bottomLeft: {r: 1, g: 1, b: 1, a: 1}
-    bottomRight: {r: 1, g: 1, b: 1, a: 1}
-  m_fontColorGradientPreset: {fileID: 0}
-  m_spriteAsset: {fileID: 0}
-  m_tintAllSprites: 0
-  m_StyleSheet: {fileID: 0}
-  m_TextStyleHashCode: -1183493901
-  m_overrideHtmlColors: 0
-  m_faceColor:
-    serializedVersion: 2
-    rgba: 4294967295
-  m_fontSize: 24
-  m_fontSizeBase: 24
-  m_fontWeight: 400
-  m_enableAutoSizing: 0
-  m_fontSizeMin: 18
-  m_fontSizeMax: 72
-  m_fontStyle: 0
-  m_HorizontalAlignment: 2
-  m_VerticalAlignment: 512
-  m_textAlignment: 65535
-  m_characterSpacing: 0
-  m_characterHorizontalScale: 1
-  m_wordSpacing: 0
-  m_lineSpacing: 0
-  m_lineSpacingMax: 0
-  m_paragraphSpacing: 0
-  m_charWidthMaxAdj: 0
-  m_TextWrappingMode: 1
-  m_wordWrappingRatios: 0.4
-  m_overflowMode: 0
-  m_linkedTextComponent: {fileID: 0}
-  parentLinkedComponent: {fileID: 0}
-  m_enableKerning: 0
-  m_ActiveFontFeatures: 6e72656bu
-  m_enableExtraPadding: 0
-  checkPaddingRequired: 0
-  m_isRichText: 1
-  m_EmojiFallbackSupport: 1
-  m_parseCtrlCharacters: 1
-  m_isOrthographic: 1
-  m_isCullingEnabled: 0
-  m_horizontalMapping: 0
-  m_verticalMapping: 0
-  m_uvLineOffset: 0
-  m_geometrySortingOrder: 0
-  m_IsTextObjectScaleStatic: 0
-  m_VertexBufferAutoSizeReduction: 0
-  m_useMaxVisibleDescender: 1
-  m_pageToDisplay: 1
-  m_margin: {x: 0, y: 0, z: 0, w: 0}
-  m_isUsingLegacyAnimationComponent: 0
-  m_isVolumetricText: 0
-  m_hasFontAssetChanged: 0
-  m_baseMaterial: {fileID: 0}
-  m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
---- !u!222 &778369626
-CanvasRenderer:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 778369623}
-  m_CullTransparentMesh: 1
---- !u!1 &861083230
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 861083231}
-  - component: {fileID: 861083233}
-  - component: {fileID: 861083232}
-  m_Layer: 5
-  m_Name: Text (TMP)
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!224 &861083231
-RectTransform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 861083230}
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 1949220953}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
-  m_Pivot: {x: 0.5, y: 0.5}
---- !u!114 &861083232
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 861083230}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
-  m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_RaycastTarget: 1
-  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
-  m_Maskable: 1
-  m_OnCullStateChanged:
-    m_PersistentCalls:
-      m_Calls: []
-  m_text: Quit
-  m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_fontSharedMaterials: []
-  m_fontMaterial: {fileID: 0}
-  m_fontMaterials: []
-  m_fontColor32:
-    serializedVersion: 2
-    rgba: 4281479730
-  m_fontColor: {r: 0.19607843, g: 0.19607843, b: 0.19607843, a: 1}
-  m_enableVertexGradient: 0
-  m_colorMode: 3
-  m_fontColorGradient:
-    topLeft: {r: 1, g: 1, b: 1, a: 1}
-    topRight: {r: 1, g: 1, b: 1, a: 1}
-    bottomLeft: {r: 1, g: 1, b: 1, a: 1}
-    bottomRight: {r: 1, g: 1, b: 1, a: 1}
-  m_fontColorGradientPreset: {fileID: 0}
-  m_spriteAsset: {fileID: 0}
-  m_tintAllSprites: 0
-  m_StyleSheet: {fileID: 0}
-  m_TextStyleHashCode: -1183493901
-  m_overrideHtmlColors: 0
-  m_faceColor:
-    serializedVersion: 2
-    rgba: 4294967295
-  m_fontSize: 24
-  m_fontSizeBase: 24
-  m_fontWeight: 400
-  m_enableAutoSizing: 0
-  m_fontSizeMin: 18
-  m_fontSizeMax: 72
-  m_fontStyle: 0
-  m_HorizontalAlignment: 2
-  m_VerticalAlignment: 512
-  m_textAlignment: 65535
-  m_characterSpacing: 0
-  m_characterHorizontalScale: 1
-  m_wordSpacing: 0
-  m_lineSpacing: 0
-  m_lineSpacingMax: 0
-  m_paragraphSpacing: 0
-  m_charWidthMaxAdj: 0
-  m_TextWrappingMode: 1
-  m_wordWrappingRatios: 0.4
-  m_overflowMode: 0
-  m_linkedTextComponent: {fileID: 0}
-  parentLinkedComponent: {fileID: 0}
-  m_enableKerning: 0
-  m_ActiveFontFeatures: 6e72656bu
-  m_enableExtraPadding: 0
-  checkPaddingRequired: 0
-  m_isRichText: 1
-  m_EmojiFallbackSupport: 1
-  m_parseCtrlCharacters: 1
-  m_isOrthographic: 1
-  m_isCullingEnabled: 0
-  m_horizontalMapping: 0
-  m_verticalMapping: 0
-  m_uvLineOffset: 0
-  m_geometrySortingOrder: 0
-  m_IsTextObjectScaleStatic: 0
-  m_VertexBufferAutoSizeReduction: 0
-  m_useMaxVisibleDescender: 1
-  m_pageToDisplay: 1
-  m_margin: {x: 0, y: 0, z: 0, w: 0}
-  m_isUsingLegacyAnimationComponent: 0
-  m_isVolumetricText: 0
-  m_hasFontAssetChanged: 0
-  m_baseMaterial: {fileID: 0}
-  m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
---- !u!222 &861083233
-CanvasRenderer:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 861083230}
-  m_CullTransparentMesh: 1
---- !u!1 &1571119142
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1571119143}
-  - component: {fileID: 1571119146}
-  - component: {fileID: 1571119145}
-  - component: {fileID: 1571119144}
-  m_Layer: 5
-  m_Name: Play
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!224 &1571119143
-RectTransform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1571119142}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 778369624}
-  m_Father: {fileID: 1844973520}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 160, y: 30}
-  m_Pivot: {x: 0.5, y: 0.5}
---- !u!114 &1571119144
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1571119142}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Button
-  m_Navigation:
-    m_Mode: 3
-    m_WrapAround: 0
-    m_SelectOnUp: {fileID: 0}
-    m_SelectOnDown: {fileID: 0}
-    m_SelectOnLeft: {fileID: 0}
-    m_SelectOnRight: {fileID: 0}
-  m_Transition: 1
-  m_Colors:
-    m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
-    m_HighlightedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
-    m_PressedColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 1}
-    m_SelectedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
-    m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
-    m_ColorMultiplier: 1
-    m_FadeDuration: 0.1
-  m_SpriteState:
-    m_HighlightedSprite: {fileID: 0}
-    m_PressedSprite: {fileID: 0}
-    m_SelectedSprite: {fileID: 0}
-    m_DisabledSprite: {fileID: 0}
-  m_AnimationTriggers:
-    m_NormalTrigger: Normal
-    m_HighlightedTrigger: Highlighted
-    m_PressedTrigger: Pressed
-    m_SelectedTrigger: Selected
-    m_DisabledTrigger: Disabled
-  m_Interactable: 1
-  m_TargetGraphic: {fileID: 1571119145}
-  m_OnClick:
-    m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 2042028806}
-        m_TargetAssemblyTypeName: MainMenu, Assembly-CSharp
-        m_MethodName: Play
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
---- !u!114 &1571119145
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1571119142}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
-  m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_RaycastTarget: 1
-  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
-  m_Maskable: 1
-  m_OnCullStateChanged:
-    m_PersistentCalls:
-      m_Calls: []
-  m_Sprite: {fileID: 10905, guid: 0000000000000000f000000000000000, type: 0}
-  m_Type: 1
-  m_PreserveAspect: 0
-  m_FillCenter: 1
-  m_FillMethod: 4
-  m_FillAmount: 1
-  m_FillClockwise: 1
-  m_FillOrigin: 0
-  m_UseSpriteMesh: 0
-  m_PixelsPerUnitMultiplier: 1
---- !u!222 &1571119146
-CanvasRenderer:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1571119142}
-  m_CullTransparentMesh: 1
 --- !u!1 &1844973516
 GameObject:
   m_ObjectHideFlags: 0
@@ -634,7 +227,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: dc42784cf147c0c48a680349fa168899, type: 3}
-  m_Name: 
+  m_Name:
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.GraphicRaycaster
   m_IgnoreReversedGraphics: 1
   m_BlockingObjects: 0
@@ -651,13 +244,13 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 0cd44c1031e13a943bb63640046fad76, type: 3}
-  m_Name: 
+  m_Name:
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.CanvasScaler
-  m_UiScaleMode: 0
+  m_UiScaleMode: 1
   m_ReferencePixelsPerUnit: 100
   m_ScaleFactor: 1
-  m_ReferenceResolution: {x: 800, y: 600}
-  m_ScreenMatchMode: 0
+  m_ReferenceResolution: {x: 540, y: 720}
+  m_ScreenMatchMode: 1
   m_MatchWidthOrHeight: 0
   m_PhysicalUnit: 3
   m_FallbackScreenDPI: 96
@@ -700,8 +293,8 @@ RectTransform:
   m_LocalScale: {x: 0, y: 0, z: 0}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 1571119143}
-  - {fileID: 1949220953}
+  - {fileID: 3100000011}
+  - {fileID: 3100000021}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
@@ -709,139 +302,6 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0, y: 0}
---- !u!1 &1949220952
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1949220953}
-  - component: {fileID: 1949220956}
-  - component: {fileID: 1949220955}
-  - component: {fileID: 1949220954}
-  m_Layer: 5
-  m_Name: Quit
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!224 &1949220953
-RectTransform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1949220952}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 861083231}
-  m_Father: {fileID: 1844973520}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: -38}
-  m_SizeDelta: {x: 160, y: 30}
-  m_Pivot: {x: 0.5, y: 0.5}
---- !u!114 &1949220954
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1949220952}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Button
-  m_Navigation:
-    m_Mode: 3
-    m_WrapAround: 0
-    m_SelectOnUp: {fileID: 0}
-    m_SelectOnDown: {fileID: 0}
-    m_SelectOnLeft: {fileID: 0}
-    m_SelectOnRight: {fileID: 0}
-  m_Transition: 1
-  m_Colors:
-    m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
-    m_HighlightedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
-    m_PressedColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 1}
-    m_SelectedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
-    m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
-    m_ColorMultiplier: 1
-    m_FadeDuration: 0.1
-  m_SpriteState:
-    m_HighlightedSprite: {fileID: 0}
-    m_PressedSprite: {fileID: 0}
-    m_SelectedSprite: {fileID: 0}
-    m_DisabledSprite: {fileID: 0}
-  m_AnimationTriggers:
-    m_NormalTrigger: Normal
-    m_HighlightedTrigger: Highlighted
-    m_PressedTrigger: Pressed
-    m_SelectedTrigger: Selected
-    m_DisabledTrigger: Disabled
-  m_Interactable: 1
-  m_TargetGraphic: {fileID: 1949220955}
-  m_OnClick:
-    m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 2042028806}
-        m_TargetAssemblyTypeName: MainMenu, Assembly-CSharp
-        m_MethodName: Quit
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
---- !u!114 &1949220955
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1949220952}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
-  m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_RaycastTarget: 1
-  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
-  m_Maskable: 1
-  m_OnCullStateChanged:
-    m_PersistentCalls:
-      m_Calls: []
-  m_Sprite: {fileID: 10905, guid: 0000000000000000f000000000000000, type: 0}
-  m_Type: 1
-  m_PreserveAspect: 0
-  m_FillCenter: 1
-  m_FillMethod: 4
-  m_FillAmount: 1
-  m_FillClockwise: 1
-  m_FillOrigin: 0
-  m_UseSpriteMesh: 0
-  m_PixelsPerUnitMultiplier: 1
---- !u!222 &1949220956
-CanvasRenderer:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1949220952}
-  m_CullTransparentMesh: 1
 --- !u!1 &2042028802
 GameObject:
   m_ObjectHideFlags: 0
@@ -946,8 +406,17 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: e8ba3bac692aecc459705b237c1f2b3c, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::MainMenu
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::MainMenuManager
+  panel: {fileID: 3100000021}
+  sea: {fileID: 3100000013}
+  volume: {fileID: 3100000493}
+  display: {fileID: 3100000573}
+  pages:
+  - {fileID: 3100000030}
+  - {fileID: 3100000040}
+  - {fileID: 3100000050}
+  - {fileID: 3100000060}
 --- !u!114 &2042028807
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -958,7 +427,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: a79441f348de89743a2939f4d699eac1, type: 3}
-  m_Name: 
+  m_Name:
   m_EditorClassIdentifier: Unity.RenderPipelines.Universal.Runtime::UnityEngine.Rendering.Universal.UniversalAdditionalCameraData
   m_RenderShadows: 1
   m_RequiresDepthTextureOption: 2
@@ -992,6 +461,4571 @@ MonoBehaviour:
     m_VarianceClampScale: 0.9
     m_ContrastAdaptiveSharpening: 0
   m_Version: 2
+--- !u!1 &3100000010
+GameObject:
+  m_ObjectHideFlags: 0
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3100000011}
+  - component: {fileID: 3100000012}
+  - component: {fileID: 3100000013}
+  m_Layer: 5
+  m_Name: "Dusk"
+  m_TagString: Untagged
+  m_IsActive: 1
+--- !u!224 &3100000011
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000010}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_Children: []
+  m_Father: {fileID: 1844973520}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!222 &3100000012
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000010}
+  m_CullTransparentMesh: 1
+--- !u!114 &3100000013
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000010}
+  m_Enabled: 1
+  m_Script: {fileID: 11500000, guid: 1344c3c82d62a2a41a3576d8abb8e3ea, type: 3}
+  m_Name:
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 0
+  m_Maskable: 1
+  m_UVRect: {serializedVersion: 2, x: 0, y: 0, width: 1, height: 1}
+--- !u!1 &3100000020
+GameObject:
+  m_ObjectHideFlags: 0
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3100000021}
+  m_Layer: 5
+  m_Name: "Navigation"
+  m_TagString: Untagged
+  m_IsActive: 1
+--- !u!224 &3100000021
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000020}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_Children:
+  - {fileID: 3100000031}
+  - {fileID: 3100000041}
+  - {fileID: 3100000051}
+  - {fileID: 3100000061}
+  m_Father: {fileID: 1844973520}
+  m_AnchorMin: {x: 0.275, y: 0.5}
+  m_AnchorMax: {x: 0.275, y: 0.5}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 500, y: 700}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!1 &3100000030
+GameObject:
+  m_ObjectHideFlags: 0
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3100000031}
+  m_Layer: 5
+  m_Name: "Home"
+  m_TagString: Untagged
+  m_IsActive: 1
+--- !u!224 &3100000031
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000030}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_Children:
+  - {fileID: 3100000071}
+  - {fileID: 3100000081}
+  - {fileID: 3100000091}
+  - {fileID: 3100000171}
+  - {fileID: 3100000251}
+  - {fileID: 3100000331}
+  m_Father: {fileID: 3100000021}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 500, y: 700}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!1 &3100000040
+GameObject:
+  m_ObjectHideFlags: 0
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3100000041}
+  m_Layer: 5
+  m_Name: "Settings"
+  m_TagString: Untagged
+  m_IsActive: 0
+--- !u!224 &3100000041
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000040}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_Children:
+  - {fileID: 3100000411}
+  - {fileID: 3100000421}
+  - {fileID: 3100000501}
+  - {fileID: 3100000581}
+  m_Father: {fileID: 3100000021}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 500, y: 700}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!1 &3100000050
+GameObject:
+  m_ObjectHideFlags: 0
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3100000051}
+  m_Layer: 5
+  m_Name: "Credits"
+  m_TagString: Untagged
+  m_IsActive: 0
+--- !u!224 &3100000051
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000050}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_Children:
+  - {fileID: 3100000661}
+  - {fileID: 3100000671}
+  - {fileID: 3100000681}
+  - {fileID: 3100000691}
+  m_Father: {fileID: 3100000021}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 500, y: 700}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!1 &3100000060
+GameObject:
+  m_ObjectHideFlags: 0
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3100000061}
+  m_Layer: 5
+  m_Name: "Confirm Quit"
+  m_TagString: Untagged
+  m_IsActive: 0
+--- !u!224 &3100000061
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000060}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_Children:
+  - {fileID: 3100000771}
+  - {fileID: 3100000781}
+  - {fileID: 3100000861}
+  m_Father: {fileID: 3100000021}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 500, y: 700}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!1 &3100000070
+GameObject:
+  m_ObjectHideFlags: 0
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3100000071}
+  - component: {fileID: 3100000072}
+  - component: {fileID: 3100000073}
+  - component: {fileID: 3100000074}
+  m_Layer: 5
+  m_Name: "CRIMSON"
+  m_TagString: Untagged
+  m_IsActive: 1
+--- !u!224 &3100000071
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000070}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_Children: []
+  m_Father: {fileID: 3100000031}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 0, y: 230}
+  m_SizeDelta: {x: 480, y: 138.6}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!222 &3100000072
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000070}
+  m_CullTransparentMesh: 1
+--- !u!114 &3100000073
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000070}
+  m_Enabled: 1
+  m_Script: {fileID: 11500000, guid: 5f7201a12d95ffc409449d95f23cf332, type: 3}
+  m_Name:
+  m_Color: {r: 1, g: 0.94118, b: 0.81176, a: 1}
+  m_RaycastTarget: 0
+  m_Maskable: 1
+  m_FontData:
+    m_Font: {fileID: 12800000, guid: 2fa36967c8d66f744aef12a86f215748, type: 3}
+    m_FontSize: 84
+    m_FontStyle: 0
+    m_BestFit: 1
+    m_MinSize: 10
+    m_MaxSize: 84
+    m_Alignment: 4
+    m_AlignByGeometry: 1
+    m_RichText: 1
+    m_HorizontalOverflow: 0
+    m_VerticalOverflow: 0
+    m_LineSpacing: 1
+  m_Text: "CRIMSON"
+--- !u!114 &3100000074
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000070}
+  m_Enabled: 1
+  m_Script: {fileID: 11500000, guid: cfabb0440166ab443bba8876756fdfa9, type: 3}
+  m_Name:
+  m_EffectColor: {r: 0.06275, g: 0.0549, b: 0.12549, a: 1}
+  m_EffectDistance: {x: 0, y: -4}
+  m_UseGraphicAlpha: 1
+--- !u!1 &3100000080
+GameObject:
+  m_ObjectHideFlags: 0
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3100000081}
+  - component: {fileID: 3100000082}
+  - component: {fileID: 3100000083}
+  - component: {fileID: 3100000084}
+  m_Layer: 5
+  m_Name: "TIDE"
+  m_TagString: Untagged
+  m_IsActive: 1
+--- !u!224 &3100000081
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000080}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_Children: []
+  m_Father: {fileID: 3100000031}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 0, y: 133}
+  m_SizeDelta: {x: 480, y: 184.79999999999998}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!222 &3100000082
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000080}
+  m_CullTransparentMesh: 1
+--- !u!114 &3100000083
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000080}
+  m_Enabled: 1
+  m_Script: {fileID: 11500000, guid: 5f7201a12d95ffc409449d95f23cf332, type: 3}
+  m_Name:
+  m_Color: {r: 1, g: 0.33333, b: 0.34902, a: 1}
+  m_RaycastTarget: 0
+  m_Maskable: 1
+  m_FontData:
+    m_Font: {fileID: 12800000, guid: 2fa36967c8d66f744aef12a86f215748, type: 3}
+    m_FontSize: 112
+    m_FontStyle: 0
+    m_BestFit: 1
+    m_MinSize: 10
+    m_MaxSize: 112
+    m_Alignment: 4
+    m_AlignByGeometry: 1
+    m_RichText: 1
+    m_HorizontalOverflow: 0
+    m_VerticalOverflow: 0
+    m_LineSpacing: 1
+  m_Text: "TIDE"
+--- !u!114 &3100000084
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000080}
+  m_Enabled: 1
+  m_Script: {fileID: 11500000, guid: cfabb0440166ab443bba8876756fdfa9, type: 3}
+  m_Name:
+  m_EffectColor: {r: 0.06275, g: 0.0549, b: 0.12549, a: 1}
+  m_EffectDistance: {x: 0, y: -6}
+  m_UseGraphicAlpha: 1
+--- !u!1 &3100000090
+GameObject:
+  m_ObjectHideFlags: 0
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3100000091}
+  - component: {fileID: 3100000092}
+  - component: {fileID: 3100000093}
+  - component: {fileID: 3100000094}
+  m_Layer: 5
+  m_Name: "PLAY"
+  m_TagString: Untagged
+  m_IsActive: 1
+--- !u!224 &3100000091
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000090}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_Children:
+  - {fileID: 3100000101}
+  - {fileID: 3100000111}
+  - {fileID: 3100000121}
+  - {fileID: 3100000131}
+  - {fileID: 3100000141}
+  - {fileID: 3100000151}
+  - {fileID: 3100000161}
+  m_Father: {fileID: 3100000031}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 0, y: 12}
+  m_SizeDelta: {x: 370, y: 56}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!222 &3100000092
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000090}
+  m_CullTransparentMesh: 1
+--- !u!114 &3100000093
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000090}
+  m_Enabled: 1
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name:
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 1
+  m_Maskable: 1
+--- !u!114 &3100000094
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000090}
+  m_Enabled: 1
+  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
+  m_Name:
+  m_Navigation:
+    m_Mode: 3
+  m_Transition: 1
+  m_Colors:
+    m_NormalColor: {r: 0.19608, g: 0.18824, b: 0.27059, a: 1}
+    m_HighlightedColor: {r: 0.67843, g: 0.20784, b: 0.29804, a: 1}
+    m_PressedColor: {r: 0.36471, g: 0.1098, b: 0.19608, a: 1}
+    m_SelectedColor: {r: 0.57255, g: 0.15686, b: 0.24706, a: 1}
+    m_DisabledColor: {r: 0.19608, g: 0.18824, b: 0.27059, a: 1}
+    m_ColorMultiplier: 1
+    m_FadeDuration: 0.09
+  m_Interactable: 1
+  m_TargetGraphic: {fileID: 3100000093}
+  m_OnClick:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 2042028806}
+        m_TargetAssemblyTypeName: MainMenuManager, Assembly-CSharp
+        m_MethodName: Play
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+        m_CallState: 2
+--- !u!1 &3100000100
+GameObject:
+  m_ObjectHideFlags: 0
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3100000101}
+  - component: {fileID: 3100000102}
+  - component: {fileID: 3100000103}
+  m_Layer: 5
+  m_Name: "Top"
+  m_TagString: Untagged
+  m_IsActive: 1
+--- !u!224 &3100000101
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000100}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_Children: []
+  m_Father: {fileID: 3100000091}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 0, y: 27}
+  m_SizeDelta: {x: 370, y: 2}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!222 &3100000102
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000100}
+  m_CullTransparentMesh: 1
+--- !u!114 &3100000103
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000100}
+  m_Enabled: 1
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name:
+  m_Color: {r: 1, g: 0.94118, b: 0.83137, a: 0.26667}
+  m_RaycastTarget: 0
+  m_Maskable: 1
+--- !u!1 &3100000110
+GameObject:
+  m_ObjectHideFlags: 0
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3100000111}
+  - component: {fileID: 3100000112}
+  - component: {fileID: 3100000113}
+  m_Layer: 5
+  m_Name: "Bottom"
+  m_TagString: Untagged
+  m_IsActive: 1
+--- !u!224 &3100000111
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000110}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_Children: []
+  m_Father: {fileID: 3100000091}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 0, y: -27}
+  m_SizeDelta: {x: 370, y: 2}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!222 &3100000112
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000110}
+  m_CullTransparentMesh: 1
+--- !u!114 &3100000113
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000110}
+  m_Enabled: 1
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name:
+  m_Color: {r: 0.06275, g: 0.05098, b: 0.12549, a: 0.66667}
+  m_RaycastTarget: 0
+  m_Maskable: 1
+--- !u!1 &3100000120
+GameObject:
+  m_ObjectHideFlags: 0
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3100000121}
+  - component: {fileID: 3100000122}
+  - component: {fileID: 3100000123}
+  m_Layer: 5
+  m_Name: "Edge"
+  m_TagString: Untagged
+  m_IsActive: 1
+--- !u!224 &3100000121
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000120}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_Children: []
+  m_Father: {fileID: 3100000091}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: -183, y: 0}
+  m_SizeDelta: {x: 4, y: 56}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!222 &3100000122
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000120}
+  m_CullTransparentMesh: 1
+--- !u!114 &3100000123
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000120}
+  m_Enabled: 1
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name:
+  m_Color: {r: 1, g: 0.41961, b: 0.41176, a: 1}
+  m_RaycastTarget: 0
+  m_Maskable: 1
+--- !u!1 &3100000130
+GameObject:
+  m_ObjectHideFlags: 0
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3100000131}
+  - component: {fileID: 3100000132}
+  - component: {fileID: 3100000133}
+  m_Layer: 5
+  m_Name: "Diamond"
+  m_TagString: Untagged
+  m_IsActive: 1
+--- !u!224 &3100000131
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000130}
+  m_LocalRotation: {x: 0, y: 0, z: 0.38268343, w: 0.9238795}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_Children: []
+  m_Father: {fileID: 3100000091}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: -157, y: 0}
+  m_SizeDelta: {x: 6, y: 6}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!222 &3100000132
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000130}
+  m_CullTransparentMesh: 1
+--- !u!114 &3100000133
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000130}
+  m_Enabled: 1
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name:
+  m_Color: {r: 1, g: 0.83529, b: 0.61569, a: 1}
+  m_RaycastTarget: 0
+  m_Maskable: 1
+--- !u!1 &3100000140
+GameObject:
+  m_ObjectHideFlags: 0
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3100000141}
+  - component: {fileID: 3100000142}
+  - component: {fileID: 3100000143}
+  m_Layer: 5
+  m_Name: "Edge"
+  m_TagString: Untagged
+  m_IsActive: 1
+--- !u!224 &3100000141
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000140}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_Children: []
+  m_Father: {fileID: 3100000091}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 183, y: 0}
+  m_SizeDelta: {x: 4, y: 56}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!222 &3100000142
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000140}
+  m_CullTransparentMesh: 1
+--- !u!114 &3100000143
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000140}
+  m_Enabled: 1
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name:
+  m_Color: {r: 1, g: 0.41961, b: 0.41176, a: 1}
+  m_RaycastTarget: 0
+  m_Maskable: 1
+--- !u!1 &3100000150
+GameObject:
+  m_ObjectHideFlags: 0
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3100000151}
+  - component: {fileID: 3100000152}
+  - component: {fileID: 3100000153}
+  m_Layer: 5
+  m_Name: "Diamond"
+  m_TagString: Untagged
+  m_IsActive: 1
+--- !u!224 &3100000151
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000150}
+  m_LocalRotation: {x: 0, y: 0, z: 0.38268343, w: 0.9238795}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_Children: []
+  m_Father: {fileID: 3100000091}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 157, y: 0}
+  m_SizeDelta: {x: 6, y: 6}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!222 &3100000152
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000150}
+  m_CullTransparentMesh: 1
+--- !u!114 &3100000153
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000150}
+  m_Enabled: 1
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name:
+  m_Color: {r: 1, g: 0.83529, b: 0.61569, a: 1}
+  m_RaycastTarget: 0
+  m_Maskable: 1
+--- !u!1 &3100000160
+GameObject:
+  m_ObjectHideFlags: 0
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3100000161}
+  - component: {fileID: 3100000162}
+  - component: {fileID: 3100000163}
+  - component: {fileID: 3100000164}
+  m_Layer: 5
+  m_Name: "PLAY"
+  m_TagString: Untagged
+  m_IsActive: 1
+--- !u!224 &3100000161
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000160}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_Children: []
+  m_Father: {fileID: 3100000091}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 294, y: 50}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!222 &3100000162
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000160}
+  m_CullTransparentMesh: 1
+--- !u!114 &3100000163
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000160}
+  m_Enabled: 1
+  m_Script: {fileID: 11500000, guid: 5f7201a12d95ffc409449d95f23cf332, type: 3}
+  m_Name:
+  m_Color: {r: 1, g: 0.94118, b: 0.83137, a: 1}
+  m_RaycastTarget: 0
+  m_Maskable: 1
+  m_FontData:
+    m_Font: {fileID: 12800000, guid: 2fa36967c8d66f744aef12a86f215748, type: 3}
+    m_FontSize: 28
+    m_FontStyle: 0
+    m_BestFit: 1
+    m_MinSize: 10
+    m_MaxSize: 28
+    m_Alignment: 4
+    m_AlignByGeometry: 1
+    m_RichText: 1
+    m_HorizontalOverflow: 0
+    m_VerticalOverflow: 0
+    m_LineSpacing: 1
+  m_Text: "PLAY"
+--- !u!114 &3100000164
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000160}
+  m_Enabled: 1
+  m_Script: {fileID: 11500000, guid: cfabb0440166ab443bba8876756fdfa9, type: 3}
+  m_Name:
+  m_EffectColor: {r: 0.06275, g: 0.0549, b: 0.12549, a: 1}
+  m_EffectDistance: {x: 0, y: -2}
+  m_UseGraphicAlpha: 1
+--- !u!1 &3100000170
+GameObject:
+  m_ObjectHideFlags: 0
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3100000171}
+  - component: {fileID: 3100000172}
+  - component: {fileID: 3100000173}
+  - component: {fileID: 3100000174}
+  m_Layer: 5
+  m_Name: "SETTINGS"
+  m_TagString: Untagged
+  m_IsActive: 1
+--- !u!224 &3100000171
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000170}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_Children:
+  - {fileID: 3100000181}
+  - {fileID: 3100000191}
+  - {fileID: 3100000201}
+  - {fileID: 3100000211}
+  - {fileID: 3100000221}
+  - {fileID: 3100000231}
+  - {fileID: 3100000241}
+  m_Father: {fileID: 3100000031}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 0, y: -57}
+  m_SizeDelta: {x: 370, y: 56}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!222 &3100000172
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000170}
+  m_CullTransparentMesh: 1
+--- !u!114 &3100000173
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000170}
+  m_Enabled: 1
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name:
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 1
+  m_Maskable: 1
+--- !u!114 &3100000174
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000170}
+  m_Enabled: 1
+  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
+  m_Name:
+  m_Navigation:
+    m_Mode: 3
+  m_Transition: 1
+  m_Colors:
+    m_NormalColor: {r: 0.19608, g: 0.18824, b: 0.27059, a: 1}
+    m_HighlightedColor: {r: 0.67843, g: 0.20784, b: 0.29804, a: 1}
+    m_PressedColor: {r: 0.36471, g: 0.1098, b: 0.19608, a: 1}
+    m_SelectedColor: {r: 0.57255, g: 0.15686, b: 0.24706, a: 1}
+    m_DisabledColor: {r: 0.19608, g: 0.18824, b: 0.27059, a: 1}
+    m_ColorMultiplier: 1
+    m_FadeDuration: 0.09
+  m_Interactable: 1
+  m_TargetGraphic: {fileID: 3100000173}
+  m_OnClick:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 2042028806}
+        m_TargetAssemblyTypeName: MainMenuManager, Assembly-CSharp
+        m_MethodName: Settings
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+        m_CallState: 2
+--- !u!1 &3100000180
+GameObject:
+  m_ObjectHideFlags: 0
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3100000181}
+  - component: {fileID: 3100000182}
+  - component: {fileID: 3100000183}
+  m_Layer: 5
+  m_Name: "Top"
+  m_TagString: Untagged
+  m_IsActive: 1
+--- !u!224 &3100000181
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000180}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_Children: []
+  m_Father: {fileID: 3100000171}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 0, y: 27}
+  m_SizeDelta: {x: 370, y: 2}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!222 &3100000182
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000180}
+  m_CullTransparentMesh: 1
+--- !u!114 &3100000183
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000180}
+  m_Enabled: 1
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name:
+  m_Color: {r: 1, g: 0.94118, b: 0.83137, a: 0.26667}
+  m_RaycastTarget: 0
+  m_Maskable: 1
+--- !u!1 &3100000190
+GameObject:
+  m_ObjectHideFlags: 0
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3100000191}
+  - component: {fileID: 3100000192}
+  - component: {fileID: 3100000193}
+  m_Layer: 5
+  m_Name: "Bottom"
+  m_TagString: Untagged
+  m_IsActive: 1
+--- !u!224 &3100000191
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000190}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_Children: []
+  m_Father: {fileID: 3100000171}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 0, y: -27}
+  m_SizeDelta: {x: 370, y: 2}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!222 &3100000192
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000190}
+  m_CullTransparentMesh: 1
+--- !u!114 &3100000193
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000190}
+  m_Enabled: 1
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name:
+  m_Color: {r: 0.06275, g: 0.05098, b: 0.12549, a: 0.66667}
+  m_RaycastTarget: 0
+  m_Maskable: 1
+--- !u!1 &3100000200
+GameObject:
+  m_ObjectHideFlags: 0
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3100000201}
+  - component: {fileID: 3100000202}
+  - component: {fileID: 3100000203}
+  m_Layer: 5
+  m_Name: "Edge"
+  m_TagString: Untagged
+  m_IsActive: 1
+--- !u!224 &3100000201
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000200}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_Children: []
+  m_Father: {fileID: 3100000171}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: -183, y: 0}
+  m_SizeDelta: {x: 4, y: 56}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!222 &3100000202
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000200}
+  m_CullTransparentMesh: 1
+--- !u!114 &3100000203
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000200}
+  m_Enabled: 1
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name:
+  m_Color: {r: 1, g: 0.41961, b: 0.41176, a: 1}
+  m_RaycastTarget: 0
+  m_Maskable: 1
+--- !u!1 &3100000210
+GameObject:
+  m_ObjectHideFlags: 0
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3100000211}
+  - component: {fileID: 3100000212}
+  - component: {fileID: 3100000213}
+  m_Layer: 5
+  m_Name: "Diamond"
+  m_TagString: Untagged
+  m_IsActive: 1
+--- !u!224 &3100000211
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000210}
+  m_LocalRotation: {x: 0, y: 0, z: 0.38268343, w: 0.9238795}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_Children: []
+  m_Father: {fileID: 3100000171}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: -157, y: 0}
+  m_SizeDelta: {x: 6, y: 6}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!222 &3100000212
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000210}
+  m_CullTransparentMesh: 1
+--- !u!114 &3100000213
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000210}
+  m_Enabled: 1
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name:
+  m_Color: {r: 1, g: 0.83529, b: 0.61569, a: 1}
+  m_RaycastTarget: 0
+  m_Maskable: 1
+--- !u!1 &3100000220
+GameObject:
+  m_ObjectHideFlags: 0
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3100000221}
+  - component: {fileID: 3100000222}
+  - component: {fileID: 3100000223}
+  m_Layer: 5
+  m_Name: "Edge"
+  m_TagString: Untagged
+  m_IsActive: 1
+--- !u!224 &3100000221
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000220}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_Children: []
+  m_Father: {fileID: 3100000171}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 183, y: 0}
+  m_SizeDelta: {x: 4, y: 56}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!222 &3100000222
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000220}
+  m_CullTransparentMesh: 1
+--- !u!114 &3100000223
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000220}
+  m_Enabled: 1
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name:
+  m_Color: {r: 1, g: 0.41961, b: 0.41176, a: 1}
+  m_RaycastTarget: 0
+  m_Maskable: 1
+--- !u!1 &3100000230
+GameObject:
+  m_ObjectHideFlags: 0
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3100000231}
+  - component: {fileID: 3100000232}
+  - component: {fileID: 3100000233}
+  m_Layer: 5
+  m_Name: "Diamond"
+  m_TagString: Untagged
+  m_IsActive: 1
+--- !u!224 &3100000231
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000230}
+  m_LocalRotation: {x: 0, y: 0, z: 0.38268343, w: 0.9238795}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_Children: []
+  m_Father: {fileID: 3100000171}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 157, y: 0}
+  m_SizeDelta: {x: 6, y: 6}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!222 &3100000232
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000230}
+  m_CullTransparentMesh: 1
+--- !u!114 &3100000233
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000230}
+  m_Enabled: 1
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name:
+  m_Color: {r: 1, g: 0.83529, b: 0.61569, a: 1}
+  m_RaycastTarget: 0
+  m_Maskable: 1
+--- !u!1 &3100000240
+GameObject:
+  m_ObjectHideFlags: 0
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3100000241}
+  - component: {fileID: 3100000242}
+  - component: {fileID: 3100000243}
+  - component: {fileID: 3100000244}
+  m_Layer: 5
+  m_Name: "SETTINGS"
+  m_TagString: Untagged
+  m_IsActive: 1
+--- !u!224 &3100000241
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000240}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_Children: []
+  m_Father: {fileID: 3100000171}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 294, y: 50}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!222 &3100000242
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000240}
+  m_CullTransparentMesh: 1
+--- !u!114 &3100000243
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000240}
+  m_Enabled: 1
+  m_Script: {fileID: 11500000, guid: 5f7201a12d95ffc409449d95f23cf332, type: 3}
+  m_Name:
+  m_Color: {r: 1, g: 0.94118, b: 0.83137, a: 1}
+  m_RaycastTarget: 0
+  m_Maskable: 1
+  m_FontData:
+    m_Font: {fileID: 12800000, guid: 2fa36967c8d66f744aef12a86f215748, type: 3}
+    m_FontSize: 28
+    m_FontStyle: 0
+    m_BestFit: 1
+    m_MinSize: 10
+    m_MaxSize: 28
+    m_Alignment: 4
+    m_AlignByGeometry: 1
+    m_RichText: 1
+    m_HorizontalOverflow: 0
+    m_VerticalOverflow: 0
+    m_LineSpacing: 1
+  m_Text: "SETTINGS"
+--- !u!114 &3100000244
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000240}
+  m_Enabled: 1
+  m_Script: {fileID: 11500000, guid: cfabb0440166ab443bba8876756fdfa9, type: 3}
+  m_Name:
+  m_EffectColor: {r: 0.06275, g: 0.0549, b: 0.12549, a: 1}
+  m_EffectDistance: {x: 0, y: -2}
+  m_UseGraphicAlpha: 1
+--- !u!1 &3100000250
+GameObject:
+  m_ObjectHideFlags: 0
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3100000251}
+  - component: {fileID: 3100000252}
+  - component: {fileID: 3100000253}
+  - component: {fileID: 3100000254}
+  m_Layer: 5
+  m_Name: "CREDITS"
+  m_TagString: Untagged
+  m_IsActive: 1
+--- !u!224 &3100000251
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000250}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_Children:
+  - {fileID: 3100000261}
+  - {fileID: 3100000271}
+  - {fileID: 3100000281}
+  - {fileID: 3100000291}
+  - {fileID: 3100000301}
+  - {fileID: 3100000311}
+  - {fileID: 3100000321}
+  m_Father: {fileID: 3100000031}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 0, y: -126}
+  m_SizeDelta: {x: 370, y: 56}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!222 &3100000252
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000250}
+  m_CullTransparentMesh: 1
+--- !u!114 &3100000253
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000250}
+  m_Enabled: 1
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name:
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 1
+  m_Maskable: 1
+--- !u!114 &3100000254
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000250}
+  m_Enabled: 1
+  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
+  m_Name:
+  m_Navigation:
+    m_Mode: 3
+  m_Transition: 1
+  m_Colors:
+    m_NormalColor: {r: 0.19608, g: 0.18824, b: 0.27059, a: 1}
+    m_HighlightedColor: {r: 0.67843, g: 0.20784, b: 0.29804, a: 1}
+    m_PressedColor: {r: 0.36471, g: 0.1098, b: 0.19608, a: 1}
+    m_SelectedColor: {r: 0.57255, g: 0.15686, b: 0.24706, a: 1}
+    m_DisabledColor: {r: 0.19608, g: 0.18824, b: 0.27059, a: 1}
+    m_ColorMultiplier: 1
+    m_FadeDuration: 0.09
+  m_Interactable: 1
+  m_TargetGraphic: {fileID: 3100000253}
+  m_OnClick:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 2042028806}
+        m_TargetAssemblyTypeName: MainMenuManager, Assembly-CSharp
+        m_MethodName: Credits
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+        m_CallState: 2
+--- !u!1 &3100000260
+GameObject:
+  m_ObjectHideFlags: 0
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3100000261}
+  - component: {fileID: 3100000262}
+  - component: {fileID: 3100000263}
+  m_Layer: 5
+  m_Name: "Top"
+  m_TagString: Untagged
+  m_IsActive: 1
+--- !u!224 &3100000261
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000260}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_Children: []
+  m_Father: {fileID: 3100000251}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 0, y: 27}
+  m_SizeDelta: {x: 370, y: 2}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!222 &3100000262
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000260}
+  m_CullTransparentMesh: 1
+--- !u!114 &3100000263
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000260}
+  m_Enabled: 1
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name:
+  m_Color: {r: 1, g: 0.94118, b: 0.83137, a: 0.26667}
+  m_RaycastTarget: 0
+  m_Maskable: 1
+--- !u!1 &3100000270
+GameObject:
+  m_ObjectHideFlags: 0
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3100000271}
+  - component: {fileID: 3100000272}
+  - component: {fileID: 3100000273}
+  m_Layer: 5
+  m_Name: "Bottom"
+  m_TagString: Untagged
+  m_IsActive: 1
+--- !u!224 &3100000271
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000270}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_Children: []
+  m_Father: {fileID: 3100000251}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 0, y: -27}
+  m_SizeDelta: {x: 370, y: 2}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!222 &3100000272
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000270}
+  m_CullTransparentMesh: 1
+--- !u!114 &3100000273
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000270}
+  m_Enabled: 1
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name:
+  m_Color: {r: 0.06275, g: 0.05098, b: 0.12549, a: 0.66667}
+  m_RaycastTarget: 0
+  m_Maskable: 1
+--- !u!1 &3100000280
+GameObject:
+  m_ObjectHideFlags: 0
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3100000281}
+  - component: {fileID: 3100000282}
+  - component: {fileID: 3100000283}
+  m_Layer: 5
+  m_Name: "Edge"
+  m_TagString: Untagged
+  m_IsActive: 1
+--- !u!224 &3100000281
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000280}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_Children: []
+  m_Father: {fileID: 3100000251}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: -183, y: 0}
+  m_SizeDelta: {x: 4, y: 56}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!222 &3100000282
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000280}
+  m_CullTransparentMesh: 1
+--- !u!114 &3100000283
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000280}
+  m_Enabled: 1
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name:
+  m_Color: {r: 1, g: 0.41961, b: 0.41176, a: 1}
+  m_RaycastTarget: 0
+  m_Maskable: 1
+--- !u!1 &3100000290
+GameObject:
+  m_ObjectHideFlags: 0
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3100000291}
+  - component: {fileID: 3100000292}
+  - component: {fileID: 3100000293}
+  m_Layer: 5
+  m_Name: "Diamond"
+  m_TagString: Untagged
+  m_IsActive: 1
+--- !u!224 &3100000291
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000290}
+  m_LocalRotation: {x: 0, y: 0, z: 0.38268343, w: 0.9238795}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_Children: []
+  m_Father: {fileID: 3100000251}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: -157, y: 0}
+  m_SizeDelta: {x: 6, y: 6}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!222 &3100000292
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000290}
+  m_CullTransparentMesh: 1
+--- !u!114 &3100000293
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000290}
+  m_Enabled: 1
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name:
+  m_Color: {r: 1, g: 0.83529, b: 0.61569, a: 1}
+  m_RaycastTarget: 0
+  m_Maskable: 1
+--- !u!1 &3100000300
+GameObject:
+  m_ObjectHideFlags: 0
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3100000301}
+  - component: {fileID: 3100000302}
+  - component: {fileID: 3100000303}
+  m_Layer: 5
+  m_Name: "Edge"
+  m_TagString: Untagged
+  m_IsActive: 1
+--- !u!224 &3100000301
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000300}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_Children: []
+  m_Father: {fileID: 3100000251}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 183, y: 0}
+  m_SizeDelta: {x: 4, y: 56}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!222 &3100000302
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000300}
+  m_CullTransparentMesh: 1
+--- !u!114 &3100000303
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000300}
+  m_Enabled: 1
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name:
+  m_Color: {r: 1, g: 0.41961, b: 0.41176, a: 1}
+  m_RaycastTarget: 0
+  m_Maskable: 1
+--- !u!1 &3100000310
+GameObject:
+  m_ObjectHideFlags: 0
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3100000311}
+  - component: {fileID: 3100000312}
+  - component: {fileID: 3100000313}
+  m_Layer: 5
+  m_Name: "Diamond"
+  m_TagString: Untagged
+  m_IsActive: 1
+--- !u!224 &3100000311
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000310}
+  m_LocalRotation: {x: 0, y: 0, z: 0.38268343, w: 0.9238795}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_Children: []
+  m_Father: {fileID: 3100000251}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 157, y: 0}
+  m_SizeDelta: {x: 6, y: 6}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!222 &3100000312
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000310}
+  m_CullTransparentMesh: 1
+--- !u!114 &3100000313
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000310}
+  m_Enabled: 1
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name:
+  m_Color: {r: 1, g: 0.83529, b: 0.61569, a: 1}
+  m_RaycastTarget: 0
+  m_Maskable: 1
+--- !u!1 &3100000320
+GameObject:
+  m_ObjectHideFlags: 0
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3100000321}
+  - component: {fileID: 3100000322}
+  - component: {fileID: 3100000323}
+  - component: {fileID: 3100000324}
+  m_Layer: 5
+  m_Name: "CREDITS"
+  m_TagString: Untagged
+  m_IsActive: 1
+--- !u!224 &3100000321
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000320}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_Children: []
+  m_Father: {fileID: 3100000251}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 294, y: 50}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!222 &3100000322
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000320}
+  m_CullTransparentMesh: 1
+--- !u!114 &3100000323
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000320}
+  m_Enabled: 1
+  m_Script: {fileID: 11500000, guid: 5f7201a12d95ffc409449d95f23cf332, type: 3}
+  m_Name:
+  m_Color: {r: 1, g: 0.94118, b: 0.83137, a: 1}
+  m_RaycastTarget: 0
+  m_Maskable: 1
+  m_FontData:
+    m_Font: {fileID: 12800000, guid: 2fa36967c8d66f744aef12a86f215748, type: 3}
+    m_FontSize: 28
+    m_FontStyle: 0
+    m_BestFit: 1
+    m_MinSize: 10
+    m_MaxSize: 28
+    m_Alignment: 4
+    m_AlignByGeometry: 1
+    m_RichText: 1
+    m_HorizontalOverflow: 0
+    m_VerticalOverflow: 0
+    m_LineSpacing: 1
+  m_Text: "CREDITS"
+--- !u!114 &3100000324
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000320}
+  m_Enabled: 1
+  m_Script: {fileID: 11500000, guid: cfabb0440166ab443bba8876756fdfa9, type: 3}
+  m_Name:
+  m_EffectColor: {r: 0.06275, g: 0.0549, b: 0.12549, a: 1}
+  m_EffectDistance: {x: 0, y: -2}
+  m_UseGraphicAlpha: 1
+--- !u!1 &3100000330
+GameObject:
+  m_ObjectHideFlags: 0
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3100000331}
+  - component: {fileID: 3100000332}
+  - component: {fileID: 3100000333}
+  - component: {fileID: 3100000334}
+  m_Layer: 5
+  m_Name: "QUIT"
+  m_TagString: Untagged
+  m_IsActive: 1
+--- !u!224 &3100000331
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000330}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_Children:
+  - {fileID: 3100000341}
+  - {fileID: 3100000351}
+  - {fileID: 3100000361}
+  - {fileID: 3100000371}
+  - {fileID: 3100000381}
+  - {fileID: 3100000391}
+  - {fileID: 3100000401}
+  m_Father: {fileID: 3100000031}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 0, y: -195}
+  m_SizeDelta: {x: 370, y: 56}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!222 &3100000332
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000330}
+  m_CullTransparentMesh: 1
+--- !u!114 &3100000333
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000330}
+  m_Enabled: 1
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name:
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 1
+  m_Maskable: 1
+--- !u!114 &3100000334
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000330}
+  m_Enabled: 1
+  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
+  m_Name:
+  m_Navigation:
+    m_Mode: 3
+  m_Transition: 1
+  m_Colors:
+    m_NormalColor: {r: 0.19608, g: 0.18824, b: 0.27059, a: 1}
+    m_HighlightedColor: {r: 0.67843, g: 0.20784, b: 0.29804, a: 1}
+    m_PressedColor: {r: 0.36471, g: 0.1098, b: 0.19608, a: 1}
+    m_SelectedColor: {r: 0.57255, g: 0.15686, b: 0.24706, a: 1}
+    m_DisabledColor: {r: 0.19608, g: 0.18824, b: 0.27059, a: 1}
+    m_ColorMultiplier: 1
+    m_FadeDuration: 0.09
+  m_Interactable: 1
+  m_TargetGraphic: {fileID: 3100000333}
+  m_OnClick:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 2042028806}
+        m_TargetAssemblyTypeName: MainMenuManager, Assembly-CSharp
+        m_MethodName: ConfirmQuit
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+        m_CallState: 2
+--- !u!1 &3100000340
+GameObject:
+  m_ObjectHideFlags: 0
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3100000341}
+  - component: {fileID: 3100000342}
+  - component: {fileID: 3100000343}
+  m_Layer: 5
+  m_Name: "Top"
+  m_TagString: Untagged
+  m_IsActive: 1
+--- !u!224 &3100000341
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000340}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_Children: []
+  m_Father: {fileID: 3100000331}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 0, y: 27}
+  m_SizeDelta: {x: 370, y: 2}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!222 &3100000342
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000340}
+  m_CullTransparentMesh: 1
+--- !u!114 &3100000343
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000340}
+  m_Enabled: 1
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name:
+  m_Color: {r: 1, g: 0.94118, b: 0.83137, a: 0.26667}
+  m_RaycastTarget: 0
+  m_Maskable: 1
+--- !u!1 &3100000350
+GameObject:
+  m_ObjectHideFlags: 0
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3100000351}
+  - component: {fileID: 3100000352}
+  - component: {fileID: 3100000353}
+  m_Layer: 5
+  m_Name: "Bottom"
+  m_TagString: Untagged
+  m_IsActive: 1
+--- !u!224 &3100000351
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000350}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_Children: []
+  m_Father: {fileID: 3100000331}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 0, y: -27}
+  m_SizeDelta: {x: 370, y: 2}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!222 &3100000352
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000350}
+  m_CullTransparentMesh: 1
+--- !u!114 &3100000353
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000350}
+  m_Enabled: 1
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name:
+  m_Color: {r: 0.06275, g: 0.05098, b: 0.12549, a: 0.66667}
+  m_RaycastTarget: 0
+  m_Maskable: 1
+--- !u!1 &3100000360
+GameObject:
+  m_ObjectHideFlags: 0
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3100000361}
+  - component: {fileID: 3100000362}
+  - component: {fileID: 3100000363}
+  m_Layer: 5
+  m_Name: "Edge"
+  m_TagString: Untagged
+  m_IsActive: 1
+--- !u!224 &3100000361
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000360}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_Children: []
+  m_Father: {fileID: 3100000331}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: -183, y: 0}
+  m_SizeDelta: {x: 4, y: 56}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!222 &3100000362
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000360}
+  m_CullTransparentMesh: 1
+--- !u!114 &3100000363
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000360}
+  m_Enabled: 1
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name:
+  m_Color: {r: 1, g: 0.41961, b: 0.41176, a: 1}
+  m_RaycastTarget: 0
+  m_Maskable: 1
+--- !u!1 &3100000370
+GameObject:
+  m_ObjectHideFlags: 0
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3100000371}
+  - component: {fileID: 3100000372}
+  - component: {fileID: 3100000373}
+  m_Layer: 5
+  m_Name: "Diamond"
+  m_TagString: Untagged
+  m_IsActive: 1
+--- !u!224 &3100000371
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000370}
+  m_LocalRotation: {x: 0, y: 0, z: 0.38268343, w: 0.9238795}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_Children: []
+  m_Father: {fileID: 3100000331}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: -157, y: 0}
+  m_SizeDelta: {x: 6, y: 6}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!222 &3100000372
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000370}
+  m_CullTransparentMesh: 1
+--- !u!114 &3100000373
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000370}
+  m_Enabled: 1
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name:
+  m_Color: {r: 1, g: 0.83529, b: 0.61569, a: 1}
+  m_RaycastTarget: 0
+  m_Maskable: 1
+--- !u!1 &3100000380
+GameObject:
+  m_ObjectHideFlags: 0
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3100000381}
+  - component: {fileID: 3100000382}
+  - component: {fileID: 3100000383}
+  m_Layer: 5
+  m_Name: "Edge"
+  m_TagString: Untagged
+  m_IsActive: 1
+--- !u!224 &3100000381
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000380}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_Children: []
+  m_Father: {fileID: 3100000331}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 183, y: 0}
+  m_SizeDelta: {x: 4, y: 56}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!222 &3100000382
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000380}
+  m_CullTransparentMesh: 1
+--- !u!114 &3100000383
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000380}
+  m_Enabled: 1
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name:
+  m_Color: {r: 1, g: 0.41961, b: 0.41176, a: 1}
+  m_RaycastTarget: 0
+  m_Maskable: 1
+--- !u!1 &3100000390
+GameObject:
+  m_ObjectHideFlags: 0
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3100000391}
+  - component: {fileID: 3100000392}
+  - component: {fileID: 3100000393}
+  m_Layer: 5
+  m_Name: "Diamond"
+  m_TagString: Untagged
+  m_IsActive: 1
+--- !u!224 &3100000391
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000390}
+  m_LocalRotation: {x: 0, y: 0, z: 0.38268343, w: 0.9238795}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_Children: []
+  m_Father: {fileID: 3100000331}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 157, y: 0}
+  m_SizeDelta: {x: 6, y: 6}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!222 &3100000392
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000390}
+  m_CullTransparentMesh: 1
+--- !u!114 &3100000393
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000390}
+  m_Enabled: 1
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name:
+  m_Color: {r: 1, g: 0.83529, b: 0.61569, a: 1}
+  m_RaycastTarget: 0
+  m_Maskable: 1
+--- !u!1 &3100000400
+GameObject:
+  m_ObjectHideFlags: 0
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3100000401}
+  - component: {fileID: 3100000402}
+  - component: {fileID: 3100000403}
+  - component: {fileID: 3100000404}
+  m_Layer: 5
+  m_Name: "QUIT"
+  m_TagString: Untagged
+  m_IsActive: 1
+--- !u!224 &3100000401
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000400}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_Children: []
+  m_Father: {fileID: 3100000331}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 294, y: 50}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!222 &3100000402
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000400}
+  m_CullTransparentMesh: 1
+--- !u!114 &3100000403
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000400}
+  m_Enabled: 1
+  m_Script: {fileID: 11500000, guid: 5f7201a12d95ffc409449d95f23cf332, type: 3}
+  m_Name:
+  m_Color: {r: 1, g: 0.94118, b: 0.83137, a: 1}
+  m_RaycastTarget: 0
+  m_Maskable: 1
+  m_FontData:
+    m_Font: {fileID: 12800000, guid: 2fa36967c8d66f744aef12a86f215748, type: 3}
+    m_FontSize: 28
+    m_FontStyle: 0
+    m_BestFit: 1
+    m_MinSize: 10
+    m_MaxSize: 28
+    m_Alignment: 4
+    m_AlignByGeometry: 1
+    m_RichText: 1
+    m_HorizontalOverflow: 0
+    m_VerticalOverflow: 0
+    m_LineSpacing: 1
+  m_Text: "QUIT"
+--- !u!114 &3100000404
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000400}
+  m_Enabled: 1
+  m_Script: {fileID: 11500000, guid: cfabb0440166ab443bba8876756fdfa9, type: 3}
+  m_Name:
+  m_EffectColor: {r: 0.06275, g: 0.0549, b: 0.12549, a: 1}
+  m_EffectDistance: {x: 0, y: -2}
+  m_UseGraphicAlpha: 1
+--- !u!1 &3100000410
+GameObject:
+  m_ObjectHideFlags: 0
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3100000411}
+  - component: {fileID: 3100000412}
+  - component: {fileID: 3100000413}
+  - component: {fileID: 3100000414}
+  m_Layer: 5
+  m_Name: "SETTINGS"
+  m_TagString: Untagged
+  m_IsActive: 1
+--- !u!224 &3100000411
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000410}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_Children: []
+  m_Father: {fileID: 3100000041}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 0, y: 178}
+  m_SizeDelta: {x: 480, y: 95.69999999999999}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!222 &3100000412
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000410}
+  m_CullTransparentMesh: 1
+--- !u!114 &3100000413
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000410}
+  m_Enabled: 1
+  m_Script: {fileID: 11500000, guid: 5f7201a12d95ffc409449d95f23cf332, type: 3}
+  m_Name:
+  m_Color: {r: 1, g: 0.94118, b: 0.83137, a: 1}
+  m_RaycastTarget: 0
+  m_Maskable: 1
+  m_FontData:
+    m_Font: {fileID: 12800000, guid: 2fa36967c8d66f744aef12a86f215748, type: 3}
+    m_FontSize: 58
+    m_FontStyle: 0
+    m_BestFit: 1
+    m_MinSize: 10
+    m_MaxSize: 58
+    m_Alignment: 4
+    m_AlignByGeometry: 1
+    m_RichText: 1
+    m_HorizontalOverflow: 0
+    m_VerticalOverflow: 0
+    m_LineSpacing: 1
+  m_Text: "SETTINGS"
+--- !u!114 &3100000414
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000410}
+  m_Enabled: 1
+  m_Script: {fileID: 11500000, guid: cfabb0440166ab443bba8876756fdfa9, type: 3}
+  m_Name:
+  m_EffectColor: {r: 0.06275, g: 0.0549, b: 0.12549, a: 1}
+  m_EffectDistance: {x: 0, y: -3}
+  m_UseGraphicAlpha: 1
+--- !u!1 &3100000420
+GameObject:
+  m_ObjectHideFlags: 0
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3100000421}
+  - component: {fileID: 3100000422}
+  - component: {fileID: 3100000423}
+  - component: {fileID: 3100000424}
+  m_Layer: 5
+  m_Name: "VOLUME   100%"
+  m_TagString: Untagged
+  m_IsActive: 1
+--- !u!224 &3100000421
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000420}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_Children:
+  - {fileID: 3100000431}
+  - {fileID: 3100000441}
+  - {fileID: 3100000451}
+  - {fileID: 3100000461}
+  - {fileID: 3100000471}
+  - {fileID: 3100000481}
+  - {fileID: 3100000491}
+  m_Father: {fileID: 3100000041}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 0, y: 60}
+  m_SizeDelta: {x: 370, y: 56}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!222 &3100000422
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000420}
+  m_CullTransparentMesh: 1
+--- !u!114 &3100000423
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000420}
+  m_Enabled: 1
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name:
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 1
+  m_Maskable: 1
+--- !u!114 &3100000424
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000420}
+  m_Enabled: 1
+  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
+  m_Name:
+  m_Navigation:
+    m_Mode: 3
+  m_Transition: 1
+  m_Colors:
+    m_NormalColor: {r: 0.19608, g: 0.18824, b: 0.27059, a: 1}
+    m_HighlightedColor: {r: 0.67843, g: 0.20784, b: 0.29804, a: 1}
+    m_PressedColor: {r: 0.36471, g: 0.1098, b: 0.19608, a: 1}
+    m_SelectedColor: {r: 0.57255, g: 0.15686, b: 0.24706, a: 1}
+    m_DisabledColor: {r: 0.19608, g: 0.18824, b: 0.27059, a: 1}
+    m_ColorMultiplier: 1
+    m_FadeDuration: 0.09
+  m_Interactable: 1
+  m_TargetGraphic: {fileID: 3100000423}
+  m_OnClick:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 2042028806}
+        m_TargetAssemblyTypeName: MainMenuManager, Assembly-CSharp
+        m_MethodName: Volume
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+        m_CallState: 2
+--- !u!1 &3100000430
+GameObject:
+  m_ObjectHideFlags: 0
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3100000431}
+  - component: {fileID: 3100000432}
+  - component: {fileID: 3100000433}
+  m_Layer: 5
+  m_Name: "Top"
+  m_TagString: Untagged
+  m_IsActive: 1
+--- !u!224 &3100000431
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000430}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_Children: []
+  m_Father: {fileID: 3100000421}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 0, y: 27}
+  m_SizeDelta: {x: 370, y: 2}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!222 &3100000432
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000430}
+  m_CullTransparentMesh: 1
+--- !u!114 &3100000433
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000430}
+  m_Enabled: 1
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name:
+  m_Color: {r: 1, g: 0.94118, b: 0.83137, a: 0.26667}
+  m_RaycastTarget: 0
+  m_Maskable: 1
+--- !u!1 &3100000440
+GameObject:
+  m_ObjectHideFlags: 0
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3100000441}
+  - component: {fileID: 3100000442}
+  - component: {fileID: 3100000443}
+  m_Layer: 5
+  m_Name: "Bottom"
+  m_TagString: Untagged
+  m_IsActive: 1
+--- !u!224 &3100000441
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000440}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_Children: []
+  m_Father: {fileID: 3100000421}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 0, y: -27}
+  m_SizeDelta: {x: 370, y: 2}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!222 &3100000442
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000440}
+  m_CullTransparentMesh: 1
+--- !u!114 &3100000443
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000440}
+  m_Enabled: 1
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name:
+  m_Color: {r: 0.06275, g: 0.05098, b: 0.12549, a: 0.66667}
+  m_RaycastTarget: 0
+  m_Maskable: 1
+--- !u!1 &3100000450
+GameObject:
+  m_ObjectHideFlags: 0
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3100000451}
+  - component: {fileID: 3100000452}
+  - component: {fileID: 3100000453}
+  m_Layer: 5
+  m_Name: "Edge"
+  m_TagString: Untagged
+  m_IsActive: 1
+--- !u!224 &3100000451
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000450}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_Children: []
+  m_Father: {fileID: 3100000421}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: -183, y: 0}
+  m_SizeDelta: {x: 4, y: 56}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!222 &3100000452
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000450}
+  m_CullTransparentMesh: 1
+--- !u!114 &3100000453
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000450}
+  m_Enabled: 1
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name:
+  m_Color: {r: 1, g: 0.41961, b: 0.41176, a: 1}
+  m_RaycastTarget: 0
+  m_Maskable: 1
+--- !u!1 &3100000460
+GameObject:
+  m_ObjectHideFlags: 0
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3100000461}
+  - component: {fileID: 3100000462}
+  - component: {fileID: 3100000463}
+  m_Layer: 5
+  m_Name: "Diamond"
+  m_TagString: Untagged
+  m_IsActive: 1
+--- !u!224 &3100000461
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000460}
+  m_LocalRotation: {x: 0, y: 0, z: 0.38268343, w: 0.9238795}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_Children: []
+  m_Father: {fileID: 3100000421}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: -157, y: 0}
+  m_SizeDelta: {x: 6, y: 6}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!222 &3100000462
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000460}
+  m_CullTransparentMesh: 1
+--- !u!114 &3100000463
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000460}
+  m_Enabled: 1
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name:
+  m_Color: {r: 1, g: 0.83529, b: 0.61569, a: 1}
+  m_RaycastTarget: 0
+  m_Maskable: 1
+--- !u!1 &3100000470
+GameObject:
+  m_ObjectHideFlags: 0
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3100000471}
+  - component: {fileID: 3100000472}
+  - component: {fileID: 3100000473}
+  m_Layer: 5
+  m_Name: "Edge"
+  m_TagString: Untagged
+  m_IsActive: 1
+--- !u!224 &3100000471
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000470}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_Children: []
+  m_Father: {fileID: 3100000421}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 183, y: 0}
+  m_SizeDelta: {x: 4, y: 56}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!222 &3100000472
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000470}
+  m_CullTransparentMesh: 1
+--- !u!114 &3100000473
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000470}
+  m_Enabled: 1
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name:
+  m_Color: {r: 1, g: 0.41961, b: 0.41176, a: 1}
+  m_RaycastTarget: 0
+  m_Maskable: 1
+--- !u!1 &3100000480
+GameObject:
+  m_ObjectHideFlags: 0
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3100000481}
+  - component: {fileID: 3100000482}
+  - component: {fileID: 3100000483}
+  m_Layer: 5
+  m_Name: "Diamond"
+  m_TagString: Untagged
+  m_IsActive: 1
+--- !u!224 &3100000481
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000480}
+  m_LocalRotation: {x: 0, y: 0, z: 0.38268343, w: 0.9238795}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_Children: []
+  m_Father: {fileID: 3100000421}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 157, y: 0}
+  m_SizeDelta: {x: 6, y: 6}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!222 &3100000482
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000480}
+  m_CullTransparentMesh: 1
+--- !u!114 &3100000483
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000480}
+  m_Enabled: 1
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name:
+  m_Color: {r: 1, g: 0.83529, b: 0.61569, a: 1}
+  m_RaycastTarget: 0
+  m_Maskable: 1
+--- !u!1 &3100000490
+GameObject:
+  m_ObjectHideFlags: 0
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3100000491}
+  - component: {fileID: 3100000492}
+  - component: {fileID: 3100000493}
+  - component: {fileID: 3100000494}
+  m_Layer: 5
+  m_Name: "VOLUME   100%"
+  m_TagString: Untagged
+  m_IsActive: 1
+--- !u!224 &3100000491
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000490}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_Children: []
+  m_Father: {fileID: 3100000421}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 294, y: 50}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!222 &3100000492
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000490}
+  m_CullTransparentMesh: 1
+--- !u!114 &3100000493
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000490}
+  m_Enabled: 1
+  m_Script: {fileID: 11500000, guid: 5f7201a12d95ffc409449d95f23cf332, type: 3}
+  m_Name:
+  m_Color: {r: 1, g: 0.94118, b: 0.83137, a: 1}
+  m_RaycastTarget: 0
+  m_Maskable: 1
+  m_FontData:
+    m_Font: {fileID: 12800000, guid: 2fa36967c8d66f744aef12a86f215748, type: 3}
+    m_FontSize: 28
+    m_FontStyle: 0
+    m_BestFit: 1
+    m_MinSize: 10
+    m_MaxSize: 28
+    m_Alignment: 4
+    m_AlignByGeometry: 1
+    m_RichText: 1
+    m_HorizontalOverflow: 0
+    m_VerticalOverflow: 0
+    m_LineSpacing: 1
+  m_Text: "VOLUME   100%"
+--- !u!114 &3100000494
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000490}
+  m_Enabled: 1
+  m_Script: {fileID: 11500000, guid: cfabb0440166ab443bba8876756fdfa9, type: 3}
+  m_Name:
+  m_EffectColor: {r: 0.06275, g: 0.0549, b: 0.12549, a: 1}
+  m_EffectDistance: {x: 0, y: -2}
+  m_UseGraphicAlpha: 1
+--- !u!1 &3100000500
+GameObject:
+  m_ObjectHideFlags: 0
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3100000501}
+  - component: {fileID: 3100000502}
+  - component: {fileID: 3100000503}
+  - component: {fileID: 3100000504}
+  m_Layer: 5
+  m_Name: "FULLSCREEN   OFF"
+  m_TagString: Untagged
+  m_IsActive: 1
+--- !u!224 &3100000501
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000500}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_Children:
+  - {fileID: 3100000511}
+  - {fileID: 3100000521}
+  - {fileID: 3100000531}
+  - {fileID: 3100000541}
+  - {fileID: 3100000551}
+  - {fileID: 3100000561}
+  - {fileID: 3100000571}
+  m_Father: {fileID: 3100000041}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 0, y: -10}
+  m_SizeDelta: {x: 370, y: 56}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!222 &3100000502
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000500}
+  m_CullTransparentMesh: 1
+--- !u!114 &3100000503
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000500}
+  m_Enabled: 1
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name:
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 1
+  m_Maskable: 1
+--- !u!114 &3100000504
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000500}
+  m_Enabled: 1
+  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
+  m_Name:
+  m_Navigation:
+    m_Mode: 3
+  m_Transition: 1
+  m_Colors:
+    m_NormalColor: {r: 0.19608, g: 0.18824, b: 0.27059, a: 1}
+    m_HighlightedColor: {r: 0.67843, g: 0.20784, b: 0.29804, a: 1}
+    m_PressedColor: {r: 0.36471, g: 0.1098, b: 0.19608, a: 1}
+    m_SelectedColor: {r: 0.57255, g: 0.15686, b: 0.24706, a: 1}
+    m_DisabledColor: {r: 0.19608, g: 0.18824, b: 0.27059, a: 1}
+    m_ColorMultiplier: 1
+    m_FadeDuration: 0.09
+  m_Interactable: 1
+  m_TargetGraphic: {fileID: 3100000503}
+  m_OnClick:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 2042028806}
+        m_TargetAssemblyTypeName: MainMenuManager, Assembly-CSharp
+        m_MethodName: Fullscreen
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+        m_CallState: 2
+--- !u!1 &3100000510
+GameObject:
+  m_ObjectHideFlags: 0
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3100000511}
+  - component: {fileID: 3100000512}
+  - component: {fileID: 3100000513}
+  m_Layer: 5
+  m_Name: "Top"
+  m_TagString: Untagged
+  m_IsActive: 1
+--- !u!224 &3100000511
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000510}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_Children: []
+  m_Father: {fileID: 3100000501}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 0, y: 27}
+  m_SizeDelta: {x: 370, y: 2}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!222 &3100000512
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000510}
+  m_CullTransparentMesh: 1
+--- !u!114 &3100000513
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000510}
+  m_Enabled: 1
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name:
+  m_Color: {r: 1, g: 0.94118, b: 0.83137, a: 0.26667}
+  m_RaycastTarget: 0
+  m_Maskable: 1
+--- !u!1 &3100000520
+GameObject:
+  m_ObjectHideFlags: 0
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3100000521}
+  - component: {fileID: 3100000522}
+  - component: {fileID: 3100000523}
+  m_Layer: 5
+  m_Name: "Bottom"
+  m_TagString: Untagged
+  m_IsActive: 1
+--- !u!224 &3100000521
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000520}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_Children: []
+  m_Father: {fileID: 3100000501}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 0, y: -27}
+  m_SizeDelta: {x: 370, y: 2}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!222 &3100000522
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000520}
+  m_CullTransparentMesh: 1
+--- !u!114 &3100000523
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000520}
+  m_Enabled: 1
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name:
+  m_Color: {r: 0.06275, g: 0.05098, b: 0.12549, a: 0.66667}
+  m_RaycastTarget: 0
+  m_Maskable: 1
+--- !u!1 &3100000530
+GameObject:
+  m_ObjectHideFlags: 0
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3100000531}
+  - component: {fileID: 3100000532}
+  - component: {fileID: 3100000533}
+  m_Layer: 5
+  m_Name: "Edge"
+  m_TagString: Untagged
+  m_IsActive: 1
+--- !u!224 &3100000531
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000530}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_Children: []
+  m_Father: {fileID: 3100000501}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: -183, y: 0}
+  m_SizeDelta: {x: 4, y: 56}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!222 &3100000532
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000530}
+  m_CullTransparentMesh: 1
+--- !u!114 &3100000533
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000530}
+  m_Enabled: 1
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name:
+  m_Color: {r: 1, g: 0.41961, b: 0.41176, a: 1}
+  m_RaycastTarget: 0
+  m_Maskable: 1
+--- !u!1 &3100000540
+GameObject:
+  m_ObjectHideFlags: 0
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3100000541}
+  - component: {fileID: 3100000542}
+  - component: {fileID: 3100000543}
+  m_Layer: 5
+  m_Name: "Diamond"
+  m_TagString: Untagged
+  m_IsActive: 1
+--- !u!224 &3100000541
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000540}
+  m_LocalRotation: {x: 0, y: 0, z: 0.38268343, w: 0.9238795}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_Children: []
+  m_Father: {fileID: 3100000501}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: -157, y: 0}
+  m_SizeDelta: {x: 6, y: 6}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!222 &3100000542
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000540}
+  m_CullTransparentMesh: 1
+--- !u!114 &3100000543
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000540}
+  m_Enabled: 1
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name:
+  m_Color: {r: 1, g: 0.83529, b: 0.61569, a: 1}
+  m_RaycastTarget: 0
+  m_Maskable: 1
+--- !u!1 &3100000550
+GameObject:
+  m_ObjectHideFlags: 0
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3100000551}
+  - component: {fileID: 3100000552}
+  - component: {fileID: 3100000553}
+  m_Layer: 5
+  m_Name: "Edge"
+  m_TagString: Untagged
+  m_IsActive: 1
+--- !u!224 &3100000551
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000550}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_Children: []
+  m_Father: {fileID: 3100000501}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 183, y: 0}
+  m_SizeDelta: {x: 4, y: 56}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!222 &3100000552
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000550}
+  m_CullTransparentMesh: 1
+--- !u!114 &3100000553
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000550}
+  m_Enabled: 1
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name:
+  m_Color: {r: 1, g: 0.41961, b: 0.41176, a: 1}
+  m_RaycastTarget: 0
+  m_Maskable: 1
+--- !u!1 &3100000560
+GameObject:
+  m_ObjectHideFlags: 0
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3100000561}
+  - component: {fileID: 3100000562}
+  - component: {fileID: 3100000563}
+  m_Layer: 5
+  m_Name: "Diamond"
+  m_TagString: Untagged
+  m_IsActive: 1
+--- !u!224 &3100000561
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000560}
+  m_LocalRotation: {x: 0, y: 0, z: 0.38268343, w: 0.9238795}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_Children: []
+  m_Father: {fileID: 3100000501}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 157, y: 0}
+  m_SizeDelta: {x: 6, y: 6}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!222 &3100000562
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000560}
+  m_CullTransparentMesh: 1
+--- !u!114 &3100000563
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000560}
+  m_Enabled: 1
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name:
+  m_Color: {r: 1, g: 0.83529, b: 0.61569, a: 1}
+  m_RaycastTarget: 0
+  m_Maskable: 1
+--- !u!1 &3100000570
+GameObject:
+  m_ObjectHideFlags: 0
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3100000571}
+  - component: {fileID: 3100000572}
+  - component: {fileID: 3100000573}
+  - component: {fileID: 3100000574}
+  m_Layer: 5
+  m_Name: "FULLSCREEN   OFF"
+  m_TagString: Untagged
+  m_IsActive: 1
+--- !u!224 &3100000571
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000570}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_Children: []
+  m_Father: {fileID: 3100000501}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 294, y: 50}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!222 &3100000572
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000570}
+  m_CullTransparentMesh: 1
+--- !u!114 &3100000573
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000570}
+  m_Enabled: 1
+  m_Script: {fileID: 11500000, guid: 5f7201a12d95ffc409449d95f23cf332, type: 3}
+  m_Name:
+  m_Color: {r: 1, g: 0.94118, b: 0.83137, a: 1}
+  m_RaycastTarget: 0
+  m_Maskable: 1
+  m_FontData:
+    m_Font: {fileID: 12800000, guid: 2fa36967c8d66f744aef12a86f215748, type: 3}
+    m_FontSize: 28
+    m_FontStyle: 0
+    m_BestFit: 1
+    m_MinSize: 10
+    m_MaxSize: 28
+    m_Alignment: 4
+    m_AlignByGeometry: 1
+    m_RichText: 1
+    m_HorizontalOverflow: 0
+    m_VerticalOverflow: 0
+    m_LineSpacing: 1
+  m_Text: "FULLSCREEN   OFF"
+--- !u!114 &3100000574
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000570}
+  m_Enabled: 1
+  m_Script: {fileID: 11500000, guid: cfabb0440166ab443bba8876756fdfa9, type: 3}
+  m_Name:
+  m_EffectColor: {r: 0.06275, g: 0.0549, b: 0.12549, a: 1}
+  m_EffectDistance: {x: 0, y: -2}
+  m_UseGraphicAlpha: 1
+--- !u!1 &3100000580
+GameObject:
+  m_ObjectHideFlags: 0
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3100000581}
+  - component: {fileID: 3100000582}
+  - component: {fileID: 3100000583}
+  - component: {fileID: 3100000584}
+  m_Layer: 5
+  m_Name: "BACK"
+  m_TagString: Untagged
+  m_IsActive: 1
+--- !u!224 &3100000581
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000580}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_Children:
+  - {fileID: 3100000591}
+  - {fileID: 3100000601}
+  - {fileID: 3100000611}
+  - {fileID: 3100000621}
+  - {fileID: 3100000631}
+  - {fileID: 3100000641}
+  - {fileID: 3100000651}
+  m_Father: {fileID: 3100000041}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 0, y: -110}
+  m_SizeDelta: {x: 370, y: 56}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!222 &3100000582
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000580}
+  m_CullTransparentMesh: 1
+--- !u!114 &3100000583
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000580}
+  m_Enabled: 1
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name:
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 1
+  m_Maskable: 1
+--- !u!114 &3100000584
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000580}
+  m_Enabled: 1
+  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
+  m_Name:
+  m_Navigation:
+    m_Mode: 3
+  m_Transition: 1
+  m_Colors:
+    m_NormalColor: {r: 0.19608, g: 0.18824, b: 0.27059, a: 1}
+    m_HighlightedColor: {r: 0.67843, g: 0.20784, b: 0.29804, a: 1}
+    m_PressedColor: {r: 0.36471, g: 0.1098, b: 0.19608, a: 1}
+    m_SelectedColor: {r: 0.57255, g: 0.15686, b: 0.24706, a: 1}
+    m_DisabledColor: {r: 0.19608, g: 0.18824, b: 0.27059, a: 1}
+    m_ColorMultiplier: 1
+    m_FadeDuration: 0.09
+  m_Interactable: 1
+  m_TargetGraphic: {fileID: 3100000583}
+  m_OnClick:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 2042028806}
+        m_TargetAssemblyTypeName: MainMenuManager, Assembly-CSharp
+        m_MethodName: Home
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+        m_CallState: 2
+--- !u!1 &3100000590
+GameObject:
+  m_ObjectHideFlags: 0
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3100000591}
+  - component: {fileID: 3100000592}
+  - component: {fileID: 3100000593}
+  m_Layer: 5
+  m_Name: "Top"
+  m_TagString: Untagged
+  m_IsActive: 1
+--- !u!224 &3100000591
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000590}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_Children: []
+  m_Father: {fileID: 3100000581}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 0, y: 27}
+  m_SizeDelta: {x: 370, y: 2}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!222 &3100000592
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000590}
+  m_CullTransparentMesh: 1
+--- !u!114 &3100000593
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000590}
+  m_Enabled: 1
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name:
+  m_Color: {r: 1, g: 0.94118, b: 0.83137, a: 0.26667}
+  m_RaycastTarget: 0
+  m_Maskable: 1
+--- !u!1 &3100000600
+GameObject:
+  m_ObjectHideFlags: 0
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3100000601}
+  - component: {fileID: 3100000602}
+  - component: {fileID: 3100000603}
+  m_Layer: 5
+  m_Name: "Bottom"
+  m_TagString: Untagged
+  m_IsActive: 1
+--- !u!224 &3100000601
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000600}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_Children: []
+  m_Father: {fileID: 3100000581}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 0, y: -27}
+  m_SizeDelta: {x: 370, y: 2}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!222 &3100000602
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000600}
+  m_CullTransparentMesh: 1
+--- !u!114 &3100000603
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000600}
+  m_Enabled: 1
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name:
+  m_Color: {r: 0.06275, g: 0.05098, b: 0.12549, a: 0.66667}
+  m_RaycastTarget: 0
+  m_Maskable: 1
+--- !u!1 &3100000610
+GameObject:
+  m_ObjectHideFlags: 0
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3100000611}
+  - component: {fileID: 3100000612}
+  - component: {fileID: 3100000613}
+  m_Layer: 5
+  m_Name: "Edge"
+  m_TagString: Untagged
+  m_IsActive: 1
+--- !u!224 &3100000611
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000610}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_Children: []
+  m_Father: {fileID: 3100000581}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: -183, y: 0}
+  m_SizeDelta: {x: 4, y: 56}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!222 &3100000612
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000610}
+  m_CullTransparentMesh: 1
+--- !u!114 &3100000613
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000610}
+  m_Enabled: 1
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name:
+  m_Color: {r: 1, g: 0.41961, b: 0.41176, a: 1}
+  m_RaycastTarget: 0
+  m_Maskable: 1
+--- !u!1 &3100000620
+GameObject:
+  m_ObjectHideFlags: 0
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3100000621}
+  - component: {fileID: 3100000622}
+  - component: {fileID: 3100000623}
+  m_Layer: 5
+  m_Name: "Diamond"
+  m_TagString: Untagged
+  m_IsActive: 1
+--- !u!224 &3100000621
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000620}
+  m_LocalRotation: {x: 0, y: 0, z: 0.38268343, w: 0.9238795}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_Children: []
+  m_Father: {fileID: 3100000581}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: -157, y: 0}
+  m_SizeDelta: {x: 6, y: 6}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!222 &3100000622
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000620}
+  m_CullTransparentMesh: 1
+--- !u!114 &3100000623
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000620}
+  m_Enabled: 1
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name:
+  m_Color: {r: 1, g: 0.83529, b: 0.61569, a: 1}
+  m_RaycastTarget: 0
+  m_Maskable: 1
+--- !u!1 &3100000630
+GameObject:
+  m_ObjectHideFlags: 0
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3100000631}
+  - component: {fileID: 3100000632}
+  - component: {fileID: 3100000633}
+  m_Layer: 5
+  m_Name: "Edge"
+  m_TagString: Untagged
+  m_IsActive: 1
+--- !u!224 &3100000631
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000630}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_Children: []
+  m_Father: {fileID: 3100000581}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 183, y: 0}
+  m_SizeDelta: {x: 4, y: 56}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!222 &3100000632
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000630}
+  m_CullTransparentMesh: 1
+--- !u!114 &3100000633
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000630}
+  m_Enabled: 1
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name:
+  m_Color: {r: 1, g: 0.41961, b: 0.41176, a: 1}
+  m_RaycastTarget: 0
+  m_Maskable: 1
+--- !u!1 &3100000640
+GameObject:
+  m_ObjectHideFlags: 0
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3100000641}
+  - component: {fileID: 3100000642}
+  - component: {fileID: 3100000643}
+  m_Layer: 5
+  m_Name: "Diamond"
+  m_TagString: Untagged
+  m_IsActive: 1
+--- !u!224 &3100000641
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000640}
+  m_LocalRotation: {x: 0, y: 0, z: 0.38268343, w: 0.9238795}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_Children: []
+  m_Father: {fileID: 3100000581}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 157, y: 0}
+  m_SizeDelta: {x: 6, y: 6}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!222 &3100000642
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000640}
+  m_CullTransparentMesh: 1
+--- !u!114 &3100000643
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000640}
+  m_Enabled: 1
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name:
+  m_Color: {r: 1, g: 0.83529, b: 0.61569, a: 1}
+  m_RaycastTarget: 0
+  m_Maskable: 1
+--- !u!1 &3100000650
+GameObject:
+  m_ObjectHideFlags: 0
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3100000651}
+  - component: {fileID: 3100000652}
+  - component: {fileID: 3100000653}
+  - component: {fileID: 3100000654}
+  m_Layer: 5
+  m_Name: "BACK"
+  m_TagString: Untagged
+  m_IsActive: 1
+--- !u!224 &3100000651
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000650}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_Children: []
+  m_Father: {fileID: 3100000581}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 294, y: 50}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!222 &3100000652
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000650}
+  m_CullTransparentMesh: 1
+--- !u!114 &3100000653
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000650}
+  m_Enabled: 1
+  m_Script: {fileID: 11500000, guid: 5f7201a12d95ffc409449d95f23cf332, type: 3}
+  m_Name:
+  m_Color: {r: 1, g: 0.94118, b: 0.83137, a: 1}
+  m_RaycastTarget: 0
+  m_Maskable: 1
+  m_FontData:
+    m_Font: {fileID: 12800000, guid: 2fa36967c8d66f744aef12a86f215748, type: 3}
+    m_FontSize: 28
+    m_FontStyle: 0
+    m_BestFit: 1
+    m_MinSize: 10
+    m_MaxSize: 28
+    m_Alignment: 4
+    m_AlignByGeometry: 1
+    m_RichText: 1
+    m_HorizontalOverflow: 0
+    m_VerticalOverflow: 0
+    m_LineSpacing: 1
+  m_Text: "BACK"
+--- !u!114 &3100000654
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000650}
+  m_Enabled: 1
+  m_Script: {fileID: 11500000, guid: cfabb0440166ab443bba8876756fdfa9, type: 3}
+  m_Name:
+  m_EffectColor: {r: 0.06275, g: 0.0549, b: 0.12549, a: 1}
+  m_EffectDistance: {x: 0, y: -2}
+  m_UseGraphicAlpha: 1
+--- !u!1 &3100000660
+GameObject:
+  m_ObjectHideFlags: 0
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3100000661}
+  - component: {fileID: 3100000662}
+  - component: {fileID: 3100000663}
+  - component: {fileID: 3100000664}
+  m_Layer: 5
+  m_Name: "CREDITS"
+  m_TagString: Untagged
+  m_IsActive: 1
+--- !u!224 &3100000661
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000660}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_Children: []
+  m_Father: {fileID: 3100000051}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 0, y: 170}
+  m_SizeDelta: {x: 480, y: 99}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!222 &3100000662
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000660}
+  m_CullTransparentMesh: 1
+--- !u!114 &3100000663
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000660}
+  m_Enabled: 1
+  m_Script: {fileID: 11500000, guid: 5f7201a12d95ffc409449d95f23cf332, type: 3}
+  m_Name:
+  m_Color: {r: 1, g: 0.94118, b: 0.83137, a: 1}
+  m_RaycastTarget: 0
+  m_Maskable: 1
+  m_FontData:
+    m_Font: {fileID: 12800000, guid: 2fa36967c8d66f744aef12a86f215748, type: 3}
+    m_FontSize: 60
+    m_FontStyle: 0
+    m_BestFit: 1
+    m_MinSize: 10
+    m_MaxSize: 60
+    m_Alignment: 4
+    m_AlignByGeometry: 1
+    m_RichText: 1
+    m_HorizontalOverflow: 0
+    m_VerticalOverflow: 0
+    m_LineSpacing: 1
+  m_Text: "CREDITS"
+--- !u!114 &3100000664
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000660}
+  m_Enabled: 1
+  m_Script: {fileID: 11500000, guid: cfabb0440166ab443bba8876756fdfa9, type: 3}
+  m_Name:
+  m_EffectColor: {r: 0.06275, g: 0.0549, b: 0.12549, a: 1}
+  m_EffectDistance: {x: 0, y: -3}
+  m_UseGraphicAlpha: 1
+--- !u!1 &3100000670
+GameObject:
+  m_ObjectHideFlags: 0
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3100000671}
+  - component: {fileID: 3100000672}
+  - component: {fileID: 3100000673}
+  - component: {fileID: 3100000674}
+  m_Layer: 5
+  m_Name: "ART  /  DESIGN  /  CODE"
+  m_TagString: Untagged
+  m_IsActive: 1
+--- !u!224 &3100000671
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000670}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_Children: []
+  m_Father: {fileID: 3100000051}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 0, y: 65}
+  m_SizeDelta: {x: 480, y: 39.599999999999994}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!222 &3100000672
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000670}
+  m_CullTransparentMesh: 1
+--- !u!114 &3100000673
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000670}
+  m_Enabled: 1
+  m_Script: {fileID: 11500000, guid: 5f7201a12d95ffc409449d95f23cf332, type: 3}
+  m_Name:
+  m_Color: {r: 1, g: 0.7098, b: 0.6, a: 1}
+  m_RaycastTarget: 0
+  m_Maskable: 1
+  m_FontData:
+    m_Font: {fileID: 12800000, guid: 2fa36967c8d66f744aef12a86f215748, type: 3}
+    m_FontSize: 24
+    m_FontStyle: 0
+    m_BestFit: 1
+    m_MinSize: 10
+    m_MaxSize: 24
+    m_Alignment: 4
+    m_AlignByGeometry: 1
+    m_RichText: 1
+    m_HorizontalOverflow: 0
+    m_VerticalOverflow: 0
+    m_LineSpacing: 1
+  m_Text: "ART  /  DESIGN  /  CODE"
+--- !u!114 &3100000674
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000670}
+  m_Enabled: 1
+  m_Script: {fileID: 11500000, guid: cfabb0440166ab443bba8876756fdfa9, type: 3}
+  m_Name:
+  m_EffectColor: {r: 0.06275, g: 0.0549, b: 0.12549, a: 1}
+  m_EffectDistance: {x: 0, y: -2}
+  m_UseGraphicAlpha: 1
+--- !u!1 &3100000680
+GameObject:
+  m_ObjectHideFlags: 0
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3100000681}
+  - component: {fileID: 3100000682}
+  - component: {fileID: 3100000683}
+  - component: {fileID: 3100000684}
+  m_Layer: 5
+  m_Name: "Crimson Tide Team"
+  m_TagString: Untagged
+  m_IsActive: 1
+--- !u!224 &3100000681
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000680}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_Children: []
+  m_Father: {fileID: 3100000051}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 0, y: 12}
+  m_SizeDelta: {x: 480, y: 59.4}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!222 &3100000682
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000680}
+  m_CullTransparentMesh: 1
+--- !u!114 &3100000683
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000680}
+  m_Enabled: 1
+  m_Script: {fileID: 11500000, guid: 5f7201a12d95ffc409449d95f23cf332, type: 3}
+  m_Name:
+  m_Color: {r: 1, g: 0.94118, b: 0.83137, a: 1}
+  m_RaycastTarget: 0
+  m_Maskable: 1
+  m_FontData:
+    m_Font: {fileID: 12800000, guid: 2fa36967c8d66f744aef12a86f215748, type: 3}
+    m_FontSize: 36
+    m_FontStyle: 0
+    m_BestFit: 1
+    m_MinSize: 10
+    m_MaxSize: 36
+    m_Alignment: 4
+    m_AlignByGeometry: 1
+    m_RichText: 1
+    m_HorizontalOverflow: 0
+    m_VerticalOverflow: 0
+    m_LineSpacing: 1
+  m_Text: "Crimson Tide Team"
+--- !u!114 &3100000684
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000680}
+  m_Enabled: 1
+  m_Script: {fileID: 11500000, guid: cfabb0440166ab443bba8876756fdfa9, type: 3}
+  m_Name:
+  m_EffectColor: {r: 0.06275, g: 0.0549, b: 0.12549, a: 1}
+  m_EffectDistance: {x: 0, y: -2}
+  m_UseGraphicAlpha: 1
+--- !u!1 &3100000690
+GameObject:
+  m_ObjectHideFlags: 0
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3100000691}
+  - component: {fileID: 3100000692}
+  - component: {fileID: 3100000693}
+  - component: {fileID: 3100000694}
+  m_Layer: 5
+  m_Name: "BACK"
+  m_TagString: Untagged
+  m_IsActive: 1
+--- !u!224 &3100000691
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000690}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_Children:
+  - {fileID: 3100000701}
+  - {fileID: 3100000711}
+  - {fileID: 3100000721}
+  - {fileID: 3100000731}
+  - {fileID: 3100000741}
+  - {fileID: 3100000751}
+  - {fileID: 3100000761}
+  m_Father: {fileID: 3100000051}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 0, y: -110}
+  m_SizeDelta: {x: 370, y: 56}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!222 &3100000692
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000690}
+  m_CullTransparentMesh: 1
+--- !u!114 &3100000693
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000690}
+  m_Enabled: 1
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name:
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 1
+  m_Maskable: 1
+--- !u!114 &3100000694
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000690}
+  m_Enabled: 1
+  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
+  m_Name:
+  m_Navigation:
+    m_Mode: 3
+  m_Transition: 1
+  m_Colors:
+    m_NormalColor: {r: 0.19608, g: 0.18824, b: 0.27059, a: 1}
+    m_HighlightedColor: {r: 0.67843, g: 0.20784, b: 0.29804, a: 1}
+    m_PressedColor: {r: 0.36471, g: 0.1098, b: 0.19608, a: 1}
+    m_SelectedColor: {r: 0.57255, g: 0.15686, b: 0.24706, a: 1}
+    m_DisabledColor: {r: 0.19608, g: 0.18824, b: 0.27059, a: 1}
+    m_ColorMultiplier: 1
+    m_FadeDuration: 0.09
+  m_Interactable: 1
+  m_TargetGraphic: {fileID: 3100000693}
+  m_OnClick:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 2042028806}
+        m_TargetAssemblyTypeName: MainMenuManager, Assembly-CSharp
+        m_MethodName: Home
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+        m_CallState: 2
+--- !u!1 &3100000700
+GameObject:
+  m_ObjectHideFlags: 0
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3100000701}
+  - component: {fileID: 3100000702}
+  - component: {fileID: 3100000703}
+  m_Layer: 5
+  m_Name: "Top"
+  m_TagString: Untagged
+  m_IsActive: 1
+--- !u!224 &3100000701
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000700}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_Children: []
+  m_Father: {fileID: 3100000691}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 0, y: 27}
+  m_SizeDelta: {x: 370, y: 2}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!222 &3100000702
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000700}
+  m_CullTransparentMesh: 1
+--- !u!114 &3100000703
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000700}
+  m_Enabled: 1
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name:
+  m_Color: {r: 1, g: 0.94118, b: 0.83137, a: 0.26667}
+  m_RaycastTarget: 0
+  m_Maskable: 1
+--- !u!1 &3100000710
+GameObject:
+  m_ObjectHideFlags: 0
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3100000711}
+  - component: {fileID: 3100000712}
+  - component: {fileID: 3100000713}
+  m_Layer: 5
+  m_Name: "Bottom"
+  m_TagString: Untagged
+  m_IsActive: 1
+--- !u!224 &3100000711
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000710}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_Children: []
+  m_Father: {fileID: 3100000691}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 0, y: -27}
+  m_SizeDelta: {x: 370, y: 2}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!222 &3100000712
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000710}
+  m_CullTransparentMesh: 1
+--- !u!114 &3100000713
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000710}
+  m_Enabled: 1
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name:
+  m_Color: {r: 0.06275, g: 0.05098, b: 0.12549, a: 0.66667}
+  m_RaycastTarget: 0
+  m_Maskable: 1
+--- !u!1 &3100000720
+GameObject:
+  m_ObjectHideFlags: 0
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3100000721}
+  - component: {fileID: 3100000722}
+  - component: {fileID: 3100000723}
+  m_Layer: 5
+  m_Name: "Edge"
+  m_TagString: Untagged
+  m_IsActive: 1
+--- !u!224 &3100000721
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000720}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_Children: []
+  m_Father: {fileID: 3100000691}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: -183, y: 0}
+  m_SizeDelta: {x: 4, y: 56}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!222 &3100000722
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000720}
+  m_CullTransparentMesh: 1
+--- !u!114 &3100000723
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000720}
+  m_Enabled: 1
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name:
+  m_Color: {r: 1, g: 0.41961, b: 0.41176, a: 1}
+  m_RaycastTarget: 0
+  m_Maskable: 1
+--- !u!1 &3100000730
+GameObject:
+  m_ObjectHideFlags: 0
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3100000731}
+  - component: {fileID: 3100000732}
+  - component: {fileID: 3100000733}
+  m_Layer: 5
+  m_Name: "Diamond"
+  m_TagString: Untagged
+  m_IsActive: 1
+--- !u!224 &3100000731
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000730}
+  m_LocalRotation: {x: 0, y: 0, z: 0.38268343, w: 0.9238795}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_Children: []
+  m_Father: {fileID: 3100000691}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: -157, y: 0}
+  m_SizeDelta: {x: 6, y: 6}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!222 &3100000732
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000730}
+  m_CullTransparentMesh: 1
+--- !u!114 &3100000733
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000730}
+  m_Enabled: 1
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name:
+  m_Color: {r: 1, g: 0.83529, b: 0.61569, a: 1}
+  m_RaycastTarget: 0
+  m_Maskable: 1
+--- !u!1 &3100000740
+GameObject:
+  m_ObjectHideFlags: 0
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3100000741}
+  - component: {fileID: 3100000742}
+  - component: {fileID: 3100000743}
+  m_Layer: 5
+  m_Name: "Edge"
+  m_TagString: Untagged
+  m_IsActive: 1
+--- !u!224 &3100000741
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000740}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_Children: []
+  m_Father: {fileID: 3100000691}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 183, y: 0}
+  m_SizeDelta: {x: 4, y: 56}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!222 &3100000742
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000740}
+  m_CullTransparentMesh: 1
+--- !u!114 &3100000743
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000740}
+  m_Enabled: 1
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name:
+  m_Color: {r: 1, g: 0.41961, b: 0.41176, a: 1}
+  m_RaycastTarget: 0
+  m_Maskable: 1
+--- !u!1 &3100000750
+GameObject:
+  m_ObjectHideFlags: 0
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3100000751}
+  - component: {fileID: 3100000752}
+  - component: {fileID: 3100000753}
+  m_Layer: 5
+  m_Name: "Diamond"
+  m_TagString: Untagged
+  m_IsActive: 1
+--- !u!224 &3100000751
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000750}
+  m_LocalRotation: {x: 0, y: 0, z: 0.38268343, w: 0.9238795}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_Children: []
+  m_Father: {fileID: 3100000691}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 157, y: 0}
+  m_SizeDelta: {x: 6, y: 6}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!222 &3100000752
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000750}
+  m_CullTransparentMesh: 1
+--- !u!114 &3100000753
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000750}
+  m_Enabled: 1
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name:
+  m_Color: {r: 1, g: 0.83529, b: 0.61569, a: 1}
+  m_RaycastTarget: 0
+  m_Maskable: 1
+--- !u!1 &3100000760
+GameObject:
+  m_ObjectHideFlags: 0
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3100000761}
+  - component: {fileID: 3100000762}
+  - component: {fileID: 3100000763}
+  - component: {fileID: 3100000764}
+  m_Layer: 5
+  m_Name: "BACK"
+  m_TagString: Untagged
+  m_IsActive: 1
+--- !u!224 &3100000761
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000760}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_Children: []
+  m_Father: {fileID: 3100000691}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 294, y: 50}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!222 &3100000762
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000760}
+  m_CullTransparentMesh: 1
+--- !u!114 &3100000763
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000760}
+  m_Enabled: 1
+  m_Script: {fileID: 11500000, guid: 5f7201a12d95ffc409449d95f23cf332, type: 3}
+  m_Name:
+  m_Color: {r: 1, g: 0.94118, b: 0.83137, a: 1}
+  m_RaycastTarget: 0
+  m_Maskable: 1
+  m_FontData:
+    m_Font: {fileID: 12800000, guid: 2fa36967c8d66f744aef12a86f215748, type: 3}
+    m_FontSize: 28
+    m_FontStyle: 0
+    m_BestFit: 1
+    m_MinSize: 10
+    m_MaxSize: 28
+    m_Alignment: 4
+    m_AlignByGeometry: 1
+    m_RichText: 1
+    m_HorizontalOverflow: 0
+    m_VerticalOverflow: 0
+    m_LineSpacing: 1
+  m_Text: "BACK"
+--- !u!114 &3100000764
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000760}
+  m_Enabled: 1
+  m_Script: {fileID: 11500000, guid: cfabb0440166ab443bba8876756fdfa9, type: 3}
+  m_Name:
+  m_EffectColor: {r: 0.06275, g: 0.0549, b: 0.12549, a: 1}
+  m_EffectDistance: {x: 0, y: -2}
+  m_UseGraphicAlpha: 1
+--- !u!1 &3100000770
+GameObject:
+  m_ObjectHideFlags: 0
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3100000771}
+  - component: {fileID: 3100000772}
+  - component: {fileID: 3100000773}
+  - component: {fileID: 3100000774}
+  m_Layer: 5
+  m_Name: "QUIT GAME?"
+  m_TagString: Untagged
+  m_IsActive: 1
+--- !u!224 &3100000771
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000770}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_Children: []
+  m_Father: {fileID: 3100000061}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 0, y: 120}
+  m_SizeDelta: {x: 480, y: 85.8}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!222 &3100000772
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000770}
+  m_CullTransparentMesh: 1
+--- !u!114 &3100000773
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000770}
+  m_Enabled: 1
+  m_Script: {fileID: 11500000, guid: 5f7201a12d95ffc409449d95f23cf332, type: 3}
+  m_Name:
+  m_Color: {r: 1, g: 0.94118, b: 0.83137, a: 1}
+  m_RaycastTarget: 0
+  m_Maskable: 1
+  m_FontData:
+    m_Font: {fileID: 12800000, guid: 2fa36967c8d66f744aef12a86f215748, type: 3}
+    m_FontSize: 52
+    m_FontStyle: 0
+    m_BestFit: 1
+    m_MinSize: 10
+    m_MaxSize: 52
+    m_Alignment: 4
+    m_AlignByGeometry: 1
+    m_RichText: 1
+    m_HorizontalOverflow: 0
+    m_VerticalOverflow: 0
+    m_LineSpacing: 1
+  m_Text: "QUIT GAME?"
+--- !u!114 &3100000774
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000770}
+  m_Enabled: 1
+  m_Script: {fileID: 11500000, guid: cfabb0440166ab443bba8876756fdfa9, type: 3}
+  m_Name:
+  m_EffectColor: {r: 0.06275, g: 0.0549, b: 0.12549, a: 1}
+  m_EffectDistance: {x: 0, y: -2}
+  m_UseGraphicAlpha: 1
+--- !u!1 &3100000780
+GameObject:
+  m_ObjectHideFlags: 0
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3100000781}
+  - component: {fileID: 3100000782}
+  - component: {fileID: 3100000783}
+  - component: {fileID: 3100000784}
+  m_Layer: 5
+  m_Name: "CANCEL"
+  m_TagString: Untagged
+  m_IsActive: 1
+--- !u!224 &3100000781
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000780}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_Children:
+  - {fileID: 3100000791}
+  - {fileID: 3100000801}
+  - {fileID: 3100000811}
+  - {fileID: 3100000821}
+  - {fileID: 3100000831}
+  - {fileID: 3100000841}
+  - {fileID: 3100000851}
+  m_Father: {fileID: 3100000061}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 0, y: 12}
+  m_SizeDelta: {x: 370, y: 56}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!222 &3100000782
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000780}
+  m_CullTransparentMesh: 1
+--- !u!114 &3100000783
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000780}
+  m_Enabled: 1
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name:
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 1
+  m_Maskable: 1
+--- !u!114 &3100000784
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000780}
+  m_Enabled: 1
+  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
+  m_Name:
+  m_Navigation:
+    m_Mode: 3
+  m_Transition: 1
+  m_Colors:
+    m_NormalColor: {r: 0.19608, g: 0.18824, b: 0.27059, a: 1}
+    m_HighlightedColor: {r: 0.67843, g: 0.20784, b: 0.29804, a: 1}
+    m_PressedColor: {r: 0.36471, g: 0.1098, b: 0.19608, a: 1}
+    m_SelectedColor: {r: 0.57255, g: 0.15686, b: 0.24706, a: 1}
+    m_DisabledColor: {r: 0.19608, g: 0.18824, b: 0.27059, a: 1}
+    m_ColorMultiplier: 1
+    m_FadeDuration: 0.09
+  m_Interactable: 1
+  m_TargetGraphic: {fileID: 3100000783}
+  m_OnClick:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 2042028806}
+        m_TargetAssemblyTypeName: MainMenuManager, Assembly-CSharp
+        m_MethodName: Home
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+        m_CallState: 2
+--- !u!1 &3100000790
+GameObject:
+  m_ObjectHideFlags: 0
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3100000791}
+  - component: {fileID: 3100000792}
+  - component: {fileID: 3100000793}
+  m_Layer: 5
+  m_Name: "Top"
+  m_TagString: Untagged
+  m_IsActive: 1
+--- !u!224 &3100000791
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000790}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_Children: []
+  m_Father: {fileID: 3100000781}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 0, y: 27}
+  m_SizeDelta: {x: 370, y: 2}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!222 &3100000792
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000790}
+  m_CullTransparentMesh: 1
+--- !u!114 &3100000793
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000790}
+  m_Enabled: 1
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name:
+  m_Color: {r: 1, g: 0.94118, b: 0.83137, a: 0.26667}
+  m_RaycastTarget: 0
+  m_Maskable: 1
+--- !u!1 &3100000800
+GameObject:
+  m_ObjectHideFlags: 0
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3100000801}
+  - component: {fileID: 3100000802}
+  - component: {fileID: 3100000803}
+  m_Layer: 5
+  m_Name: "Bottom"
+  m_TagString: Untagged
+  m_IsActive: 1
+--- !u!224 &3100000801
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000800}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_Children: []
+  m_Father: {fileID: 3100000781}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 0, y: -27}
+  m_SizeDelta: {x: 370, y: 2}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!222 &3100000802
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000800}
+  m_CullTransparentMesh: 1
+--- !u!114 &3100000803
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000800}
+  m_Enabled: 1
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name:
+  m_Color: {r: 0.06275, g: 0.05098, b: 0.12549, a: 0.66667}
+  m_RaycastTarget: 0
+  m_Maskable: 1
+--- !u!1 &3100000810
+GameObject:
+  m_ObjectHideFlags: 0
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3100000811}
+  - component: {fileID: 3100000812}
+  - component: {fileID: 3100000813}
+  m_Layer: 5
+  m_Name: "Edge"
+  m_TagString: Untagged
+  m_IsActive: 1
+--- !u!224 &3100000811
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000810}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_Children: []
+  m_Father: {fileID: 3100000781}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: -183, y: 0}
+  m_SizeDelta: {x: 4, y: 56}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!222 &3100000812
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000810}
+  m_CullTransparentMesh: 1
+--- !u!114 &3100000813
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000810}
+  m_Enabled: 1
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name:
+  m_Color: {r: 1, g: 0.41961, b: 0.41176, a: 1}
+  m_RaycastTarget: 0
+  m_Maskable: 1
+--- !u!1 &3100000820
+GameObject:
+  m_ObjectHideFlags: 0
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3100000821}
+  - component: {fileID: 3100000822}
+  - component: {fileID: 3100000823}
+  m_Layer: 5
+  m_Name: "Diamond"
+  m_TagString: Untagged
+  m_IsActive: 1
+--- !u!224 &3100000821
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000820}
+  m_LocalRotation: {x: 0, y: 0, z: 0.38268343, w: 0.9238795}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_Children: []
+  m_Father: {fileID: 3100000781}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: -157, y: 0}
+  m_SizeDelta: {x: 6, y: 6}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!222 &3100000822
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000820}
+  m_CullTransparentMesh: 1
+--- !u!114 &3100000823
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000820}
+  m_Enabled: 1
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name:
+  m_Color: {r: 1, g: 0.83529, b: 0.61569, a: 1}
+  m_RaycastTarget: 0
+  m_Maskable: 1
+--- !u!1 &3100000830
+GameObject:
+  m_ObjectHideFlags: 0
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3100000831}
+  - component: {fileID: 3100000832}
+  - component: {fileID: 3100000833}
+  m_Layer: 5
+  m_Name: "Edge"
+  m_TagString: Untagged
+  m_IsActive: 1
+--- !u!224 &3100000831
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000830}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_Children: []
+  m_Father: {fileID: 3100000781}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 183, y: 0}
+  m_SizeDelta: {x: 4, y: 56}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!222 &3100000832
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000830}
+  m_CullTransparentMesh: 1
+--- !u!114 &3100000833
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000830}
+  m_Enabled: 1
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name:
+  m_Color: {r: 1, g: 0.41961, b: 0.41176, a: 1}
+  m_RaycastTarget: 0
+  m_Maskable: 1
+--- !u!1 &3100000840
+GameObject:
+  m_ObjectHideFlags: 0
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3100000841}
+  - component: {fileID: 3100000842}
+  - component: {fileID: 3100000843}
+  m_Layer: 5
+  m_Name: "Diamond"
+  m_TagString: Untagged
+  m_IsActive: 1
+--- !u!224 &3100000841
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000840}
+  m_LocalRotation: {x: 0, y: 0, z: 0.38268343, w: 0.9238795}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_Children: []
+  m_Father: {fileID: 3100000781}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 157, y: 0}
+  m_SizeDelta: {x: 6, y: 6}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!222 &3100000842
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000840}
+  m_CullTransparentMesh: 1
+--- !u!114 &3100000843
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000840}
+  m_Enabled: 1
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name:
+  m_Color: {r: 1, g: 0.83529, b: 0.61569, a: 1}
+  m_RaycastTarget: 0
+  m_Maskable: 1
+--- !u!1 &3100000850
+GameObject:
+  m_ObjectHideFlags: 0
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3100000851}
+  - component: {fileID: 3100000852}
+  - component: {fileID: 3100000853}
+  - component: {fileID: 3100000854}
+  m_Layer: 5
+  m_Name: "CANCEL"
+  m_TagString: Untagged
+  m_IsActive: 1
+--- !u!224 &3100000851
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000850}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_Children: []
+  m_Father: {fileID: 3100000781}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 294, y: 50}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!222 &3100000852
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000850}
+  m_CullTransparentMesh: 1
+--- !u!114 &3100000853
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000850}
+  m_Enabled: 1
+  m_Script: {fileID: 11500000, guid: 5f7201a12d95ffc409449d95f23cf332, type: 3}
+  m_Name:
+  m_Color: {r: 1, g: 0.94118, b: 0.83137, a: 1}
+  m_RaycastTarget: 0
+  m_Maskable: 1
+  m_FontData:
+    m_Font: {fileID: 12800000, guid: 2fa36967c8d66f744aef12a86f215748, type: 3}
+    m_FontSize: 28
+    m_FontStyle: 0
+    m_BestFit: 1
+    m_MinSize: 10
+    m_MaxSize: 28
+    m_Alignment: 4
+    m_AlignByGeometry: 1
+    m_RichText: 1
+    m_HorizontalOverflow: 0
+    m_VerticalOverflow: 0
+    m_LineSpacing: 1
+  m_Text: "CANCEL"
+--- !u!114 &3100000854
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000850}
+  m_Enabled: 1
+  m_Script: {fileID: 11500000, guid: cfabb0440166ab443bba8876756fdfa9, type: 3}
+  m_Name:
+  m_EffectColor: {r: 0.06275, g: 0.0549, b: 0.12549, a: 1}
+  m_EffectDistance: {x: 0, y: -2}
+  m_UseGraphicAlpha: 1
+--- !u!1 &3100000860
+GameObject:
+  m_ObjectHideFlags: 0
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3100000861}
+  - component: {fileID: 3100000862}
+  - component: {fileID: 3100000863}
+  - component: {fileID: 3100000864}
+  m_Layer: 5
+  m_Name: "QUIT"
+  m_TagString: Untagged
+  m_IsActive: 1
+--- !u!224 &3100000861
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000860}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_Children:
+  - {fileID: 3100000871}
+  - {fileID: 3100000881}
+  - {fileID: 3100000891}
+  - {fileID: 3100000901}
+  - {fileID: 3100000911}
+  - {fileID: 3100000921}
+  - {fileID: 3100000931}
+  m_Father: {fileID: 3100000061}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 0, y: -57}
+  m_SizeDelta: {x: 370, y: 56}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!222 &3100000862
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000860}
+  m_CullTransparentMesh: 1
+--- !u!114 &3100000863
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000860}
+  m_Enabled: 1
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name:
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 1
+  m_Maskable: 1
+--- !u!114 &3100000864
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000860}
+  m_Enabled: 1
+  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
+  m_Name:
+  m_Navigation:
+    m_Mode: 3
+  m_Transition: 1
+  m_Colors:
+    m_NormalColor: {r: 0.19608, g: 0.18824, b: 0.27059, a: 1}
+    m_HighlightedColor: {r: 0.67843, g: 0.20784, b: 0.29804, a: 1}
+    m_PressedColor: {r: 0.36471, g: 0.1098, b: 0.19608, a: 1}
+    m_SelectedColor: {r: 0.57255, g: 0.15686, b: 0.24706, a: 1}
+    m_DisabledColor: {r: 0.19608, g: 0.18824, b: 0.27059, a: 1}
+    m_ColorMultiplier: 1
+    m_FadeDuration: 0.09
+  m_Interactable: 1
+  m_TargetGraphic: {fileID: 3100000863}
+  m_OnClick:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 2042028806}
+        m_TargetAssemblyTypeName: MainMenuManager, Assembly-CSharp
+        m_MethodName: Quit
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+        m_CallState: 2
+--- !u!1 &3100000870
+GameObject:
+  m_ObjectHideFlags: 0
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3100000871}
+  - component: {fileID: 3100000872}
+  - component: {fileID: 3100000873}
+  m_Layer: 5
+  m_Name: "Top"
+  m_TagString: Untagged
+  m_IsActive: 1
+--- !u!224 &3100000871
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000870}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_Children: []
+  m_Father: {fileID: 3100000861}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 0, y: 27}
+  m_SizeDelta: {x: 370, y: 2}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!222 &3100000872
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000870}
+  m_CullTransparentMesh: 1
+--- !u!114 &3100000873
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000870}
+  m_Enabled: 1
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name:
+  m_Color: {r: 1, g: 0.94118, b: 0.83137, a: 0.26667}
+  m_RaycastTarget: 0
+  m_Maskable: 1
+--- !u!1 &3100000880
+GameObject:
+  m_ObjectHideFlags: 0
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3100000881}
+  - component: {fileID: 3100000882}
+  - component: {fileID: 3100000883}
+  m_Layer: 5
+  m_Name: "Bottom"
+  m_TagString: Untagged
+  m_IsActive: 1
+--- !u!224 &3100000881
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000880}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_Children: []
+  m_Father: {fileID: 3100000861}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 0, y: -27}
+  m_SizeDelta: {x: 370, y: 2}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!222 &3100000882
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000880}
+  m_CullTransparentMesh: 1
+--- !u!114 &3100000883
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000880}
+  m_Enabled: 1
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name:
+  m_Color: {r: 0.06275, g: 0.05098, b: 0.12549, a: 0.66667}
+  m_RaycastTarget: 0
+  m_Maskable: 1
+--- !u!1 &3100000890
+GameObject:
+  m_ObjectHideFlags: 0
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3100000891}
+  - component: {fileID: 3100000892}
+  - component: {fileID: 3100000893}
+  m_Layer: 5
+  m_Name: "Edge"
+  m_TagString: Untagged
+  m_IsActive: 1
+--- !u!224 &3100000891
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000890}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_Children: []
+  m_Father: {fileID: 3100000861}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: -183, y: 0}
+  m_SizeDelta: {x: 4, y: 56}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!222 &3100000892
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000890}
+  m_CullTransparentMesh: 1
+--- !u!114 &3100000893
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000890}
+  m_Enabled: 1
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name:
+  m_Color: {r: 1, g: 0.41961, b: 0.41176, a: 1}
+  m_RaycastTarget: 0
+  m_Maskable: 1
+--- !u!1 &3100000900
+GameObject:
+  m_ObjectHideFlags: 0
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3100000901}
+  - component: {fileID: 3100000902}
+  - component: {fileID: 3100000903}
+  m_Layer: 5
+  m_Name: "Diamond"
+  m_TagString: Untagged
+  m_IsActive: 1
+--- !u!224 &3100000901
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000900}
+  m_LocalRotation: {x: 0, y: 0, z: 0.38268343, w: 0.9238795}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_Children: []
+  m_Father: {fileID: 3100000861}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: -157, y: 0}
+  m_SizeDelta: {x: 6, y: 6}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!222 &3100000902
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000900}
+  m_CullTransparentMesh: 1
+--- !u!114 &3100000903
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000900}
+  m_Enabled: 1
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name:
+  m_Color: {r: 1, g: 0.83529, b: 0.61569, a: 1}
+  m_RaycastTarget: 0
+  m_Maskable: 1
+--- !u!1 &3100000910
+GameObject:
+  m_ObjectHideFlags: 0
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3100000911}
+  - component: {fileID: 3100000912}
+  - component: {fileID: 3100000913}
+  m_Layer: 5
+  m_Name: "Edge"
+  m_TagString: Untagged
+  m_IsActive: 1
+--- !u!224 &3100000911
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000910}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_Children: []
+  m_Father: {fileID: 3100000861}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 183, y: 0}
+  m_SizeDelta: {x: 4, y: 56}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!222 &3100000912
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000910}
+  m_CullTransparentMesh: 1
+--- !u!114 &3100000913
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000910}
+  m_Enabled: 1
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name:
+  m_Color: {r: 1, g: 0.41961, b: 0.41176, a: 1}
+  m_RaycastTarget: 0
+  m_Maskable: 1
+--- !u!1 &3100000920
+GameObject:
+  m_ObjectHideFlags: 0
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3100000921}
+  - component: {fileID: 3100000922}
+  - component: {fileID: 3100000923}
+  m_Layer: 5
+  m_Name: "Diamond"
+  m_TagString: Untagged
+  m_IsActive: 1
+--- !u!224 &3100000921
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000920}
+  m_LocalRotation: {x: 0, y: 0, z: 0.38268343, w: 0.9238795}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_Children: []
+  m_Father: {fileID: 3100000861}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 157, y: 0}
+  m_SizeDelta: {x: 6, y: 6}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!222 &3100000922
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000920}
+  m_CullTransparentMesh: 1
+--- !u!114 &3100000923
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000920}
+  m_Enabled: 1
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name:
+  m_Color: {r: 1, g: 0.83529, b: 0.61569, a: 1}
+  m_RaycastTarget: 0
+  m_Maskable: 1
+--- !u!1 &3100000930
+GameObject:
+  m_ObjectHideFlags: 0
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3100000931}
+  - component: {fileID: 3100000932}
+  - component: {fileID: 3100000933}
+  - component: {fileID: 3100000934}
+  m_Layer: 5
+  m_Name: "QUIT"
+  m_TagString: Untagged
+  m_IsActive: 1
+--- !u!224 &3100000931
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000930}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_Children: []
+  m_Father: {fileID: 3100000861}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 294, y: 50}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!222 &3100000932
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000930}
+  m_CullTransparentMesh: 1
+--- !u!114 &3100000933
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000930}
+  m_Enabled: 1
+  m_Script: {fileID: 11500000, guid: 5f7201a12d95ffc409449d95f23cf332, type: 3}
+  m_Name:
+  m_Color: {r: 1, g: 0.94118, b: 0.83137, a: 1}
+  m_RaycastTarget: 0
+  m_Maskable: 1
+  m_FontData:
+    m_Font: {fileID: 12800000, guid: 2fa36967c8d66f744aef12a86f215748, type: 3}
+    m_FontSize: 28
+    m_FontStyle: 0
+    m_BestFit: 1
+    m_MinSize: 10
+    m_MaxSize: 28
+    m_Alignment: 4
+    m_AlignByGeometry: 1
+    m_RichText: 1
+    m_HorizontalOverflow: 0
+    m_VerticalOverflow: 0
+    m_LineSpacing: 1
+  m_Text: "QUIT"
+--- !u!114 &3100000934
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_GameObject: {fileID: 3100000930}
+  m_Enabled: 1
+  m_Script: {fileID: 11500000, guid: cfabb0440166ab443bba8876756fdfa9, type: 3}
+  m_Name:
+  m_EffectColor: {r: 0.06275, g: 0.0549, b: 0.12549, a: 1}
+  m_EffectDistance: {x: 0, y: -2}
+  m_UseGraphicAlpha: 1
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

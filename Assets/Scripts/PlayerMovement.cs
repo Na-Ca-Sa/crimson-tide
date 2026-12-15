@@ -9,7 +9,7 @@ public sealed class Player : MonoBehaviour
     private Rigidbody2D rb;
     private Vector2 moveInput;
 
-    [SerializeField] private Animator anim;
+    [SerializeField]private Animator anim;
 
     public bool IsRun;
     public bool IsWalk;
@@ -17,6 +17,8 @@ public sealed class Player : MonoBehaviour
     private void Awake()
     {
         rb = GetComponent<Rigidbody2D>();
+        anim = GetComponent<Animator>();
+
         Instance = this;
     }
 

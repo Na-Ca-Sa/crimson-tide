@@ -9,11 +9,19 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: bd2bec453adaac846b5d8c8117b0da27, type: 3}
+  m_Script: {fileID: 11500000, guid: 818c25a66b33e18488aeed8b1bb2cee7, type: 3}
   m_Name: Riu
   m_EditorClassIdentifier: Assembly-CSharp::ItemSO
   itemName: Riu
   description: For riu
   icon: {fileID: 5348999680742640529, guid: e847932ab684bf947bc985ac87fa509d, type: 3}
   itemPrefab: {fileID: 8349584113478965334, guid: af2bba2f53ba2d14c96ad12e49e094aa, type: 3}
-  maxStackSize: 5
+  maxStackSize: 1
+  animatorWeaponType: 2
+  attackStateName: Axe_attack
+  damage: 40
+  range: 2
+  arcAngle: 140
+  cooldown: 0.5
+  hitDelay: 0.3
+  maxDurability: 30

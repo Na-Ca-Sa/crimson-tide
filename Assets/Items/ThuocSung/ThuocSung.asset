@@ -1,0 +1,19 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bd2bec453adaac846b5d8c8117b0da27, type: 3}
+  m_Name: ThuocSung
+  m_EditorClassIdentifier: Assembly-CSharp::ItemSO
+  itemName: ThuocSung
+  description: "D\xF9ng \u0111\u1EC3 ch\u1EBF t\u1EA1o \u0111\u1ED3"
+  icon: {fileID: -1224309214983226811, guid: 4eaf89a1edeaff0489a0e168b9df16a3, type: 3}
+  itemPrefab: {fileID: 7346438021370567414, guid: 3487cc2092a3c574f926e518608fa378, type: 3}
+  maxStackSize: 5

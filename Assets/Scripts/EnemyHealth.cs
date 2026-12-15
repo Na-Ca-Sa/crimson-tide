@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 using UnityEngine.Rendering.Universal;
 using static UnityEditor.PlayerSettings;
@@ -26,9 +27,10 @@ public class EnemyHealth : MonoBehaviour
     {
         sr = GetComponent<SpriteRenderer>();
         c = sr.color;
+        currentHealth = maxHealth;
     }
 
-    void Update()
+    public void TakeDamage(int damage)
     {
         if (currentHealth <= 0 && !dead)
         {
@@ -48,5 +50,24 @@ public class EnemyHealth : MonoBehaviour
             Destroy(gameObject, deadTime);
         }
     }
-}
 
+    private IEnumerator Flash()
+    {
+        sr.color = Color.red;
+        yield return new WaitForSeconds(0.1f);
+        sr.color = c;
+    }
+
+    private void Die()
+    {
+        isDead = true;
+        sr.color = c;
+
+        if (anim != null) anim.SetBool("Dead", true);
+        if (los != null) los.enabled = false;
+        if (TryGetComponent(out EnemyAI ai)) ai.enabled = false;
+        if (TryGetComponent(out Rigidbody2D body)) body.simulated = false;
+
+        Destroy(gameObject, 0.67f);
+    }
+}

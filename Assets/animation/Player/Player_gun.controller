@@ -221,12 +221,12 @@ AnimatorStateMachine:
   - {fileID: -720126017834447047}
   m_EntryTransitions: []
   m_StateMachineTransitions:
-  - first: {fileID: -4023652744342312768}
-    second:
-    - {fileID: 5438440625309527414}
   - first: {fileID: -7472714374057025286}
     second:
     - {fileID: -109915216341050754}
+  - first: {fileID: -4023652744342312768}
+    second:
+    - {fileID: 5438440625309527414}
   m_StateMachineBehaviours: []
   m_AnyStatePosition: {x: -80, y: -80, z: 0}
   m_EntryPosition: {x: 30, y: -250, z: 0}
@@ -441,7 +441,7 @@ AnimatorStateTransition:
   m_PrefabAsset: {fileID: 0}
   m_Name: 
   m_Conditions:
-  - m_ConditionMode: 3
+  - m_ConditionMode: 6
     m_ConditionEvent: WeaponType
     m_EventTreshold: 1
   - m_ConditionMode: 2

@@ -8,9 +8,7 @@ public class Gun : MonoBehaviour
     [SerializeField] private Transform firePos;
     [SerializeField] private GameObject bulletPrefabs;
     [SerializeField] private float timeBtwShots = 0.2f;
-    [SerializeField] private float timeBtwAttacks = 0.5f;
     private float nextShot;
-    private float nextAttack;
     [SerializeField] private int maxAmmo = 24;
 
     [SerializeField] private Animator anim;
@@ -38,11 +36,16 @@ public class Gun : MonoBehaviour
     // Update is called once per frame
     void LateUpdate()
     {
+        // Đang cầm vũ khí cận chiến thì cất súng.
+        if (MeleeCombat.IsHoldingMelee)
+        {
+            IsHoldingGun = false;
+            return;
+        }
+
         Shoot();
         useGun();
         reload();
-        useAxe();
-        Attack();
     }
     void Shoot()
     {
@@ -64,7 +67,6 @@ public class Gun : MonoBehaviour
             anim.SetTrigger("EquipGun");
             anim.SetInteger("WeaponType", 1);
             IsHoldingGun = true;
-            IsHoldingAxe = false;
             Debug.Log("EQUIP: " + anim.GetInteger("WeaponType"));
 
 
@@ -97,32 +99,4 @@ public class Gun : MonoBehaviour
             anim.SetBool("IsReload", false);
         }
     }
-
-    void useAxe()
-    {
-        if (Keyboard.current.digit1Key.wasPressedThisFrame && IsHoldingAxe == false)
-        {
-            anim.SetInteger("WeaponType", 2);
-            IsHoldingAxe = true;
-            IsHoldingGun = false;
-            Debug.Log("EQUIP: " + anim.GetInteger("WeaponType"));
-
-
-        }
-        else if (Keyboard.current.digit1Key.wasPressedThisFrame && IsHoldingAxe == true)
-        {
-            anim.SetInteger("WeaponType", 0);
-            IsHoldingAxe = false;
-            Debug.Log("UNEQUIP: " + anim.GetInteger("WeaponType"));
-        }
-    }
-    void Attack()
-    {
-        if (Mouse.current.leftButton.isPressed && Time.time > nextAttack && IsHoldingAxe==true && Player.Instance.IsRun == false)
-        {
-            anim.Play("Axe.Axe_attack", 0, 0f);
-            nextAttack = Time.time + timeBtwAttacks;
-        }
-    }
-      
 }

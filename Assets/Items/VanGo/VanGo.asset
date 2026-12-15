@@ -1,0 +1,19 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bd2bec453adaac846b5d8c8117b0da27, type: 3}
+  m_Name: VanGo
+  m_EditorClassIdentifier: Assembly-CSharp::ItemSO
+  itemName: VanGo
+  description: "D\xF9ng \u0111\u1EC3 ch\u1EBF t\u1EA1o \u0111\u1ED3"
+  icon: {fileID: 7440981132975211316, guid: 516483d7c76658f42a3a761fd03dc152, type: 3}
+  itemPrefab: {fileID: 7135211787397666, guid: 85290531749570c4aba960967650e650, type: 3}
+  maxStackSize: 5
