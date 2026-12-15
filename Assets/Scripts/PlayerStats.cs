@@ -3,7 +3,6 @@ using UnityEngine;
 public class PlayerStats : MonoBehaviour
 {
     private Knockback knockback;
-
     private void Awake()
     {
         if (!TryGetComponent(out knockback))
@@ -21,10 +20,19 @@ public class PlayerStats : MonoBehaviour
 
     public void TakeDamage(int damage)
     {
-        StatsManager.Instance.currentHealth = Mathf.Max(0, StatsManager.Instance.currentHealth - damage);
+        int previousHealth = StatsManager.Instance.currentHealth;
+        StatsManager.Instance.currentHealth = Mathf.Max(0, previousHealth - damage);
+        if (StatsManager.Instance.currentHealth < previousHealth)
+            SfxManager.Play("PlayerHit");
         if (StatsManager.Instance.currentHealth <= 0)
         {
-            Destroy(gameObject);
+            Destroy(gameObject, 2f);
+
+            if (TryGetComponent(out Player movement))
+                movement.enabled = false;
+
+            if (TryGetComponent(out Animator anim))
+                anim.SetTrigger("IsDead");
         }
     }
 
@@ -45,4 +53,5 @@ public class PlayerStats : MonoBehaviour
         if (camera != null && camera.TryGetComponent(out CameraFollow follow))
             follow.ShakeOnHit();
     }
+    
 }

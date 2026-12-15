@@ -61,6 +61,7 @@ public class Gun : MonoBehaviour
         if (shouldHoldGun == IsHoldingGun) return;
 
         IsHoldingGun = shouldHoldGun;
+        if (IsHoldingGun) SfxManager.Play("PistolEquip");
         anim.SetInteger("WeaponType", IsHoldingGun ? 1 : 0);
         if (!IsHoldingGun)
             EndReload();
@@ -117,6 +118,7 @@ public class Gun : MonoBehaviour
             anim.Play("Base Layer.Gun.Shoot", 0, 0f);
             nextShot = Time.time + timeBtwShots;
             Instantiate(bulletPrefabs, firePos.position, firePos.rotation);
+            SfxManager.Play("PistolShoot");
             currentAmmo--;
             if (usesHotbarSelection)
                 totalAmmo--;
@@ -134,6 +136,7 @@ public class Gun : MonoBehaviour
             anim.SetTrigger("EquipGun");
             anim.SetInteger("WeaponType", 1);
             IsHoldingGun = true;
+            SfxManager.Play("PistolEquip");
             Debug.Log("EQUIP: " + anim.GetInteger("WeaponType"));
 
 
@@ -162,6 +165,7 @@ public class Gun : MonoBehaviour
             return;
 
         IsReloading = true;
+        SfxManager.Play("PistolReloadEmpty");
         reloadCompleteTime = Time.time + 2f;
         anim.SetBool("IsReload", true);
     }
@@ -205,6 +209,7 @@ public class Gun : MonoBehaviour
     {
         if (Keyboard.current.digit1Key.wasPressedThisFrame && IsHoldingAxe == false)
         {
+            anim.SetTrigger("EquipAxe");
             anim.SetInteger("WeaponType", 2);
             IsHoldingAxe = true;
             IsHoldingGun = false;
@@ -214,6 +219,7 @@ public class Gun : MonoBehaviour
         }
         else if (Keyboard.current.digit1Key.wasPressedThisFrame && IsHoldingAxe == true)
         {
+            anim.SetTrigger("UnequipAxe");
             anim.SetInteger("WeaponType", 0);
             IsHoldingAxe = false;
             Debug.Log("UNEQUIP: " + anim.GetInteger("WeaponType"));

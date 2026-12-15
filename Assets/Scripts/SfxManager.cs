@@ -22,12 +22,17 @@ public class SfxManager : MonoBehaviour
             Destroy(gameObject);
         }
     }
+    public static AudioClip GetClip(string soundName)
+    {
+        return sfxLibrary != null ? sfxLibrary.GetRandomClip(soundName) : null;
+    }
+
     public static void Play(string soundName)
     {
         if (sfxLibrary == null || audioSource == null)
             return;
 
-        AudioClip audioClip = sfxLibrary.GetRandomClip(soundName);
+        AudioClip audioClip = GetClip(soundName);
         if (audioClip != null)
         {
             audioSource.PlayOneShot(audioClip);

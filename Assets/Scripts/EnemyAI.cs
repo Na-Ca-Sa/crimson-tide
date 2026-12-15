@@ -12,6 +12,7 @@ public class EnemyAI : MonoBehaviour
     [SerializeField] private float attackCooldown = 1.5f;
     [SerializeField] private float attackDuration = 0.5f;
     [SerializeField, Min(0)] private int attackDamage = 10;
+    [SerializeField] private EnemyAudio sounds = new EnemyAudio();
 
     private Rigidbody2D rb;
     private Vector2 direction;
@@ -21,10 +22,18 @@ public class EnemyAI : MonoBehaviour
     void Awake()
     {
         rb = GetComponent<Rigidbody2D>();
+        sounds.Initialize(gameObject);
     }
+
+    void OnDisable() => sounds.Stop();
 
     void Update()
     {
+        if (enemyHealth.currentHealth <= 0)
+        {
+            sounds.Stop();
+            return;
+        }
         if (enemyHealth.currentHealth < enemyHealth.health)
         {
             anim.SetTrigger("IsDamaged");
@@ -39,6 +48,7 @@ public class EnemyAI : MonoBehaviour
 
         direction = Vector2.zero;
 
+        bool seesPlayer = false;
         if (detection.detected && detection.player != null)
         {
             Vector2 dir = (detection.player.transform.position - transform.position).normalized;
@@ -47,6 +57,7 @@ public class EnemyAI : MonoBehaviour
 
             if (ray.collider != null && ray.collider.CompareTag("Player"))
             {
+                seesPlayer = true;
                 float angle = Mathf.Atan2(dir.y, dir.x) * Mathf.Rad2Deg;
                 transform.rotation = Quaternion.Euler(0f, 0f, angle - 90f);
 
@@ -77,11 +88,11 @@ public class EnemyAI : MonoBehaviour
         {
             anim.SetBool("IsRun", false);
         }
+        sounds.UpdateState(seesPlayer, direction != Vector2.zero, loopAlert: false);
     }
 
     IEnumerator Attack(PlayerStats target)
     {
-        Debug.Log(gameObject.name + " PLAY ATTACK");
 
         isAttacking = true;
         nextAttackTime = Time.time + attackCooldown;

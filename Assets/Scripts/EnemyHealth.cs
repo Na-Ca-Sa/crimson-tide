@@ -37,6 +37,11 @@ public class EnemyHealth : MonoBehaviour
         if (currentHealth <= 0 && !dead)
         {
             dead = true;
+            if (TryGetComponent<EnemyAI>(out _))
+            {
+                EnemyAudio.PlayDeathSound(SfxManager.GetClip("MonsDeath"), transform.position);
+                EnemyAudio.PlayDeathSound(SfxManager.GetClip("BodyThud"), transform.position, 1f);
+            }
 
             Rigidbody2D rb = GetComponent<Rigidbody2D>();
             rb.linearVelocity = Vector2.zero;
