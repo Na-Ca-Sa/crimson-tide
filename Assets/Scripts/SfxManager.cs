@@ -35,7 +35,7 @@ public class SfxManager : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        sfxslider.onValueChanged.AddListener(delegate { OnValueChange(); });
+        // sfxslider.onValueChanged.AddListener(delegate { OnValueChange(); });
     }
 
     public static void SetVolume(float volume)
