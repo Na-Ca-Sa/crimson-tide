@@ -18,7 +18,6 @@ public class DayNightCycle : MonoBehaviour
     void Update()
     {
         globalLight.color = lightCol.Evaluate(t);
-        // Debug.Log("DayNightCycle is running");
         t = (t + Time.deltaTime / DayTime) % 1f;
         float g=globalIntensity.Evaluate(t);
         globalLight.intensity = g;

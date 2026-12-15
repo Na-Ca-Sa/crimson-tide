@@ -54,6 +54,17 @@ public class EnemyHealth : MonoBehaviour
 
     public void TakeDamage(int damage)
     {
+        if (dead) return;
+
+        currentHealth -= damage;
+        health = currentHealth;
+
+        Debug.Log("Enemy HP: " + currentHealth);
+    }
+}
+
+    public void TakeDamage(int damage)
+    {
         currentHealth -= damage;
     }
 }

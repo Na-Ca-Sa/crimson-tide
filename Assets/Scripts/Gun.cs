@@ -16,6 +16,9 @@ public class Gun : MonoBehaviour
     public bool IsHoldingAxe;
     private bool IsReloading;
     public int currentAmmo;
+
+    [SerializeField] private AxeDamage axeDamage;
+
     void Awake()
     {
         if (Instance == null)
@@ -99,4 +102,41 @@ public class Gun : MonoBehaviour
             anim.SetBool("IsReload", false);
         }
     }
+
+    void useAxe()
+    {
+        if (Keyboard.current.digit1Key.wasPressedThisFrame && IsHoldingAxe == false)
+        {
+            anim.SetInteger("WeaponType", 2);
+            IsHoldingAxe = true;
+            IsHoldingGun = false;
+            Debug.Log("EQUIP: " + anim.GetInteger("WeaponType"));
+
+
+        }
+        else if (Keyboard.current.digit1Key.wasPressedThisFrame && IsHoldingAxe == true)
+        {
+            anim.SetInteger("WeaponType", 0);
+            IsHoldingAxe = false;
+            Debug.Log("UNEQUIP: " + anim.GetInteger("WeaponType"));
+        }
+    }
+    void Attack()
+    {
+
+        if (Mouse.current.leftButton.isPressed && Time.time > nextAttack && IsHoldingAxe==true && Player.Instance.IsRun == false)
+        {
+            anim.Play("Axe.Axe_attack", 0, 0f);
+
+            if (axeDamage != null)
+            {
+                axeDamage.Attack();
+            }
+            else
+            {
+            }
+            nextAttack = Time.time + timeBtwAttacks;
+        }
+    }
+      
 }
