@@ -1,0 +1,10 @@
+{
+  "protected_count": 21,
+  "protected_sha256_unchanged": true,
+  "old_tests_pass": 88,
+  "first_new_test_failed": true,
+  "editor_script_restored_sha256": "9ff7ada76e96389c722c08737813328f16b8c095348317d20cc1fd3e7395c4de",
+  "failed_revision_sha256": "bf41ecb217bf955c8c44697de2f47f63eb379700b8b41dd23df287ab9608eabb",
+  "generator_called": false,
+  "depth_texture_created": false
+}

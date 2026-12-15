@@ -1,0 +1,273 @@
+--- before/Assets/Editor/CrimsonTideSeaDepthStageOne.cs
++++ after/Assets/Editor/CrimsonTideSeaDepthStageOne.cs
+@@ -18,8 +18,13 @@
+     private const string MenuPath = "Tools/Water/Bake Sea Depth Preview";
+     private const string OfficialScene = "Assets/Scenes/Map.unity";
+     private const string BackupScene = "backup-water-stage1-20261215T075419Z-209be078d2b24c3c9ac0ab83495216d3/Assets/Scenes/Map.unity";
+-    private const string StageFolder = "Assets/Sprites/Water/__SeaDepthStage1_f176fb00c21348ce94eb2b0892e9d869";
+-    private const string Diagnostics = "water-stage1-diagnostics/20261215T081247Z-f176fb00c21348ce94eb2b0892e9d869";
++    private const string StageFolder = "Assets/Sprites/Water/__SeaDepthPreview_20261215T091602Z_1c9048df833e45018a59a9cdd4552968";
++    private const string Diagnostics = "water-stage1-diagnostics/preview-bake-20261215T091602Z_1c9048df833e45018a59a9cdd4552968";
++    private const string BaselineScene = "water-stage1-diagnostics/scene-control-20261215T083936Z_c1d3269dbc7c4a64abff74c1a85afa55/02-copy-after-unity-save.unity";
++    private const string BaselineSceneSha256 = "febe9e859d46cb3bee29a71299fa43873b9c5a24e6b6f0b586de4a9862b40544";
++    private const string BaselineReport = "water-stage1-diagnostics/unity-save-baseline-20261215T091248Z-297fb6a0cf544f899af31a96b868cd7f/unity-save-baseline.json";
++    private const string BaselineReportSha256 = "d65ddf150976f35943925139f77070424e341329e8d57d606928e03b94663c79";
++    private const string ComparisonScene = "Assets/Scenes/Map_Comparison_20261215T083936Z_c1d3269dbc7c4a64abff74c1a85afa55.unity";
+     private const string PreviewScene = StageFolder + "/Map_Preview.unity";
+     private const string SeaMaterialPath = StageFolder + "/SeaWaterMaterial.mat";
+     private const string SeaHeightPath = StageFolder + "/SeaHeightMap.png";
+@@ -49,6 +54,7 @@
+             Require(Hash(OfficialScene).SequenceEqual(Hash(BackupScene)),
+                 "Map no longer matches the independent backup.");
+             RunComparisonTests(report);
++            RunPreviewGateTests(report);
+             Require(Hash(OfficialScene).SequenceEqual(Hash(BackupScene)),
+                 "Map changed while running YAML comparison tests.");
+             Debug.Log("[Sea Depth YAML Tests] PASS (" + report.simulations.Count + ")\n" +
+@@ -75,16 +81,21 @@
+         bool originalUseSeaCoast = false;
+         Vector2Int originalCorner = default;
+         bool previewOpened = false;
++        string returnScene = ComparisonScene;
+         var report = new SceneReport();
+         string checkpoint = "preflight";
+ 
+         try
+         {
+-            Scene official = SceneManager.GetActiveScene();
+-            Require(official.path == OfficialScene && official.isLoaded && !official.isDirty &&
++            Scene startingScene = SceneManager.GetActiveScene();
++            Require(startingScene.path == ComparisonScene && startingScene.isLoaded && !startingScene.isDirty &&
+                     SceneManager.sceneCount == 1 && !EditorApplication.isPlayingOrWillChangePlaymode &&
+                     !EditorApplication.isCompiling && !EditorApplication.isUpdating,
+-                "An unchanged Map must be the only loaded scene in Edit mode.");
++                "The saved comparison scene must be the only loaded scene in Edit mode.");
++            returnScene = startingScene.path;
++            Require(HasSha256(BaselineScene, BaselineSceneSha256) && HasSha256(BaselineReport, BaselineReportSha256) &&
++                    HasSha256(returnScene, BaselineSceneSha256),
++                "The approved copy, Baseline report, or comparison scene has changed.");
+             Require(string.Equals(Path.GetFullPath("."), Path.GetDirectoryName(Application.dataPath),
+                         StringComparison.OrdinalIgnoreCase) &&
+                     AssetDatabase.IsValidFolder(WaterFolder) && File.Exists(BackupScene),
+@@ -111,35 +122,52 @@
+                     Mathf.Approximately(lakeMaterial.GetFloat(ScaleProperty), 1f / 29f),
+                 "The lake material or its depth map does not match the preflight.");
+             int lakeCrc = lakeMaterial.ComputeCRC();
+-            ValidateObjects(official, lakeMaterial, out _, out _, out _);
+ 
+             checkpoint = "simulation";
+             RunComparisonTests(report);
+-            string officialYaml = ReadScene(OfficialScene);
++            RunPreviewGateTests(report);
+             CopyEvidence("00-official.unity", OfficialScene);
++            CopyEvidence("00-verified-baseline.unity", BaselineScene);
++            string baselineYaml = ReadScene(BaselineScene);
+             checkpoint = "copy";
+             stageGuid = AssetDatabase.CreateFolder(WaterFolder, Path.GetFileName(StageFolder));
+             Require(!string.IsNullOrEmpty(stageGuid) && AssetDatabase.GUIDToAssetPath(stageGuid) == StageFolder,
+                 "Could not create the uniquely owned preview folder.");
+-            Require(EditorSceneManager.SaveScene(official, PreviewScene, true),
+-                "Unity could not save a copy of Map.");
+-            string copiedYaml = ReadScene(PreviewScene);
++            VerifyOwnedPreviewFolder(stageGuid);
++            RequireFreshPreviewAsset(PreviewScene, "Map_Preview.unity");
++            File.Copy(BaselineScene, PreviewScene, false);
+             CopyEvidence("01-copy.unity", PreviewScene);
++            Require(HasSha256(PreviewScene, BaselineSceneSha256) &&
++                    HasSha256(BaselineScene, BaselineSceneSha256), "Preview bytes differ from the approved source.");
++            AssetDatabase.ImportAsset(PreviewScene, ImportAssetOptions.ForceSynchronousImport);
++            Require(HasSha256(PreviewScene, BaselineSceneSha256), "Import changed preview bytes before opening.");
++            CompareCheckpoint(report, "baseline-to-byte-copy", baselineYaml, ReadScene(PreviewScene), false, null);
+             checkpoint = "open-copy";
+             Scene preview = EditorSceneManager.OpenScene(PreviewScene, OpenSceneMode.Single);
+             previewOpened = preview.path == PreviewScene && preview.isLoaded;
+             Require(previewOpened, "Unity could not open Map_Preview.");
++            VerifyActivePreview(preview);
+             TilemapRenderer lakeRenderer = ValidateObjects(preview, lakeMaterial, out Tilemap sea,
+                 out seaRenderer, out manager);
+ 
+-            checkpoint = "compare-copy";
+-            CompareCheckpoint(report, checkpoint, officialYaml, copiedYaml, false, null);
+-            checkpoint = "resave-without-bake";
+-            Require(EditorSceneManager.SaveScene(preview), "Unity could not save the untouched preview.");
++            checkpoint = "pre-bake-serialize-memory";
++            Require(HasSha256(PreviewScene, BaselineSceneSha256), "Opening Unity changed the preview file before its checkpoint.");
++            Require(EditorSceneManager.SaveScene(preview, PreviewScene),
++                "Unity could not serialize the untouched preview.");
+             string unbakedYaml = ReadScene(PreviewScene);
+             CopyEvidence("02-unbaked-resaved.unity", PreviewScene);
+-            CompareCheckpoint(report, "copy-to-unbaked-resave", copiedYaml, unbakedYaml, false, null);
+-            CompareCheckpoint(report, "official-to-unbaked-resave", officialYaml, unbakedYaml, false, null);
++            checkpoint = "pre-bake-strict-comparison";
++            CompareCheckpoint(report, "approved-baseline-to-pre-bake-memory", baselineYaml, unbakedYaml, false, null);
++            VerifyActivePreview(preview);
++            ValidateObjects(preview, lakeMaterial, out _, out _, out _);
++            VerifyOwnedPreviewFolder(stageGuid);
++            RequireFreshPreviewAsset(SeaMaterialPath, "SeaWaterMaterial.mat");
++            RequireFreshPreviewAsset(SeaHeightPath, "SeaHeightMap.png");
++            Require(Hash(OfficialScene).SequenceEqual(officialHash) && Hash(BackupScene).SequenceEqual(officialHash) &&
++                    HasSha256(BaselineScene, BaselineSceneSha256) && HasSha256(BaselineReport, BaselineReportSha256) &&
++                    lakeFiles.Select((path, index) => Hash(path).SequenceEqual(lakeHashes[index])).All(same => same),
++                "The baseline, map, backup or lake assets changed before bake.");
++            SaveEvidence("pre-bake-gate.txt", "PASS: active preview, serialized state and output paths verified.");
+ 
+             checkpoint = "bake";
+             originalManagerMaterial = manager.waterMaterial;
+@@ -157,6 +185,17 @@
+             manager.fileName = Path.GetFileName(SeaHeightPath);
+             manager.useSeaCoast = true;
+             manager.seaCoastCorner = CoastCorner;
++            VerifyOwnedPreviewFolder(stageGuid);
++            Require(manager.gameObject.scene.path == PreviewScene && manager.waterTilemap == sea &&
++                    sea.gameObject.scene.path == PreviewScene && manager.waterMaterial == seaMaterial &&
++                    seaMaterial != lakeMaterial && AssetDatabase.GetAssetPath(seaMaterial) == SeaMaterialPath &&
++                    File.Exists(SeaMaterialPath + ".meta") && seaMaterial.GetTexture(HeightProperty) == null &&
++                    manager.useSeaCoast && manager.maxShoreDistance == 6 && manager.seaCoastCorner == CoastCorner &&
++                    manager.saveFolderPath == StageFolder && manager.fileName == "SeaHeightMap.png" &&
++                    Path.Combine(manager.saveFolderPath, manager.fileName).Replace("\\", "/") == SeaHeightPath,
++                "The manager or generator destination is not confined to the active preview.");
++            RequireFreshPreviewAsset(SeaHeightPath, "SeaHeightMap.png");
++            SaveEvidence("bake-attempt.txt", "Exactly one call to the sea heightmap generator on the preview.");
+             manager.BakeHeightmapToPng();
+ 
+             Vector3 origin = sea.CellToWorld(OriginCell);
+@@ -176,7 +215,11 @@
+                     !GraphicsFormatUtility.IsCompressedFormat(depth.graphicsFormat),
+                 "The sea data texture does not meet the required import settings.");
+ 
++            Require(AssetDatabase.GetAssetPath(depth) == SeaHeightPath &&
++                    File.Exists(SeaHeightPath + ".meta"), "Height map or its importer metadata is outside the preview.");
+             VerifyPixels(SeaHeightPath);
++            SaveEvidence("depth-import.txt", $"PNG 146x146 RGBA8, imported format {depth.graphicsFormat}; " +
++                $"Linear, Bilinear, Clamp, uncompressed; origin {origin}, scale {seaMaterial.GetFloat(ScaleProperty):R}.");
+             var expected = new Material(lakeMaterial) { name = seaMaterial.name };
+             try
+             {
+@@ -197,13 +240,13 @@
+                 "The preview lake no longer points to the original assets.");
+ 
+             EditorSceneManager.MarkSceneDirty(preview);
+-            Require(EditorSceneManager.SaveScene(preview), "Unity could not save the preview scene.");
++            Require(SceneManager.GetActiveScene().path == PreviewScene && SceneManager.sceneCount == 1 &&
++                    EditorSceneManager.SaveScene(preview, PreviewScene), "Unity could not save the preview scene.");
+             string bakedYaml = ReadScene(PreviewScene);
+             CopyEvidence("03-baked-preview.unity", PreviewScene);
+             checkpoint = "compare-baked";
+             string seaGuid = AssetDatabase.AssetPathToGUID(SeaMaterialPath);
+             CompareCheckpoint(report, "unbaked-to-baked", unbakedYaml, bakedYaml, true, seaGuid);
+-            CompareCheckpoint(report, "official-to-baked", officialYaml, bakedYaml, true, seaGuid);
+             Require(Hash(OfficialScene).SequenceEqual(officialHash) && Hash(BackupScene).SequenceEqual(officialHash) &&
+                     lakeFiles.Select((path, index) => Hash(path).SequenceEqual(lakeHashes[index])).All(same => same),
+                 "The official map, its independent backup, or the lake assets changed while baking.");
+@@ -242,7 +285,7 @@
+                 }
+ 
+                 if (previewOpened || SceneManager.GetActiveScene().path == PreviewScene)
+-                    EditorSceneManager.OpenScene(OfficialScene, OpenSceneMode.Single);
++                    EditorSceneManager.OpenScene(returnScene, OpenSceneMode.Single);
+ 
+                 if (!string.IsNullOrEmpty(stageGuid) &&
+                     AssetDatabase.AssetPathToGUID(StageFolder) == stageGuid)
+@@ -259,6 +302,77 @@
+             }
+             Debug.LogError("[Sea Depth Preview] FAIL: " + error);
+         }
++    }
++
++    private static bool HasSha256(string path, string expected)
++    {
++        return File.Exists(path) && BitConverter.ToString(Hash(path)).Replace("-", "").ToLowerInvariant() == expected;
++    }
++
++    private static void VerifyOwnedPreviewFolder(string stageGuid)
++    {
++        Require(AssetDatabase.AssetPathToGUID(StageFolder) == stageGuid && !string.IsNullOrEmpty(stageGuid),
++            "Preview folder identity changed.");
++        for (var dir = new DirectoryInfo(StageFolder); dir != null; dir = dir.Parent)
++        {
++            Require((dir.Attributes & FileAttributes.ReparsePoint) == 0,
++                "Preview folder path traverses a reparse point.");
++            if (string.Equals(dir.FullName, Path.GetFullPath(Application.dataPath), StringComparison.OrdinalIgnoreCase))
++                return;
++        }
++        throw new InvalidOperationException("Preview folder is outside Assets.");
++    }
++
++    private static bool IsOwnedPreviewPath(string path, string name)
++    {
++        return (name == "Map_Preview.unity" || name == "SeaWaterMaterial.mat" || name == "SeaHeightMap.png") &&
++            path == StageFolder + "/" + name;
++    }
++
++    private static void RequireFreshPreviewAsset(string path, string name)
++    {
++        Require(IsOwnedPreviewPath(path, name) && !File.Exists(path) && !Directory.Exists(path) &&
++                !File.Exists(path + ".meta") && !Directory.Exists(path + ".meta") &&
++                string.IsNullOrEmpty(AssetDatabase.AssetPathToGUID(path)),
++            "Preview destination is outside the run folder or already exists: " + path);
++    }
++
++    private static bool IsReadyPreview(string path, string activePath, int sceneCount, bool loaded, bool dirty)
++    {
++        return path == PreviewScene && activePath == PreviewScene && sceneCount == 1 && loaded && !dirty;
++    }
++
++    private static void VerifyActivePreview(Scene preview)
++    {
++        Require(IsReadyPreview(preview.path, SceneManager.GetActiveScene().path, SceneManager.sceneCount,
++                    preview.isLoaded, preview.isDirty) && !EditorApplication.isPlayingOrWillChangePlaymode &&
++                !EditorApplication.isCompiling && !EditorApplication.isUpdating,
++            "Only the clean preview scene may be active before the bake.");
++    }
++
++    private static void RunPreviewGateTests(SceneReport report)
++    {
++        Require(HasSha256(BaselineScene, BaselineSceneSha256), "Simulation failed: baseline SHA-256");
++        report.simulations.Add("preview baseline SHA-256: PASS");
++        Require(!HasSha256(OfficialScene, BaselineSceneSha256), "Simulation failed: official is not the baseline seed");
++        report.simulations.Add("preview rejects the official scene as seed: PASS");
++        Require(IsOwnedPreviewPath(PreviewScene, "Map_Preview.unity") &&
++                IsOwnedPreviewPath(SeaHeightPath, "SeaHeightMap.png") &&
++                IsOwnedPreviewPath(SeaMaterialPath, "SeaWaterMaterial.mat"),
++            "Simulation failed: output ownership");
++        report.simulations.Add("preview owns scene, material and texture destinations: PASS");
++        Require(!IsOwnedPreviewPath(LakeHeightPath, "SeaHeightMap.png") &&
++                !IsOwnedPreviewPath(LakeMaterialPath, "SeaWaterMaterial.mat") &&
++                !IsOwnedPreviewPath(StageFolder + "/../SeaHeightMap.png", "SeaHeightMap.png"),
++            "Simulation failed: shared or escaped outputs");
++        report.simulations.Add("preview rejects shared and escaped paths: PASS");
++        Require(IsReadyPreview(PreviewScene, PreviewScene, 1, true, false) &&
++                !IsReadyPreview(PreviewScene, OfficialScene, 1, true, false) &&
++                !IsReadyPreview(PreviewScene, PreviewScene, 2, true, false) &&
++                !IsReadyPreview(PreviewScene, PreviewScene, 1, true, true) &&
++                !IsReadyPreview(PreviewScene, PreviewScene, 1, false, false),
++            "Simulation failed: scene guard conditions");
++        report.simulations.Add("preview rejects official, multiple, dirty and unloaded scenes: PASS");
+     }
+ 
+     private static TilemapRenderer ValidateObjects(Scene scene, Material lakeMaterial,
+@@ -303,12 +417,23 @@
+         var pixels = new Texture2D(2, 2, TextureFormat.RGBA32, false, true);
+         try
+         {
+-            Require(ImageConversion.LoadImage(pixels, File.ReadAllBytes(path)) &&
++            byte[] png = File.ReadAllBytes(path);
++            Require(png.Length > 29 && png.Take(8).SequenceEqual(new byte[] { 137, 80, 78, 71, 13, 10, 26, 10 }) &&
++                    png[24] == 8 && png[25] == 6, "Expected a PNG with 8-bit RGBA data.");
++            Require(ImageConversion.LoadImage(pixels, png) &&
+                     pixels.width == TextureSize && pixels.height == TextureSize,
+                 "The PNG could not be read at the expected dimensions.");
+             Color32[] data = pixels.GetPixels32();
+             Require(data.All(pixel => pixel.r == pixel.g && pixel.g == pixel.b && pixel.a == 255),
+                 "Depth should be encoded in grayscale RGB with opaque alpha.");
++            var histogram = data.GroupBy(pixel => pixel.r).OrderBy(group => group.Key)
++                .ToDictionary(group => group.Key, group => group.Count());
++            int[] expectedLevels = Enumerable.Range(0, 7).Select(level => Mathf.RoundToInt(255f * level / 6)).ToArray();
++            Require(data.Length == TextureSize * TextureSize &&
++                    histogram.Keys.Select(value => (int)value).OrderBy(value => value).SequenceEqual(expectedLevels),
++                "The heightmap is empty, uniform, or its depth levels do not match the sea bake.");
++            SaveEvidence("depth-pixel-distribution.txt", string.Join("\n", histogram.Select(level =>
++                level.Key + ": " + level.Value)) + "\n");
+             byte[] sampled = Samples.Select(cell =>
+                 data[(cell.y - OriginCell.y) * TextureSize + cell.x - OriginCell.x].r).ToArray();
+             Require(sampled.SequenceEqual(new byte[] { 0, 128, 255, 255, 255, 0, 255 }),

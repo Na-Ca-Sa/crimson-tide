@@ -1,0 +1,1 @@
+PNG 146x146 RGBA8, imported format R8G8B8_UNorm; Linear, Bilinear, Clamp, uncompressed; origin (9.00, -131.00, 0.00), scale 0,006849315.

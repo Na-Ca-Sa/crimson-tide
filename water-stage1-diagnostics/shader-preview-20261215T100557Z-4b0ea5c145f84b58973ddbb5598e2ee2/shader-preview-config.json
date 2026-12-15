@@ -1,0 +1,23 @@
+{
+  "graph": "Assets/Sprites/Water/__SeaDepthFinal_20261215T095719Z_cc191264b47d44a5bc4fc97efa8677d6/SeaDepthPreview.shadergraph",
+  "guid": "bf79ccc32f9147fb83677cafc9a0c4eb",
+  "material": "Assets/Sprites/Water/__SeaDepthFinal_20261215T095719Z_cc191264b47d44a5bc4fc97efa8677d6/SeaWaterMaterial.mat",
+  "controls": {
+    "ShallowWaterColor": {
+      "r": 0.36,
+      "g": 0.66,
+      "b": 0.7,
+      "a": 1.0
+    },
+    "DeepWaterColor": {
+      "r": 0.2,
+      "g": 0.47,
+      "b": 0.6,
+      "a": 1.0
+    },
+    "ShallowOpacity": 0.36,
+    "DeepOpacity": 1.0,
+    "DepthFade": 0.95
+  },
+  "channels": "linear red, shallow 0, deep 1"
+}

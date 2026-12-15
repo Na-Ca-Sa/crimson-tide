@@ -1,0 +1,215 @@
+{
+  "result": "stopped at opened-preview-memory",
+  "failure": "System.IO.InvalidDataException: Unity did not expose the complete m_Tiles cell sequence.\r\n  at CrimsonTideSeaDepthStageOne.ReadCellSequence (Unity.VisualScripting.YamlDotNet.RepresentationModel.YamlMappingNode map, System.String field) [0x00048] in D:\\Download\\crimson-tide\\Assets\\Editor\\CrimsonTideSeaDepthStageOne.cs:425 \r\n  at CrimsonTideSeaDepthStageOne.VerifyLoadedTilemaps (CrimsonTideSeaDepthStageOne+SceneReport report, System.String baselineYaml, System.Collections.Generic.Dictionary`2[TKey,TValue] snapshots) [0x0012d] in D:\\Download\\crimson-tide\\Assets\\Editor\\CrimsonTideSeaDepthStageOne.cs:477 \r\n  at CrimsonTideSeaDepthStageOne.BakePreview () [0x00480] in D:\\Download\\crimson-tide\\Assets\\Editor\\CrimsonTideSeaDepthStageOne.cs:158 ",
+  "comparisons": [
+    [
+      "baseline-to-byte-copy",
+      "equivalent within scope",
+      {}
+    ],
+    [
+      "approved-source-to-opened-memory",
+      "running",
+      {}
+    ]
+  ],
+  "protected_count": 21,
+  "older_evidence_verified": 5,
+  "sha256_mismatches": [],
+  "editor_script_before": "72c9879625e95a653f5206414475fd4a56496c6f1eb56909a5b2ef5aaf41925b",
+  "editor_script_after": "67ed1f25e237ec71604e9e148c1b3481afdba3b98980382db65b3a066ae4a42e",
+  "snapshot_count": 13,
+  "snapshot_schema": [
+    {
+      "name": "02-opened-1110784866.tilemap.json",
+      "top_fields": [
+        "Tilemap"
+      ],
+      "m_Tiles": {
+        "type": "missing"
+      },
+      "m_AnimatedTiles": {
+        "type": "missing"
+      }
+    },
+    {
+      "name": "02-opened-1225492452.tilemap.json",
+      "top_fields": [
+        "Tilemap"
+      ],
+      "m_Tiles": {
+        "type": "missing"
+      },
+      "m_AnimatedTiles": {
+        "type": "missing"
+      }
+    },
+    {
+      "name": "02-opened-1287400126.tilemap.json",
+      "top_fields": [
+        "Tilemap"
+      ],
+      "m_Tiles": {
+        "type": "missing"
+      },
+      "m_AnimatedTiles": {
+        "type": "missing"
+      }
+    },
+    {
+      "name": "02-opened-132443957.tilemap.json",
+      "top_fields": [
+        "Tilemap"
+      ],
+      "m_Tiles": {
+        "type": "missing"
+      },
+      "m_AnimatedTiles": {
+        "type": "missing"
+      }
+    },
+    {
+      "name": "02-opened-1488105039.tilemap.json",
+      "top_fields": [
+        "Tilemap"
+      ],
+      "m_Tiles": {
+        "type": "missing"
+      },
+      "m_AnimatedTiles": {
+        "type": "missing"
+      }
+    },
+    {
+      "name": "02-opened-152659060.tilemap.json",
+      "top_fields": [
+        "Tilemap"
+      ],
+      "m_Tiles": {
+        "type": "missing"
+      },
+      "m_AnimatedTiles": {
+        "type": "missing"
+      }
+    },
+    {
+      "name": "02-opened-1589997759.tilemap.json",
+      "top_fields": [
+        "Tilemap"
+      ],
+      "m_Tiles": {
+        "type": "missing"
+      },
+      "m_AnimatedTiles": {
+        "type": "missing"
+      }
+    },
+    {
+      "name": "02-opened-1935044748.tilemap.json",
+      "top_fields": [
+        "Tilemap"
+      ],
+      "m_Tiles": {
+        "type": "missing"
+      },
+      "m_AnimatedTiles": {
+        "type": "missing"
+      }
+    },
+    {
+      "name": "02-opened-2042434212.tilemap.json",
+      "top_fields": [
+        "Tilemap"
+      ],
+      "m_Tiles": {
+        "type": "missing"
+      },
+      "m_AnimatedTiles": {
+        "type": "missing"
+      }
+    },
+    {
+      "name": "02-opened-2136305587.tilemap.json",
+      "top_fields": [
+        "Tilemap"
+      ],
+      "m_Tiles": {
+        "type": "missing"
+      },
+      "m_AnimatedTiles": {
+        "type": "missing"
+      }
+    },
+    {
+      "name": "02-opened-376535271.tilemap.json",
+      "top_fields": [
+        "Tilemap"
+      ],
+      "m_Tiles": {
+        "type": "missing"
+      },
+      "m_AnimatedTiles": {
+        "type": "missing"
+      }
+    },
+    {
+      "name": "02-opened-72986928.tilemap.json",
+      "top_fields": [
+        "Tilemap"
+      ],
+      "m_Tiles": {
+        "type": "missing"
+      },
+      "m_AnimatedTiles": {
+        "type": "missing"
+      }
+    },
+    {
+      "name": "02-opened-867599529.tilemap.json",
+      "top_fields": [
+        "Tilemap"
+      ],
+      "m_Tiles": {
+        "type": "missing"
+      },
+      "m_AnimatedTiles": {
+        "type": "missing"
+      }
+    }
+  ],
+  "source_sha256": "febe9e859d46cb3bee29a71299fa43873b9c5a24e6b6f0b586de4a9862b40544",
+  "preview_before_open_sha256": "febe9e859d46cb3bee29a71299fa43873b9c5a24e6b6f0b586de4a9862b40544",
+  "preview_rollback_bytes_sha256": "febe9e859d46cb3bee29a71299fa43873b9c5a24e6b6f0b586de4a9862b40544",
+  "bake_attempt": false,
+  "calibration_completed": false,
+  "preview_folder_retained": false,
+  "console": {
+    "success": true,
+    "message": "Retrieved 6 log entries.",
+    "data": [
+      "<b><color=#cc7a00>MCP-FOR-UNITY</color></b>: [WebSocket] Unexpected receive error: WebSocket is not initialised",
+      "<b><color=#2EA3FF>MCP-FOR-UNITY</color></b>: [ExecuteMenuItem] Handling menu item command",
+      "[Sea Depth YAML Tests] PASS (83)\nmapping order keeps the same data: PASS\ndocument order keeps the same data: PASS\nsorting order: PASS\ntile index: PASS\ntile list order: PASS\ntransform position: PASS\nexternal material reference: PASS\ninternal object reference: PASS\nscalar type change: PASS\ncomponent removal: PASS\nmalformed YAML stops comparison: PASS\nverified axes preserve mapping meaning: PASS\nverified y value: PASS\nquoted y changes key interpretation: PASS\ny outside a verified path: PASS\ny in a shape with an unknown extra key: PASS\nverified y cannot change its value type to quoted text: PASS\nrenaming y to existing z is a duplicate: PASS\nrenaming y to a different field remains a data change: PASS\nreject ambiguous key 1: PASS\nreject ambiguous key 0x10: PASS\nreject ambiguous key true: PASS\nreject ambiguous key null: PASS\nreject ambiguous key ~: PASS\nreject ambiguous key n: PASS\nreject ambiguous key 2026-12-15: PASS\nreject ambiguous key 'true': PASS\nduplicate y cannot silently discard a value: PASS\nVector2 key order: PASS\nRect y value: PASS\nQuaternion signs stay ordered by field and value: PASS\nGrid Vector3 y value: PASS\nBounds center y value: PASS\nLight2D shape vector sequence: PASS\nunverified MonoBehaviour cannot claim Light2D paths: PASS\nidentical animated tile mapping: PASS\nanimated tile mapping key order: PASS\nanimated tile coordinate x: PASS\nanimated tile coordinate y: PASS\nanimated tile coordinate z: PASS\nanimated tile coordinates accept both Int32 limits: PASS\nanimated tile missing coordinate: PASS\nanimated tile duplicate coordinate: PASS\nanimated tile extra coordinate: PASS\nanimated tile quoted coordinate: PASS\nanimated tile decimal coordinate: PASS\nanimated tile coordinate outside Int32: PASS\nanimated tile mapping tag: PASS\nanimated tile mapping anchor: PASS\nanimated shape outside allowed path: PASS\nanimated shape outside Tilemap class: PASS\nanimated Sprite fileID: PASS\nanimated Sprite guid: PASS\nanimated Sprite type: PASS\nanimated Sprite order: PASS\nanimated tile entry order: PASS\nanimated Sprite added: PASS\nanimated Sprite removed: PASS\nanimated tile added: PASS\nanimated tile removed: PASS",
+      "Account API did not become accessible within 30 seconds. This may be due to network issues or editor focus.",
+      "<b><color=#2EA3FF>MCP-FOR-UNITY</color></b>: [ExecuteMenuItem] Handling menu item command",
+      "[Sea Depth Preview] FAIL: System.IO.InvalidDataException: Unity did not expose the complete m_Tiles cell sequence."
+    ]
+  },
+  "scene": {
+    "success": true,
+    "message": "1 scene(s) loaded.",
+    "data": {
+      "scenes": [
+        {
+          "name": "Map_Comparison_20261215T083936Z_c1d3269dbc7c4a64abff74c1a85afa55",
+          "path": "Assets/Scenes/Map_Comparison_20261215T083936Z_c1d3269dbc7c4a64abff74c1a85afa55.unity",
+          "buildIndex": -1,
+          "isLoaded": true,
+          "isDirty": false,
+          "isActive": true,
+          "rootCount": 4
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,98 @@
+{
+  "generator_called_once": true,
+  "tests_passed": 92,
+  "protected_sha256": {
+    "Assets/Scenes/Map.unity": "f7ede469f3ac72291c4e2fdaa64639f291ebcbf47deddd945dc3e1b25fa8e670",
+    "Assets/Scenes/Map.unity.meta": "204f446bc13539151c15af875550a7fa6f791662e967572a1b4b06fd0005dad1",
+    "Assets/Scripts/WaterHeightmapGenerator.cs": "1068fdbd614abaa4086eb1c9b6df195b84c9b35ce2584cc2a8fff0f4d6411212",
+    "Assets/Sprites/Water/WaterMaterialNew.mat": "bb40f86e78de27f4c2c7aa075f7ea437888dfd4b116c0e17bd4b81267aea6b0d",
+    "Assets/Sprites/Water/WaterMaterialNew.mat.meta": "f90845a161637f8872eedf5c046582e691f545d34f261746657f214b24945243",
+    "Assets/Sprites/Water/GeneratedHeightMap.png": "9abc8131dd8f3a9c920be4aa68e22c0fadeac6e24bd48fea57d9dc5cb830c503",
+    "Assets/Sprites/Water/GeneratedHeightMap.png.meta": "67f819a63dbf4aeac161c8b5edbf716a7f1380e6fea3eea96f15b33a74f87e85",
+    "Assets/Sprites/Water/WaterShader.shadergraph": "f9a49cb130b2b4383eacba1f2437712f56a53067241747ad9970c3debed9d0f9",
+    "Assets/Sprites/Water/WaterShader.shadergraph.meta": "c65cc88a828e781172047e080afcb6703035c5ab41f5b4d6f4b0f66df51eb348",
+    "Assets/Sprites/Water/FoamSubGraph.shadersubgraph": "20374465945810755e78a81c54c6030538774a7fe54d708d2737b855fde9b311",
+    "Assets/Sprites/Water/FoamSubGraph.shadersubgraph.meta": "0c9afd13e7d5177565db8b566a4520b1797a360232dcf15ae5c10066851b6879",
+    "Assets/Sprites/Water/CausticSubGraph.shadersubgraph": "1657c5a2e15bf7804fa6dde6813cd81e1121e36d879b995992d39e15dbcaa3dd",
+    "Assets/Sprites/Water/CausticSubGraph.shadersubgraph.meta": "f8a0a2e7615987cbcc7ad6593808fc4c70d9b2da2435dff390934e607a65665d",
+    "Assets/Sprites/Water/SpecularSubGraph.shadersubgraph": "8809ff7af0008c728f96c1b1e3ba1c612ea676a8bf0416078138285ec5cde8f4",
+    "Assets/Sprites/Water/SpecularSubGraph.shadersubgraph.meta": "a4431a85e30d8649a08c126dca6edcc0d4ba9fc1c29f8fd23d62ed261291884c",
+    "Assets/Sand Fade/SG_SandFade.shadergraph": "0607e4400280d4d43948c51f635f55f305a76a5c4d1268863e342c5f77fa7ae4",
+    "Assets/Sand Fade/SG_SandFade.shadergraph.meta": "31ef11e05433c8f2bab9ae0b801a325449654000ec8d5fd629e12123c79ab47b",
+    "Assets/Sprites/Water/FoamMaterial.mat": "d02521ada5cb189d6f34ab574d1391cbe2c460854e4f604def9277efd32c247d",
+    "Assets/Sprites/Water/FoamMaterial.mat.meta": "78adce287eeeafad3528447fe0a2505bd34824959abcd3044837ff37bc591d54",
+    "Assets/Scripts/WaterHeightmapGenerator.cs.meta": "9e7ec73a400a7384361927d00b334af6e5014312277e5dcdacd9df3a8d2d1343",
+    "backup-water-stage1-20261215T075419Z-209be078d2b24c3c9ac0ab83495216d3/Assets/Scenes/Map.unity": "f7ede469f3ac72291c4e2fdaa64639f291ebcbf47deddd945dc3e1b25fa8e670"
+  },
+  "preview_scene": {
+    "success": true,
+    "message": "1 scene(s) loaded.",
+    "data": {
+      "scenes": [
+        {
+          "name": "Map_Preview",
+          "path": "Assets/Sprites/Water/__SeaDepthFinal_20261215T095719Z_cc191264b47d44a5bc4fc97efa8677d6/Map_Preview.unity",
+          "buildIndex": -1,
+          "isLoaded": true,
+          "isDirty": true,
+          "isActive": true,
+          "rootCount": 4
+        }
+      ]
+    }
+  },
+  "preview_files_sha256": {
+    "Assets/Sprites/Water/__SeaDepthFinal_20261215T095719Z_cc191264b47d44a5bc4fc97efa8677d6/Map_Preview.unity": "febe9e859d46cb3bee29a71299fa43873b9c5a24e6b6f0b586de4a9862b40544",
+    "Assets/Sprites/Water/__SeaDepthFinal_20261215T095719Z_cc191264b47d44a5bc4fc97efa8677d6/Map_Preview.unity.meta": "3c46b943ba0f106122746d35d254e68103975d74712132c86071c3979fca384a",
+    "Assets/Sprites/Water/__SeaDepthFinal_20261215T095719Z_cc191264b47d44a5bc4fc97efa8677d6/SeaHeightMap.png": "2d3e493edf72315f868b2bdcf5826768d09d1949c127763a3b33351d2386d584",
+    "Assets/Sprites/Water/__SeaDepthFinal_20261215T095719Z_cc191264b47d44a5bc4fc97efa8677d6/SeaHeightMap.png.meta": "3b1e16bc2ea4b58c597c7dc283555394d312659ee9e1c348a3fcfe757742779b",
+    "Assets/Sprites/Water/__SeaDepthFinal_20261215T095719Z_cc191264b47d44a5bc4fc97efa8677d6/SeaWaterMaterial.mat": "4c6d828bb9f52e683d538f991138d99cba52a06402c49f367ac26aeaed87441d",
+    "Assets/Sprites/Water/__SeaDepthFinal_20261215T095719Z_cc191264b47d44a5bc4fc97efa8677d6/SeaWaterMaterial.mat.meta": "32404c44488a65a2ef487f8c038585cbdea36f1462bcc7e9e0fbb8f006ef264b"
+  },
+  "texture_width_height": [
+    146,
+    146
+  ],
+  "checks": [
+    [
+      "baseline-to-byte-copy",
+      "equivalent within scope",
+      {}
+    ],
+    [
+      "approved-source-to-opened-memory",
+      "strict fail; eligible for unsaved-preview memory checkpoint",
+      {
+        "preview-opening-speed": 51,
+        "preview-null-reference-representation": 40
+      }
+    ],
+    [
+      "opened-memory-repeat",
+      "equivalent within scope",
+      {}
+    ],
+    [
+      "opened-to-pre-generator",
+      "equivalent within scope",
+      {}
+    ],
+    [
+      "generator-memory-delta",
+      "equivalent within scope",
+      {}
+    ],
+    [
+      "assignment-memory-delta",
+      "equivalent within scope",
+      {}
+    ]
+  ],
+  "unity_mcp_menu_reply": {
+    "success": false,
+    "message": null,
+    "error": "Unity plugin session c50a1e67-28d0-4425-97b0-5f9dfd7e43b3 disconnected while awaiting command_result",
+    "data": null,
+    "hint": "retry"
+  }
+}

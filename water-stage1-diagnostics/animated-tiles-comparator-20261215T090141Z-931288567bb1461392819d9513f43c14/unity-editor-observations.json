@@ -1,0 +1,89 @@
+{
+  "before": {
+    "state": "{\"server\":\"unityMCP\",\"uri\":\"mcpforunity://editor/state\",\"contents\":[{\"uri\":\"mcpforunity://editor/state\",\"mimeType\":\"text/plain\",\"text\":\"{\\\"success\\\":true,\\\"message\\\":\\\"Retrieved editor state.\\\",\\\"error\\\":null,\\\"data\\\":{\\\"schema_version\\\":\\\"unity-mcp/editor_state@2\\\",\\\"observed_at_unix_ms\\\":1797325295727,\\\"sequence\\\":3,\\\"unity\\\":{\\\"instance_id\\\":\\\"crimson-tide@1707f10b5cda6652\\\",\\\"unity_version\\\":\\\"6000.6.3f1\\\",\\\"project_id\\\":null,\\\"platform\\\":\\\"WindowsEditor\\\",\\\"is_batch_mode\\\":false},\\\"editor\\\":{\\\"is_focused\\\":false,\\\"play_mode\\\":{\\\"is_playing\\\":false,\\\"is_paused\\\":false,\\\"is_changing\\\":false},\\\"active_scene\\\":{\\\"path\\\":\\\"Assets/Scenes/Map_Comparison_20261215T083936Z_c1d3269dbc7c4a64abff74c1a85afa55.unity\\\",\\\"guid\\\":\\\"72dccaf221699b9479b8d317ef334721\\\",\\\"name\\\":\\\"Map_Comparison_20261215T083936Z_c1d3269dbc7c4a64abff74c1a85afa55\\\"}},\\\"activity\\\":{\\\"phase\\\":\\\"idle\\\",\\\"since_unix_ms\\\":1797324621161,\\\"reasons\\\":[\\\"tick\\\"]},\\\"compilation\\\":{\\\"is_compiling\\\":false,\\\"is_domain_reload_pending\\\":false,\\\"last_compile_started_unix_ms\\\":1797324612376,\\\"last_compile_finished_unix_ms\\\":1797324612516,\\\"last_domain_reload_before_unix_ms\\\":null,\\\"last_domain_reload_after_unix_ms\\\":1797324617906},\\\"assets\\\":{\\\"is_updating\\\":false,\\\"external_changes_dirty\\\":false,\\\"external_changes_last_seen_unix_ms\\\":1797324611233,\\\"external_changes_dirty_since_unix_ms\\\":null,\\\"external_changes_last_cleared_unix_ms\\\":1797324623832,\\\"refresh\\\":{\\\"is_refresh_in_progress\\\":false,\\\"last_refresh_requested_unix_ms\\\":null,\\\"last_refresh_finished_unix_ms\\\":null}},\\\"tests\\\":{\\\"is_running\\\":false,\\\"mode\\\":null,\\\"current_job_id\\\":null,\\\"started_unix_ms\\\":null,\\\"started_by\\\":\\\"unknown\\\",\\\"last_run\\\":null},\\\"transport\\\":{\\\"unity_bridge_connected\\\":null,\\\"last_message_unix_ms\\\":null},\\\"settings\\\":{\\\"batch_execute_max_commands\\\":25},\\\"advice\\\":{\\\"ready_for_tools\\\":true,\\\"blocking_reasons\\\":[],\\\"recommended_retry_after_ms\\\":0,\\\"recommended_next_action\\\":\\\"none\\\"},\\\"staleness\\\":{\\\"age_ms\\\":133,\\\"is_stale\\\":false}},\\\"hint\\\":null}\"}]}",
+    "scenes": {
+      "success": true,
+      "message": "1 scene(s) loaded.",
+      "data": {
+        "scenes": [
+          {
+            "name": "Map_Comparison_20261215T083936Z_c1d3269dbc7c4a64abff74c1a85afa55",
+            "path": "Assets/Scenes/Map_Comparison_20261215T083936Z_c1d3269dbc7c4a64abff74c1a85afa55.unity",
+            "buildIndex": -1,
+            "isLoaded": true,
+            "isDirty": false,
+            "isActive": true,
+            "rootCount": 4
+          }
+        ]
+      }
+    },
+    "console": {
+      "success": true,
+      "message": "Retrieved 2 log entries.",
+      "data": [
+        "<b><color=#cc7a00>MCP-FOR-UNITY</color></b>: [WebSocket] Unexpected receive error: WebSocket is not initialised",
+        "Account API did not become accessible within 30 seconds. This may be due to network issues or editor focus."
+      ]
+    }
+  },
+  "compilation": {
+    "request": {
+      "result": {
+        "success": true,
+        "message": "Refresh requested.",
+        "error": null,
+        "data": {
+          "refresh_triggered": false,
+          "compile_requested": true,
+          "compile_started": true,
+          "resulting_state": "compiling",
+          "hint": "If Unity enters compilation/domain reload, poll the mcpforunity://editor/state resource until data.advice.ready_for_tools is true."
+        },
+        "hint": null
+      }
+    },
+    "state": "{\"server\":\"unityMCP\",\"uri\":\"mcpforunity://editor/state\",\"contents\":[{\"uri\":\"mcpforunity://editor/state\",\"mimeType\":\"text/plain\",\"text\":\"{\\\"success\\\":true,\\\"message\\\":\\\"Retrieved editor state.\\\",\\\"error\\\":null,\\\"data\\\":{\\\"schema_version\\\":\\\"unity-mcp/editor_state@2\\\",\\\"observed_at_unix_ms\\\":1797325493157,\\\"sequence\\\":3,\\\"unity\\\":{\\\"instance_id\\\":\\\"crimson-tide@1707f10b5cda6652\\\",\\\"unity_version\\\":\\\"6000.6.3f1\\\",\\\"project_id\\\":null,\\\"platform\\\":\\\"WindowsEditor\\\",\\\"is_batch_mode\\\":false},\\\"editor\\\":{\\\"is_focused\\\":false,\\\"play_mode\\\":{\\\"is_playing\\\":false,\\\"is_paused\\\":false,\\\"is_changing\\\":false},\\\"active_scene\\\":{\\\"path\\\":\\\"Assets/Scenes/Map_Comparison_20261215T083936Z_c1d3269dbc7c4a64abff74c1a85afa55.unity\\\",\\\"guid\\\":\\\"72dccaf221699b9479b8d317ef334721\\\",\\\"name\\\":\\\"Map_Comparison_20261215T083936Z_c1d3269dbc7c4a64abff74c1a85afa55\\\"}},\\\"activity\\\":{\\\"phase\\\":\\\"idle\\\",\\\"since_unix_ms\\\":1797325484791,\\\"reasons\\\":[\\\"tick\\\"]},\\\"compilation\\\":{\\\"is_compiling\\\":false,\\\"is_domain_reload_pending\\\":false,\\\"last_compile_started_unix_ms\\\":1797325470631,\\\"last_compile_finished_unix_ms\\\":1797325474787,\\\"last_domain_reload_before_unix_ms\\\":null,\\\"last_domain_reload_after_unix_ms\\\":1797325481173},\\\"assets\\\":{\\\"is_updating\\\":false,\\\"external_changes_dirty\\\":false,\\\"external_changes_last_seen_unix_ms\\\":1797325470771,\\\"external_changes_dirty_since_unix_ms\\\":null,\\\"external_changes_last_cleared_unix_ms\\\":1797325487407,\\\"refresh\\\":{\\\"is_refresh_in_progress\\\":false,\\\"last_refresh_requested_unix_ms\\\":null,\\\"last_refresh_finished_unix_ms\\\":null}},\\\"tests\\\":{\\\"is_running\\\":false,\\\"mode\\\":null,\\\"current_job_id\\\":null,\\\"started_unix_ms\\\":null,\\\"started_by\\\":\\\"unknown\\\",\\\"last_run\\\":null},\\\"transport\\\":{\\\"unity_bridge_connected\\\":null,\\\"last_message_unix_ms\\\":null},\\\"settings\\\":{\\\"batch_execute_max_commands\\\":25},\\\"advice\\\":{\\\"ready_for_tools\\\":true,\\\"blocking_reasons\\\":[],\\\"recommended_retry_after_ms\\\":0,\\\"recommended_next_action\\\":\\\"none\\\"},\\\"staleness\\\":{\\\"age_ms\\\":123,\\\"is_stale\\\":false}},\\\"hint\\\":null}\"}]}",
+    "console": {
+      "success": true,
+      "message": "Retrieved 1 log entries.",
+      "data": [
+        "<b><color=#cc7a00>MCP-FOR-UNITY</color></b>: [WebSocket] Unexpected receive error: WebSocket is not initialised"
+      ]
+    }
+  },
+  "testMenuInvocation": {
+    "success": true,
+    "message": "Attempted to execute menu item: 'Tools/Water/Run Sea Depth YAML Comparison Tests'. Check Unity logs for confirmation or errors.",
+    "error": null,
+    "data": null,
+    "hint": null
+  },
+  "after": {
+    "scenes": {
+      "success": true,
+      "message": "1 scene(s) loaded.",
+      "data": {
+        "scenes": [
+          {
+            "name": "Map_Comparison_20261215T083936Z_c1d3269dbc7c4a64abff74c1a85afa55",
+            "path": "Assets/Scenes/Map_Comparison_20261215T083936Z_c1d3269dbc7c4a64abff74c1a85afa55.unity",
+            "buildIndex": -1,
+            "isLoaded": true,
+            "isDirty": false,
+            "isActive": true,
+            "rootCount": 4
+          }
+        ]
+      }
+    },
+    "console": {
+      "success": true,
+      "message": "Retrieved 2 log entries.",
+      "data": [
+        "<b><color=#cc7a00>MCP-FOR-UNITY</color></b>: [WebSocket] Unexpected receive error: WebSocket is not initialised",
+        "Account API did not become accessible within 30 seconds. This may be due to network issues or editor focus."
+      ]
+    }
+  }
+}

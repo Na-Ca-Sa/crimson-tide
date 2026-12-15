@@ -1,0 +1,1044 @@
+{
+  "scope": "Exact historical evidence triple only; no future Scene or save is covered.",
+  "strict_comparison": {
+    "before_open": "PASS",
+    "after_unity_save": "FAIL",
+    "data_difference_count": 55,
+    "representation_difference_count": 2
+  },
+  "unity_save_baseline_verification": "PASS",
+  "matched_rows_per_post_save_comparison": 55,
+  "totals": {
+    "increase": 23,
+    "decrease": 32
+  },
+  "by_tilemap": {
+    "TM_LkeWa": {
+      "increase": 5,
+      "decrease": 1
+    },
+    "TM_Sae": {
+      "increase": 5,
+      "decrease": 16
+    },
+    "TM_Sae (1)": {
+      "increase": 13,
+      "decrease": 15
+    }
+  },
+  "animation_speed_data_differences": [
+    {
+      "tilemap": "TM_LkeWa",
+      "local_file_id": "132443957",
+      "index": 37,
+      "coordinate_xyz": [
+        -3,
+        -12,
+        0
+      ],
+      "field_path": "$/Tilemap/m_AnimatedTiles[37]/second/m_AnimationSpeed",
+      "before": "2.5",
+      "after": "2.5000002",
+      "float32_before": "0x40200000",
+      "float32_after": "0x40200001",
+      "direction": "increase",
+      "classification": "data"
+    },
+    {
+      "tilemap": "TM_LkeWa",
+      "local_file_id": "132443957",
+      "index": 46,
+      "coordinate_xyz": [
+        24,
+        -8,
+        0
+      ],
+      "field_path": "$/Tilemap/m_AnimatedTiles[46]/second/m_AnimationSpeed",
+      "before": "2.5",
+      "after": "2.5000002",
+      "float32_before": "0x40200000",
+      "float32_after": "0x40200001",
+      "direction": "increase",
+      "classification": "data"
+    },
+    {
+      "tilemap": "TM_LkeWa",
+      "local_file_id": "132443957",
+      "index": 47,
+      "coordinate_xyz": [
+        -4,
+        -7,
+        0
+      ],
+      "field_path": "$/Tilemap/m_AnimatedTiles[47]/second/m_AnimationSpeed",
+      "before": "2.5",
+      "after": "2.5000002",
+      "float32_before": "0x40200000",
+      "float32_after": "0x40200001",
+      "direction": "increase",
+      "classification": "data"
+    },
+    {
+      "tilemap": "TM_LkeWa",
+      "local_file_id": "132443957",
+      "index": 57,
+      "coordinate_xyz": [
+        -4,
+        -2,
+        0
+      ],
+      "field_path": "$/Tilemap/m_AnimatedTiles[57]/second/m_AnimationSpeed",
+      "before": "2.5000002",
+      "after": "2.5",
+      "float32_before": "0x40200001",
+      "float32_after": "0x40200000",
+      "direction": "decrease",
+      "classification": "data"
+    },
+    {
+      "tilemap": "TM_LkeWa",
+      "local_file_id": "132443957",
+      "index": 66,
+      "coordinate_xyz": [
+        24,
+        2,
+        0
+      ],
+      "field_path": "$/Tilemap/m_AnimatedTiles[66]/second/m_AnimationSpeed",
+      "before": "2.5",
+      "after": "2.5000002",
+      "float32_before": "0x40200000",
+      "float32_after": "0x40200001",
+      "direction": "increase",
+      "classification": "data"
+    },
+    {
+      "tilemap": "TM_LkeWa",
+      "local_file_id": "132443957",
+      "index": 77,
+      "coordinate_xyz": [
+        -2,
+        6,
+        0
+      ],
+      "field_path": "$/Tilemap/m_AnimatedTiles[77]/second/m_AnimationSpeed",
+      "before": "2.5",
+      "after": "2.5000002",
+      "float32_before": "0x40200000",
+      "float32_after": "0x40200001",
+      "direction": "increase",
+      "classification": "data"
+    },
+    {
+      "tilemap": "TM_Sae (1)",
+      "local_file_id": "1589997759",
+      "index": 20,
+      "coordinate_xyz": [
+        34,
+        -130,
+        0
+      ],
+      "field_path": "$/Tilemap/m_AnimatedTiles[20]/second/m_AnimationSpeed",
+      "before": "2.5",
+      "after": "2.5000002",
+      "float32_before": "0x40200000",
+      "float32_after": "0x40200001",
+      "direction": "increase",
+      "classification": "data"
+    },
+    {
+      "tilemap": "TM_Sae (1)",
+      "local_file_id": "1589997759",
+      "index": 38,
+      "coordinate_xyz": [
+        52,
+        -130,
+        0
+      ],
+      "field_path": "$/Tilemap/m_AnimatedTiles[38]/second/m_AnimationSpeed",
+      "before": "2.5",
+      "after": "2.5000002",
+      "float32_before": "0x40200000",
+      "float32_after": "0x40200001",
+      "direction": "increase",
+      "classification": "data"
+    },
+    {
+      "tilemap": "TM_Sae (1)",
+      "local_file_id": "1589997759",
+      "index": 60,
+      "coordinate_xyz": [
+        71,
+        -129,
+        0
+      ],
+      "field_path": "$/Tilemap/m_AnimatedTiles[60]/second/m_AnimationSpeed",
+      "before": "2.5",
+      "after": "2.5000002",
+      "float32_before": "0x40200000",
+      "float32_after": "0x40200001",
+      "direction": "increase",
+      "classification": "data"
+    },
+    {
+      "tilemap": "TM_Sae (1)",
+      "local_file_id": "1589997759",
+      "index": 65,
+      "coordinate_xyz": [
+        76,
+        -129,
+        0
+      ],
+      "field_path": "$/Tilemap/m_AnimatedTiles[65]/second/m_AnimationSpeed",
+      "before": "2.5000002",
+      "after": "2.5",
+      "float32_before": "0x40200001",
+      "float32_after": "0x40200000",
+      "direction": "decrease",
+      "classification": "data"
+    },
+    {
+      "tilemap": "TM_Sae (1)",
+      "local_file_id": "1589997759",
+      "index": 98,
+      "coordinate_xyz": [
+        12,
+        -128,
+        0
+      ],
+      "field_path": "$/Tilemap/m_AnimatedTiles[98]/second/m_AnimationSpeed",
+      "before": "2.5000002",
+      "after": "2.5",
+      "float32_before": "0x40200001",
+      "float32_after": "0x40200000",
+      "direction": "decrease",
+      "classification": "data"
+    },
+    {
+      "tilemap": "TM_Sae (1)",
+      "local_file_id": "1589997759",
+      "index": 111,
+      "coordinate_xyz": [
+        119,
+        -128,
+        0
+      ],
+      "field_path": "$/Tilemap/m_AnimatedTiles[111]/second/m_AnimationSpeed",
+      "before": "2.5000002",
+      "after": "2.5",
+      "float32_before": "0x40200001",
+      "float32_after": "0x40200000",
+      "direction": "decrease",
+      "classification": "data"
+    },
+    {
+      "tilemap": "TM_Sae (1)",
+      "local_file_id": "1589997759",
+      "index": 124,
+      "coordinate_xyz": [
+        126,
+        -125,
+        0
+      ],
+      "field_path": "$/Tilemap/m_AnimatedTiles[124]/second/m_AnimationSpeed",
+      "before": "2.5",
+      "after": "2.5000002",
+      "float32_before": "0x40200000",
+      "float32_after": "0x40200001",
+      "direction": "increase",
+      "classification": "data"
+    },
+    {
+      "tilemap": "TM_Sae (1)",
+      "local_file_id": "1589997759",
+      "index": 138,
+      "coordinate_xyz": [
+        11,
+        -120,
+        0
+      ],
+      "field_path": "$/Tilemap/m_AnimatedTiles[138]/second/m_AnimationSpeed",
+      "before": "2.5000002",
+      "after": "2.5",
+      "float32_before": "0x40200001",
+      "float32_after": "0x40200000",
+      "direction": "decrease",
+      "classification": "data"
+    },
+    {
+      "tilemap": "TM_Sae (1)",
+      "local_file_id": "1589997759",
+      "index": 153,
+      "coordinate_xyz": [
+        134,
+        -115,
+        0
+      ],
+      "field_path": "$/Tilemap/m_AnimatedTiles[153]/second/m_AnimationSpeed",
+      "before": "2.5000002",
+      "after": "2.5",
+      "float32_before": "0x40200001",
+      "float32_after": "0x40200000",
+      "direction": "decrease",
+      "classification": "data"
+    },
+    {
+      "tilemap": "TM_Sae (1)",
+      "local_file_id": "1589997759",
+      "index": 210,
+      "coordinate_xyz": [
+        145,
+        -93,
+        0
+      ],
+      "field_path": "$/Tilemap/m_AnimatedTiles[210]/second/m_AnimationSpeed",
+      "before": "2.5000002",
+      "after": "2.5",
+      "float32_before": "0x40200001",
+      "float32_after": "0x40200000",
+      "direction": "decrease",
+      "classification": "data"
+    },
+    {
+      "tilemap": "TM_Sae (1)",
+      "local_file_id": "1589997759",
+      "index": 236,
+      "coordinate_xyz": [
+        28,
+        -89,
+        0
+      ],
+      "field_path": "$/Tilemap/m_AnimatedTiles[236]/second/m_AnimationSpeed",
+      "before": "2.5",
+      "after": "2.5000002",
+      "float32_before": "0x40200000",
+      "float32_after": "0x40200001",
+      "direction": "increase",
+      "classification": "data"
+    },
+    {
+      "tilemap": "TM_Sae (1)",
+      "local_file_id": "1589997759",
+      "index": 248,
+      "coordinate_xyz": [
+        84,
+        -89,
+        0
+      ],
+      "field_path": "$/Tilemap/m_AnimatedTiles[248]/second/m_AnimationSpeed",
+      "before": "2.5",
+      "after": "2.5000002",
+      "float32_before": "0x40200000",
+      "float32_after": "0x40200001",
+      "direction": "increase",
+      "classification": "data"
+    },
+    {
+      "tilemap": "TM_Sae (1)",
+      "local_file_id": "1589997759",
+      "index": 268,
+      "coordinate_xyz": [
+        67,
+        -88,
+        0
+      ],
+      "field_path": "$/Tilemap/m_AnimatedTiles[268]/second/m_AnimationSpeed",
+      "before": "2.5000002",
+      "after": "2.5",
+      "float32_before": "0x40200001",
+      "float32_after": "0x40200000",
+      "direction": "decrease",
+      "classification": "data"
+    },
+    {
+      "tilemap": "TM_Sae (1)",
+      "local_file_id": "1589997759",
+      "index": 309,
+      "coordinate_xyz": [
+        89,
+        -85,
+        0
+      ],
+      "field_path": "$/Tilemap/m_AnimatedTiles[309]/second/m_AnimationSpeed",
+      "before": "2.5",
+      "after": "2.5000002",
+      "float32_before": "0x40200000",
+      "float32_after": "0x40200001",
+      "direction": "increase",
+      "classification": "data"
+    },
+    {
+      "tilemap": "TM_Sae (1)",
+      "local_file_id": "1589997759",
+      "index": 311,
+      "coordinate_xyz": [
+        145,
+        -85,
+        0
+      ],
+      "field_path": "$/Tilemap/m_AnimatedTiles[311]/second/m_AnimationSpeed",
+      "before": "2.5000002",
+      "after": "2.5",
+      "float32_before": "0x40200001",
+      "float32_after": "0x40200000",
+      "direction": "decrease",
+      "classification": "data"
+    },
+    {
+      "tilemap": "TM_Sae (1)",
+      "local_file_id": "1589997759",
+      "index": 342,
+      "coordinate_xyz": [
+        90,
+        -70,
+        0
+      ],
+      "field_path": "$/Tilemap/m_AnimatedTiles[342]/second/m_AnimationSpeed",
+      "before": "2.5",
+      "after": "2.5000002",
+      "float32_before": "0x40200000",
+      "float32_after": "0x40200001",
+      "direction": "increase",
+      "classification": "data"
+    },
+    {
+      "tilemap": "TM_Sae (1)",
+      "local_file_id": "1589997759",
+      "index": 367,
+      "coordinate_xyz": [
+        145,
+        -60,
+        0
+      ],
+      "field_path": "$/Tilemap/m_AnimatedTiles[367]/second/m_AnimationSpeed",
+      "before": "2.5000002",
+      "after": "2.5",
+      "float32_before": "0x40200001",
+      "float32_after": "0x40200000",
+      "direction": "decrease",
+      "classification": "data"
+    },
+    {
+      "tilemap": "TM_Sae (1)",
+      "local_file_id": "1589997759",
+      "index": 394,
+      "coordinate_xyz": [
+        91,
+        -47,
+        0
+      ],
+      "field_path": "$/Tilemap/m_AnimatedTiles[394]/second/m_AnimationSpeed",
+      "before": "2.5000002",
+      "after": "2.5",
+      "float32_before": "0x40200001",
+      "float32_after": "0x40200000",
+      "direction": "decrease",
+      "classification": "data"
+    },
+    {
+      "tilemap": "TM_Sae (1)",
+      "local_file_id": "1589997759",
+      "index": 406,
+      "coordinate_xyz": [
+        143,
+        -42,
+        0
+      ],
+      "field_path": "$/Tilemap/m_AnimatedTiles[406]/second/m_AnimationSpeed",
+      "before": "2.5",
+      "after": "2.5000002",
+      "float32_before": "0x40200000",
+      "float32_after": "0x40200001",
+      "direction": "increase",
+      "classification": "data"
+    },
+    {
+      "tilemap": "TM_Sae (1)",
+      "local_file_id": "1589997759",
+      "index": 413,
+      "coordinate_xyz": [
+        143,
+        -39,
+        0
+      ],
+      "field_path": "$/Tilemap/m_AnimatedTiles[413]/second/m_AnimationSpeed",
+      "before": "2.5",
+      "after": "2.5000002",
+      "float32_before": "0x40200000",
+      "float32_after": "0x40200001",
+      "direction": "increase",
+      "classification": "data"
+    },
+    {
+      "tilemap": "TM_Sae (1)",
+      "local_file_id": "1589997759",
+      "index": 460,
+      "coordinate_xyz": [
+        141,
+        -17,
+        0
+      ],
+      "field_path": "$/Tilemap/m_AnimatedTiles[460]/second/m_AnimationSpeed",
+      "before": "2.5",
+      "after": "2.5000002",
+      "float32_before": "0x40200000",
+      "float32_after": "0x40200001",
+      "direction": "increase",
+      "classification": "data"
+    },
+    {
+      "tilemap": "TM_Sae (1)",
+      "local_file_id": "1589997759",
+      "index": 461,
+      "coordinate_xyz": [
+        91,
+        -16,
+        0
+      ],
+      "field_path": "$/Tilemap/m_AnimatedTiles[461]/second/m_AnimationSpeed",
+      "before": "2.5",
+      "after": "2.5000002",
+      "float32_before": "0x40200000",
+      "float32_after": "0x40200001",
+      "direction": "increase",
+      "classification": "data"
+    },
+    {
+      "tilemap": "TM_Sae (1)",
+      "local_file_id": "1589997759",
+      "index": 468,
+      "coordinate_xyz": [
+        141,
+        -13,
+        0
+      ],
+      "field_path": "$/Tilemap/m_AnimatedTiles[468]/second/m_AnimationSpeed",
+      "before": "2.5000002",
+      "after": "2.5",
+      "float32_before": "0x40200001",
+      "float32_after": "0x40200000",
+      "direction": "decrease",
+      "classification": "data"
+    },
+    {
+      "tilemap": "TM_Sae (1)",
+      "local_file_id": "1589997759",
+      "index": 492,
+      "coordinate_xyz": [
+        139,
+        -3,
+        0
+      ],
+      "field_path": "$/Tilemap/m_AnimatedTiles[492]/second/m_AnimationSpeed",
+      "before": "2.5000002",
+      "after": "2.5",
+      "float32_before": "0x40200001",
+      "float32_after": "0x40200000",
+      "direction": "decrease",
+      "classification": "data"
+    },
+    {
+      "tilemap": "TM_Sae (1)",
+      "local_file_id": "1589997759",
+      "index": 496,
+      "coordinate_xyz": [
+        139,
+        -2,
+        0
+      ],
+      "field_path": "$/Tilemap/m_AnimatedTiles[496]/second/m_AnimationSpeed",
+      "before": "2.5",
+      "after": "2.5000002",
+      "float32_before": "0x40200000",
+      "float32_after": "0x40200001",
+      "direction": "increase",
+      "classification": "data"
+    },
+    {
+      "tilemap": "TM_Sae (1)",
+      "local_file_id": "1589997759",
+      "index": 509,
+      "coordinate_xyz": [
+        91,
+        3,
+        0
+      ],
+      "field_path": "$/Tilemap/m_AnimatedTiles[509]/second/m_AnimationSpeed",
+      "before": "2.5000002",
+      "after": "2.5",
+      "float32_before": "0x40200001",
+      "float32_after": "0x40200000",
+      "direction": "decrease",
+      "classification": "data"
+    },
+    {
+      "tilemap": "TM_Sae (1)",
+      "local_file_id": "1589997759",
+      "index": 522,
+      "coordinate_xyz": [
+        89,
+        7,
+        0
+      ],
+      "field_path": "$/Tilemap/m_AnimatedTiles[522]/second/m_AnimationSpeed",
+      "before": "2.5000002",
+      "after": "2.5",
+      "float32_before": "0x40200001",
+      "float32_after": "0x40200000",
+      "direction": "decrease",
+      "classification": "data"
+    },
+    {
+      "tilemap": "TM_Sae (1)",
+      "local_file_id": "1589997759",
+      "index": 524,
+      "coordinate_xyz": [
+        132,
+        7,
+        0
+      ],
+      "field_path": "$/Tilemap/m_AnimatedTiles[524]/second/m_AnimationSpeed",
+      "before": "2.5000002",
+      "after": "2.5",
+      "float32_before": "0x40200001",
+      "float32_after": "0x40200000",
+      "direction": "decrease",
+      "classification": "data"
+    },
+    {
+      "tilemap": "TM_Sae",
+      "local_file_id": "2136305587",
+      "index": 43,
+      "coordinate_xyz": [
+        57,
+        -130,
+        0
+      ],
+      "field_path": "$/Tilemap/m_AnimatedTiles[43]/second/m_AnimationSpeed",
+      "before": "2.5",
+      "after": "2.5000002",
+      "float32_before": "0x40200000",
+      "float32_after": "0x40200001",
+      "direction": "increase",
+      "classification": "data"
+    },
+    {
+      "tilemap": "TM_Sae",
+      "local_file_id": "2136305587",
+      "index": 67,
+      "coordinate_xyz": [
+        78,
+        -129,
+        0
+      ],
+      "field_path": "$/Tilemap/m_AnimatedTiles[67]/second/m_AnimationSpeed",
+      "before": "2.5000002",
+      "after": "2.5",
+      "float32_before": "0x40200001",
+      "float32_after": "0x40200000",
+      "direction": "decrease",
+      "classification": "data"
+    },
+    {
+      "tilemap": "TM_Sae",
+      "local_file_id": "2136305587",
+      "index": 85,
+      "coordinate_xyz": [
+        96,
+        -129,
+        0
+      ],
+      "field_path": "$/Tilemap/m_AnimatedTiles[85]/second/m_AnimationSpeed",
+      "before": "2.5000002",
+      "after": "2.5",
+      "float32_before": "0x40200001",
+      "float32_after": "0x40200000",
+      "direction": "decrease",
+      "classification": "data"
+    },
+    {
+      "tilemap": "TM_Sae",
+      "local_file_id": "2136305587",
+      "index": 111,
+      "coordinate_xyz": [
+        119,
+        -128,
+        0
+      ],
+      "field_path": "$/Tilemap/m_AnimatedTiles[111]/second/m_AnimationSpeed",
+      "before": "2.5000002",
+      "after": "2.5",
+      "float32_before": "0x40200001",
+      "float32_after": "0x40200000",
+      "direction": "decrease",
+      "classification": "data"
+    },
+    {
+      "tilemap": "TM_Sae",
+      "local_file_id": "2136305587",
+      "index": 113,
+      "coordinate_xyz": [
+        119,
+        -127,
+        0
+      ],
+      "field_path": "$/Tilemap/m_AnimatedTiles[113]/second/m_AnimationSpeed",
+      "before": "2.5",
+      "after": "2.5000002",
+      "float32_before": "0x40200000",
+      "float32_after": "0x40200001",
+      "direction": "increase",
+      "classification": "data"
+    },
+    {
+      "tilemap": "TM_Sae",
+      "local_file_id": "2136305587",
+      "index": 167,
+      "coordinate_xyz": [
+        138,
+        -110,
+        0
+      ],
+      "field_path": "$/Tilemap/m_AnimatedTiles[167]/second/m_AnimationSpeed",
+      "before": "2.5000002",
+      "after": "2.5",
+      "float32_before": "0x40200001",
+      "float32_after": "0x40200000",
+      "direction": "decrease",
+      "classification": "data"
+    },
+    {
+      "tilemap": "TM_Sae",
+      "local_file_id": "2136305587",
+      "index": 179,
+      "coordinate_xyz": [
+        11,
+        -105,
+        0
+      ],
+      "field_path": "$/Tilemap/m_AnimatedTiles[179]/second/m_AnimationSpeed",
+      "before": "2.5000002",
+      "after": "2.5",
+      "float32_before": "0x40200001",
+      "float32_after": "0x40200000",
+      "direction": "decrease",
+      "classification": "data"
+    },
+    {
+      "tilemap": "TM_Sae",
+      "local_file_id": "2136305587",
+      "index": 182,
+      "coordinate_xyz": [
+        11,
+        -104,
+        0
+      ],
+      "field_path": "$/Tilemap/m_AnimatedTiles[182]/second/m_AnimationSpeed",
+      "before": "2.5000002",
+      "after": "2.5",
+      "float32_before": "0x40200001",
+      "float32_after": "0x40200000",
+      "direction": "decrease",
+      "classification": "data"
+    },
+    {
+      "tilemap": "TM_Sae",
+      "local_file_id": "2136305587",
+      "index": 184,
+      "coordinate_xyz": [
+        143,
+        -104,
+        0
+      ],
+      "field_path": "$/Tilemap/m_AnimatedTiles[184]/second/m_AnimationSpeed",
+      "before": "2.5000002",
+      "after": "2.5",
+      "float32_before": "0x40200001",
+      "float32_after": "0x40200000",
+      "direction": "decrease",
+      "classification": "data"
+    },
+    {
+      "tilemap": "TM_Sae",
+      "local_file_id": "2136305587",
+      "index": 189,
+      "coordinate_xyz": [
+        144,
+        -102,
+        0
+      ],
+      "field_path": "$/Tilemap/m_AnimatedTiles[189]/second/m_AnimationSpeed",
+      "before": "2.5000002",
+      "after": "2.5",
+      "float32_before": "0x40200001",
+      "float32_after": "0x40200000",
+      "direction": "decrease",
+      "classification": "data"
+    },
+    {
+      "tilemap": "TM_Sae",
+      "local_file_id": "2136305587",
+      "index": 203,
+      "coordinate_xyz": [
+        145,
+        -96,
+        0
+      ],
+      "field_path": "$/Tilemap/m_AnimatedTiles[203]/second/m_AnimationSpeed",
+      "before": "2.5000002",
+      "after": "2.5",
+      "float32_before": "0x40200001",
+      "float32_after": "0x40200000",
+      "direction": "decrease",
+      "classification": "data"
+    },
+    {
+      "tilemap": "TM_Sae",
+      "local_file_id": "2136305587",
+      "index": 227,
+      "coordinate_xyz": [
+        17,
+        -89,
+        0
+      ],
+      "field_path": "$/Tilemap/m_AnimatedTiles[227]/second/m_AnimationSpeed",
+      "before": "2.5000002",
+      "after": "2.5",
+      "float32_before": "0x40200001",
+      "float32_after": "0x40200000",
+      "direction": "decrease",
+      "classification": "data"
+    },
+    {
+      "tilemap": "TM_Sae",
+      "local_file_id": "2136305587",
+      "index": 272,
+      "coordinate_xyz": [
+        71,
+        -88,
+        0
+      ],
+      "field_path": "$/Tilemap/m_AnimatedTiles[272]/second/m_AnimationSpeed",
+      "before": "2.5",
+      "after": "2.5000002",
+      "float32_before": "0x40200000",
+      "float32_after": "0x40200001",
+      "direction": "increase",
+      "classification": "data"
+    },
+    {
+      "tilemap": "TM_Sae",
+      "local_file_id": "2136305587",
+      "index": 339,
+      "coordinate_xyz": [
+        145,
+        -72,
+        0
+      ],
+      "field_path": "$/Tilemap/m_AnimatedTiles[339]/second/m_AnimationSpeed",
+      "before": "2.5000002",
+      "after": "2.5",
+      "float32_before": "0x40200001",
+      "float32_after": "0x40200000",
+      "direction": "decrease",
+      "classification": "data"
+    },
+    {
+      "tilemap": "TM_Sae",
+      "local_file_id": "2136305587",
+      "index": 376,
+      "coordinate_xyz": [
+        144,
+        -56,
+        0
+      ],
+      "field_path": "$/Tilemap/m_AnimatedTiles[376]/second/m_AnimationSpeed",
+      "before": "2.5",
+      "after": "2.5000002",
+      "float32_before": "0x40200000",
+      "float32_after": "0x40200001",
+      "direction": "increase",
+      "classification": "data"
+    },
+    {
+      "tilemap": "TM_Sae",
+      "local_file_id": "2136305587",
+      "index": 481,
+      "coordinate_xyz": [
+        90,
+        -7,
+        0
+      ],
+      "field_path": "$/Tilemap/m_AnimatedTiles[481]/second/m_AnimationSpeed",
+      "before": "2.5000002",
+      "after": "2.5",
+      "float32_before": "0x40200001",
+      "float32_after": "0x40200000",
+      "direction": "decrease",
+      "classification": "data"
+    },
+    {
+      "tilemap": "TM_Sae",
+      "local_file_id": "2136305587",
+      "index": 518,
+      "coordinate_xyz": [
+        134,
+        5,
+        0
+      ],
+      "field_path": "$/Tilemap/m_AnimatedTiles[518]/second/m_AnimationSpeed",
+      "before": "2.5000002",
+      "after": "2.5",
+      "float32_before": "0x40200001",
+      "float32_after": "0x40200000",
+      "direction": "decrease",
+      "classification": "data"
+    },
+    {
+      "tilemap": "TM_Sae",
+      "local_file_id": "2136305587",
+      "index": 526,
+      "coordinate_xyz": [
+        130,
+        8,
+        0
+      ],
+      "field_path": "$/Tilemap/m_AnimatedTiles[526]/second/m_AnimationSpeed",
+      "before": "2.5000002",
+      "after": "2.5",
+      "float32_before": "0x40200001",
+      "float32_after": "0x40200000",
+      "direction": "decrease",
+      "classification": "data"
+    },
+    {
+      "tilemap": "TM_Sae",
+      "local_file_id": "2136305587",
+      "index": 532,
+      "coordinate_xyz": [
+        130,
+        10,
+        0
+      ],
+      "field_path": "$/Tilemap/m_AnimatedTiles[532]/second/m_AnimationSpeed",
+      "before": "2.5000002",
+      "after": "2.5",
+      "float32_before": "0x40200001",
+      "float32_after": "0x40200000",
+      "direction": "decrease",
+      "classification": "data"
+    },
+    {
+      "tilemap": "TM_Sae",
+      "local_file_id": "2136305587",
+      "index": 550,
+      "coordinate_xyz": [
+        95,
+        13,
+        0
+      ],
+      "field_path": "$/Tilemap/m_AnimatedTiles[550]/second/m_AnimationSpeed",
+      "before": "2.5000002",
+      "after": "2.5",
+      "float32_before": "0x40200001",
+      "float32_after": "0x40200000",
+      "direction": "decrease",
+      "classification": "data"
+    },
+    {
+      "tilemap": "TM_Sae",
+      "local_file_id": "2136305587",
+      "index": 574,
+      "coordinate_xyz": [
+        119,
+        13,
+        0
+      ],
+      "field_path": "$/Tilemap/m_AnimatedTiles[574]/second/m_AnimationSpeed",
+      "before": "2.5",
+      "after": "2.5000002",
+      "float32_before": "0x40200000",
+      "float32_after": "0x40200001",
+      "direction": "increase",
+      "classification": "data"
+    }
+  ],
+  "water_manager_representation_differences": [
+    {
+      "game_object": "Water_Grid/WaterManager",
+      "local_file_id": "415143967",
+      "field_path": "$/MonoBehaviour/useSeaCoast",
+      "before": "(implicit 0)",
+      "after": "0",
+      "classification": "representation"
+    },
+    {
+      "game_object": "Water_Grid/WaterManager",
+      "local_file_id": "415143967",
+      "field_path": "$/MonoBehaviour/seaCoastCorner",
+      "before": "(implicit {x: 0, y: 0})",
+      "after": "{x: 0, y: 0}",
+      "classification": "representation"
+    }
+  ],
+  "source_evidence_sha256": {
+    "water-stage1-diagnostics/scene-control-20261215T083936Z_c1d3269dbc7c4a64abff74c1a85afa55/00-official.unity": "f7ede469f3ac72291c4e2fdaa64639f291ebcbf47deddd945dc3e1b25fa8e670",
+    "water-stage1-diagnostics/scene-control-20261215T083936Z_c1d3269dbc7c4a64abff74c1a85afa55/01-copy-before-open.unity": "f7ede469f3ac72291c4e2fdaa64639f291ebcbf47deddd945dc3e1b25fa8e670",
+    "water-stage1-diagnostics/scene-control-20261215T083936Z_c1d3269dbc7c4a64abff74c1a85afa55/02-copy-after-unity-save.unity": "febe9e859d46cb3bee29a71299fa43873b9c5a24e6b6f0b586de4a9862b40544",
+    "water-stage1-diagnostics/scene-control-20261215T083936Z_c1d3269dbc7c4a64abff74c1a85afa55/verification-before-open-bom.json": "dfe0883f18bfac6bed4426c93a7f20239d7950a2d4edba6adccfecfcd47a22fc",
+    "water-stage1-diagnostics/animated-tiles-audit-20261215T085720Z-1f851e3d26ad4986aa3f63953965d1b2/animation-speed-by-coordinate.csv": "09d7994169bfcf2f45a35aa3c8d68a362f92c3bdb76a2777a82aa61e88ea3399",
+    "water-stage1-diagnostics/animated-tiles-audit-20261215T085720Z-1f851e3d26ad4986aa3f63953965d1b2/yaml-tree-audit.json": "9bfb949759e208f80339f4524e022317b14cacbd9b0aa6b6ce19a994628c5c35",
+    "water-stage1-diagnostics/animated-tiles-comparator-20261215T090141Z-931288567bb1461392819d9513f43c14/evidence-comparison.json": "4b08f327be91818839f4f12cdef451633c9c1d15d9db36b2acab01c1617adf9e",
+    "water-stage1-diagnostics/animated-tiles-comparator-20261215T090141Z-931288567bb1461392819d9513f43c14/comparator.stdout.bin": "11bf8c32d3e3864f6b544dddad4e1f9d95e07a3f0f1dc7e5710e14b23f47a0df",
+    "water-stage1-diagnostics/animated-tiles-comparator-20261215T090141Z-931288567bb1461392819d9513f43c14/comparator.stderr.bin": "f1945cd6c19e56b3c1c78943ef5ec18116907a4ca1efc40a57d48ab1db7adfc5",
+    "water-stage1-diagnostics/animated-tiles-comparator-20261215T090141Z-931288567bb1461392819d9513f43c14/unity-test-results.csv": "fe9e2fd46fc50a13375e40517e447180c8f9c0bad588c961e3b8ba7b974d3202",
+    "Assets/Editor/CrimsonTideSeaDepthStageOne.cs": "6f947f9a9eda4081e46537838a0beff463ab27e6878683bcee3494a713842cb3"
+  },
+  "protected_sha256_before": {
+    "Assets/Scenes/Map.unity": "f7ede469f3ac72291c4e2fdaa64639f291ebcbf47deddd945dc3e1b25fa8e670",
+    "Assets/Scenes/Map.unity.meta": "204f446bc13539151c15af875550a7fa6f791662e967572a1b4b06fd0005dad1",
+    "Assets/Scripts/WaterHeightmapGenerator.cs": "1068fdbd614abaa4086eb1c9b6df195b84c9b35ce2584cc2a8fff0f4d6411212",
+    "Assets/Sprites/Water/WaterMaterialNew.mat": "bb40f86e78de27f4c2c7aa075f7ea437888dfd4b116c0e17bd4b81267aea6b0d",
+    "Assets/Sprites/Water/WaterMaterialNew.mat.meta": "f90845a161637f8872eedf5c046582e691f545d34f261746657f214b24945243",
+    "Assets/Sprites/Water/GeneratedHeightMap.png": "9abc8131dd8f3a9c920be4aa68e22c0fadeac6e24bd48fea57d9dc5cb830c503",
+    "Assets/Sprites/Water/GeneratedHeightMap.png.meta": "67f819a63dbf4aeac161c8b5edbf716a7f1380e6fea3eea96f15b33a74f87e85",
+    "Assets/Sprites/Water/WaterShader.shadergraph": "f9a49cb130b2b4383eacba1f2437712f56a53067241747ad9970c3debed9d0f9",
+    "Assets/Sprites/Water/WaterShader.shadergraph.meta": "c65cc88a828e781172047e080afcb6703035c5ab41f5b4d6f4b0f66df51eb348",
+    "Assets/Sprites/Water/FoamSubGraph.shadersubgraph": "20374465945810755e78a81c54c6030538774a7fe54d708d2737b855fde9b311",
+    "Assets/Sprites/Water/FoamSubGraph.shadersubgraph.meta": "0c9afd13e7d5177565db8b566a4520b1797a360232dcf15ae5c10066851b6879",
+    "Assets/Sprites/Water/CausticSubGraph.shadersubgraph": "1657c5a2e15bf7804fa6dde6813cd81e1121e36d879b995992d39e15dbcaa3dd",
+    "Assets/Sprites/Water/CausticSubGraph.shadersubgraph.meta": "f8a0a2e7615987cbcc7ad6593808fc4c70d9b2da2435dff390934e607a65665d",
+    "Assets/Sprites/Water/SpecularSubGraph.shadersubgraph": "8809ff7af0008c728f96c1b1e3ba1c612ea676a8bf0416078138285ec5cde8f4",
+    "Assets/Sprites/Water/SpecularSubGraph.shadersubgraph.meta": "a4431a85e30d8649a08c126dca6edcc0d4ba9fc1c29f8fd23d62ed261291884c",
+    "Assets/Sand Fade/SG_SandFade.shadergraph": "0607e4400280d4d43948c51f635f55f305a76a5c4d1268863e342c5f77fa7ae4",
+    "Assets/Sand Fade/SG_SandFade.shadergraph.meta": "31ef11e05433c8f2bab9ae0b801a325449654000ec8d5fd629e12123c79ab47b",
+    "Assets/Sprites/Water/FoamMaterial.mat": "d02521ada5cb189d6f34ab574d1391cbe2c460854e4f604def9277efd32c247d",
+    "Assets/Sprites/Water/FoamMaterial.mat.meta": "78adce287eeeafad3528447fe0a2505bd34824959abcd3044837ff37bc591d54",
+    "Assets/Scripts/WaterHeightmapGenerator.cs.meta": "9e7ec73a400a7384361927d00b334af6e5014312277e5dcdacd9df3a8d2d1343",
+    "backup-water-stage1-20261215T075419Z-209be078d2b24c3c9ac0ab83495216d3/Assets/Scenes/Map.unity": "f7ede469f3ac72291c4e2fdaa64639f291ebcbf47deddd945dc3e1b25fa8e670"
+  },
+  "protected_sha256_after": {
+    "Assets/Scenes/Map.unity": "f7ede469f3ac72291c4e2fdaa64639f291ebcbf47deddd945dc3e1b25fa8e670",
+    "Assets/Scenes/Map.unity.meta": "204f446bc13539151c15af875550a7fa6f791662e967572a1b4b06fd0005dad1",
+    "Assets/Scripts/WaterHeightmapGenerator.cs": "1068fdbd614abaa4086eb1c9b6df195b84c9b35ce2584cc2a8fff0f4d6411212",
+    "Assets/Sprites/Water/WaterMaterialNew.mat": "bb40f86e78de27f4c2c7aa075f7ea437888dfd4b116c0e17bd4b81267aea6b0d",
+    "Assets/Sprites/Water/WaterMaterialNew.mat.meta": "f90845a161637f8872eedf5c046582e691f545d34f261746657f214b24945243",
+    "Assets/Sprites/Water/GeneratedHeightMap.png": "9abc8131dd8f3a9c920be4aa68e22c0fadeac6e24bd48fea57d9dc5cb830c503",
+    "Assets/Sprites/Water/GeneratedHeightMap.png.meta": "67f819a63dbf4aeac161c8b5edbf716a7f1380e6fea3eea96f15b33a74f87e85",
+    "Assets/Sprites/Water/WaterShader.shadergraph": "f9a49cb130b2b4383eacba1f2437712f56a53067241747ad9970c3debed9d0f9",
+    "Assets/Sprites/Water/WaterShader.shadergraph.meta": "c65cc88a828e781172047e080afcb6703035c5ab41f5b4d6f4b0f66df51eb348",
+    "Assets/Sprites/Water/FoamSubGraph.shadersubgraph": "20374465945810755e78a81c54c6030538774a7fe54d708d2737b855fde9b311",
+    "Assets/Sprites/Water/FoamSubGraph.shadersubgraph.meta": "0c9afd13e7d5177565db8b566a4520b1797a360232dcf15ae5c10066851b6879",
+    "Assets/Sprites/Water/CausticSubGraph.shadersubgraph": "1657c5a2e15bf7804fa6dde6813cd81e1121e36d879b995992d39e15dbcaa3dd",
+    "Assets/Sprites/Water/CausticSubGraph.shadersubgraph.meta": "f8a0a2e7615987cbcc7ad6593808fc4c70d9b2da2435dff390934e607a65665d",
+    "Assets/Sprites/Water/SpecularSubGraph.shadersubgraph": "8809ff7af0008c728f96c1b1e3ba1c612ea676a8bf0416078138285ec5cde8f4",
+    "Assets/Sprites/Water/SpecularSubGraph.shadersubgraph.meta": "a4431a85e30d8649a08c126dca6edcc0d4ba9fc1c29f8fd23d62ed261291884c",
+    "Assets/Sand Fade/SG_SandFade.shadergraph": "0607e4400280d4d43948c51f635f55f305a76a5c4d1268863e342c5f77fa7ae4",
+    "Assets/Sand Fade/SG_SandFade.shadergraph.meta": "31ef11e05433c8f2bab9ae0b801a325449654000ec8d5fd629e12123c79ab47b",
+    "Assets/Sprites/Water/FoamMaterial.mat": "d02521ada5cb189d6f34ab574d1391cbe2c460854e4f604def9277efd32c247d",
+    "Assets/Sprites/Water/FoamMaterial.mat.meta": "78adce287eeeafad3528447fe0a2505bd34824959abcd3044837ff37bc591d54",
+    "Assets/Scripts/WaterHeightmapGenerator.cs.meta": "9e7ec73a400a7384361927d00b334af6e5014312277e5dcdacd9df3a8d2d1343",
+    "backup-water-stage1-20261215T075419Z-209be078d2b24c3c9ac0ab83495216d3/Assets/Scenes/Map.unity": "f7ede469f3ac72291c4e2fdaa64639f291ebcbf47deddd945dc3e1b25fa8e670"
+  },
+  "editor_script_sha256": "6f947f9a9eda4081e46537838a0beff463ab27e6878683bcee3494a713842cb3"
+}

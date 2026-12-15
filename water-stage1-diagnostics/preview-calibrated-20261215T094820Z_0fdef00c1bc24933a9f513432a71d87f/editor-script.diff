@@ -1,0 +1,200 @@
+--- before
++++ after
+@@ -18,8 +18,8 @@
+     private const string MenuPath = "Tools/Water/Bake Sea Depth Preview";
+     private const string OfficialScene = "Assets/Scenes/Map.unity";
+     private const string BackupScene = "backup-water-stage1-20261215T075419Z-209be078d2b24c3c9ac0ab83495216d3/Assets/Scenes/Map.unity";
+-    private const string StageFolder = "Assets/Sprites/Water/__SeaDepthLive_20261215T093441Z_bfed3f7fe04a4f758a0e91722d78b63c";
+-    private const string Diagnostics = "water-stage1-diagnostics/preview-live-20261215T093441Z_bfed3f7fe04a4f758a0e91722d78b63c";
++    private const string StageFolder = "Assets/Sprites/Water/__SeaDepthCalibrated_20261215T094820Z_0fdef00c1bc24933a9f513432a71d87f";
++    private const string Diagnostics = "water-stage1-diagnostics/preview-calibrated-20261215T094820Z_0fdef00c1bc24933a9f513432a71d87f";
+     private const string BaselineScene = "water-stage1-diagnostics/scene-control-20261215T083936Z_c1d3269dbc7c4a64abff74c1a85afa55/02-copy-after-unity-save.unity";
+     private const string BaselineSceneSha256 = "febe9e859d46cb3bee29a71299fa43873b9c5a24e6b6f0b586de4a9862b40544";
+     private const string BaselineReport = "water-stage1-diagnostics/unity-save-baseline-20261215T091248Z-297fb6a0cf544f899af31a96b868cd7f/unity-save-baseline.json";
+@@ -487,7 +487,8 @@
+     private static void VerifyLoadedTilemaps(SceneReport report, string baselineYaml,
+         Dictionary<string, MemoryTilemap> snapshots)
+     {
+-        var seen = new HashSet<uint>();
++        var liveCalibration = new HashSet<uint>();
++        var references = new Dictionary<string, string>(StringComparer.Ordinal);
+         var result = new Checkpoint { name = "approved-source-to-opened-memory" };
+         report.comparisons.Add(result);
+         var docs = ReadDocuments(baselineYaml);
+@@ -504,17 +505,16 @@
+             Require(snap.name == docs.names[doc.owner] && snap.ownerId == doc.owner && !snap.prefabInstance,
+                 "Unexpected Tilemap owner or prefab state for " + owner);
+             ValidateAndRemoveSceneEnvelope(disk, snap.ownerId, snap.tilemapHideFlags);
+-            // Check counts and calibrate the live reader against both exact Float32 values.
++            VerifyObjectArraySchema(live, "m_TileAssetArray", typeof(TileBase), references);
++            VerifyObjectArraySchema(live, "m_TileSpriteArray", typeof(Sprite), references);
++            // Calibrate the actual captured JSON reader against independent known Float32 encodings.
+             var a = ReadCellSequence(disk, "m_AnimatedTiles");
+             var b = ReadCellSequence(live, "m_AnimatedTiles");
+             Require(a.Count == b.Count, "Animated cell count changed for " + owner);
+             for (int i = 0; i < a.Count; i++)
+             {
+                 Require(ReadMemoryCell(a[i]) == ReadMemoryCell(b[i]), "Animated cell coordinate or order changed for " + owner);
+-                uint before = ReadSpeedBits(Get(Map(Get(Map(a[i]), "second")), "m_AnimationSpeed"));
+-                uint after = ReadSpeedBits(Get(Map(Get(Map(b[i]), "second")), "m_AnimationSpeed"));
+-                if (before == after)
+-                    seen.Add(before);
++                ObserveKnownLiveSpeed(Get(Map(Get(Map(b[i]), "second")), "m_AnimationSpeed"), liveCalibration);
+             }
+             CompareSnapshotFields(result, doc, owner, "$/Tilemap", disk, live);
+ 
+@@ -533,14 +533,92 @@
+                 ReadWrappedMemoryObject(snap.transform, "Transform"));
+         }
+ 
+-        bool calibrated = seen.Contains(0x40200000) && seen.Contains(0x40200001);
+-        SaveEvidence("live-float32-calibration.txt", "Exact in-memory matches for the approved bit examples: " +
+-            $"0x40200000={seen.Contains(0x40200000)}, 0x40200001={seen.Contains(0x40200001)}.\n");
+-        bool eligible = result.differences.All(diff => diff.classification == "preview-opening-speed");
+-        result.result = result.differences.Count == 0 ? "strict pass" :
+-            eligible ? "strict fail; eligible for unsaved-preview memory checkpoint" : "strict fail; blocked";
+-        Require(calibrated, "The in-memory reader did not demonstrate both exact Float32 sample values on live tiles.");
+-        Require(eligible, "Opening the preview changed data outside the approved Float32 pair.");
++        bool calibrated = liveCalibration.Contains(0x40200000) && liveCalibration.Contains(0x40200001);
++        SaveEvidence("live-float32-calibration.txt", "Exact Float32 encodings proved on captured JSON: " +
++            $"0x40200000={liveCalibration.Contains(0x40200000)}, 0x40200001={liveCalibration.Contains(0x40200001)}.\n");
++        SaveEvidence("live-object-reference-schema.txt", string.Join("\n", references.Select(pair => pair.Key + " " + pair.Value)) + "\n");
++        bool eligible = result.differences.All(diff => diff.classification == "preview-opening-speed" ||
++                                                        diff.classification == "preview-null-reference-representation");
++        bool speedChanged = result.differences.Any(diff => diff.classification == "preview-opening-speed");
++        result.result = !eligible ? "strict fail; blocked" :
++            speedChanged ? "strict fail; eligible for unsaved-preview memory checkpoint" :
++            result.differences.Count > 0 ? "equivalent reference representations" : "strict pass";
++        Require(calibrated, "The captured JSON did not demonstrate both exact Float32 sample values.");
++        Require(references.ContainsKey("m_TileAssetArray") && references.ContainsKey("m_TileSpriteArray"),
++            "The TileBase or Sprite object-reference schema could not be proven.");
++        Require(eligible, "Opening the preview changed data outside the approved speed pair and null reference encoding.");
++    }
++
++    private static void ObserveKnownLiveSpeed(YamlNode token, HashSet<uint> observed)
++    {
++        // Calibration constants are independent of the source cell or its prior value.
++        string literal = Text(token);
++        uint expected;
++        switch (literal)
++        {
++            case "2.5":
++                expected = 0x40200000;
++                break;
++            case "2.5000002":
++            case "2.500000238418579":
++                expected = 0x40200001;
++                break;
++            default:
++                return;
++        }
++
++        Require(ReadSpeedBits(token) == expected, "The captured JSON Float32 calibration lost a bit.");
++        observed.Add(expected);
++    }
++
++    private static void VerifyObjectArraySchema(YamlMappingNode tilemap, string field, Type expectedType,
++        Dictionary<string, string> verified)
++    {
++        if (verified.ContainsKey(field))
++            return;
++
++        // Prove the native field represents this Unity Object type using an actual non-null PPtr in the capture.
++        foreach (YamlNode row in ReadCellSequence(tilemap, field))
++        {
++            if (!(Get(Map(row), "m_Data") is YamlMappingNode target) || target.Children.Count != 3)
++                continue;
++            string guid = Text(Get(target, "guid"));
++            if (!long.TryParse(Text(Get(target, "fileID")), out long fileId) || fileId == 0)
++                continue;
++            string path = AssetDatabase.GUIDToAssetPath(guid);
++            if (string.IsNullOrEmpty(path))
++                continue;
++
++            foreach (UnityEngine.Object asset in AssetDatabase.LoadAllAssetsAtPath(path))
++            {
++                if (asset != null && expectedType.IsInstanceOfType(asset) &&
++                    AssetDatabase.TryGetGUIDAndLocalFileIdentifier(asset, out string assetGuid, out long assetFileId) &&
++                    assetGuid == guid && assetFileId == fileId)
++                {
++                    verified.Add(field, $"{expectedType.FullName}: {guid}/{fileId} ({path})");
++                    return;
++                }
++            }
++        }
++    }
++
++    private static bool IsZeroObjectReference(YamlMappingNode map, string key)
++    {
++        if (!IsPlainNode(map) || map.Children.Count != 1)
++            return false;
++
++        var pair = map.Children.Single();
++        return pair.Key is YamlScalarNode scalar && IsPlainNode(scalar) && scalar.Value == key &&
++            (scalar.Style == ScalarStyle.Plain || scalar.Style == ScalarStyle.DoubleQuoted) &&
++            IsPlainScalar(pair.Value, "0");
++    }
++
++    private static bool IsPreviewNullReference(SceneDocument doc, string path,
++        YamlMappingNode disk, YamlMappingNode live)
++    {
++        return doc.classId == "1839735485" &&
++            Regex.IsMatch(path, @"^\$/Tilemap/(?:m_TileAssetArray|m_TileSpriteArray)\[[0-9]+\]/m_Data$") &&
++            IsZeroObjectReference(disk, "fileID") && IsZeroObjectReference(live, "instanceID");
+     }
+ 
+     private static YamlMappingNode ReadWrappedMemoryObject(string json, string type)
+@@ -603,6 +681,13 @@
+ 
+         if (disk is YamlMappingNode dm && live is YamlMappingNode lm)
+         {
++            if (IsPreviewNullReference(doc, path, dm, lm))
++            {
++                Add(result, doc, owner, diagnosticPath, "{fileID: 0}", "{instanceID: 0}",
++                    "preview-null-reference-representation");
++                return;
++            }
++
+             var d = SnapshotFields(dm);
+             var l = SnapshotFields(lm);
+             foreach (string key in d.Keys.Concat(l.Keys).Distinct(StringComparer.Ordinal))
+@@ -795,6 +880,39 @@
+                 ReadCellSequence(emptyYaml, "m_Tiles").Count == 0 && ReadCellSequence(emptyYaml, "m_AnimatedTiles").Count == 0,
+             "Simulation failed: known empty Tilemap container representations.");
+         report.simulations.Add("empty tile and animation maps match Unity empty arrays: PASS");
++
++        var observed = new HashSet<uint>();
++        ObserveKnownLiveSpeed(new YamlScalarNode("2.5"), observed);
++        ObserveKnownLiveSpeed(new YamlScalarNode("2.500000238418579"), observed);
++        Require(observed.SetEquals(new uint[] { 0x40200000, 0x40200001 }),
++            "Simulation failed: actual JSON renderings of both Float32 samples must calibrate independently.");
++        report.simulations.Add("live Float32 calibration does not require a source cell to keep its speed: PASS");
++
++        const string nullPath = "$/Tilemap/m_TileAssetArray[0]/m_Data";
++        YamlMappingNode absentDisk = ReadWrappedMemoryObject("{\"Tilemap\":{\"fileID\":0}}", "Tilemap");
++        YamlMappingNode absentLive = ReadWrappedMemoryObject("{\"Tilemap\":{\"instanceID\":0}}", "Tilemap");
++        var referenceResult = new Checkpoint();
++        CompareSnapshotFields(referenceResult, doc, "Test", nullPath, absentDisk, absentLive);
++        Require(referenceResult.differences.Count == 1 && referenceResult.differences[0].classification ==
++                "preview-null-reference-representation", "Simulation failed: known typed null reference encoding.");
++        report.simulations.Add("known TileBase null Object reference encoding: PASS");
++
++        Require(IsPreviewNullReference(doc, "$/Tilemap/m_TileSpriteArray[3]/m_Data", absentDisk, absentLive) &&
++                !IsPreviewNullReference(doc, "$/Tilemap/m_TileColorArray[3]/m_Data", absentDisk, absentLive) &&
++                !IsPreviewNullReference(new SceneDocument { classId = "114" }, nullPath, absentDisk, absentLive),
++            "Simulation failed: null reference path or Unity class scope.");
++        report.simulations.Add("null equivalence is limited to known TileBase and Sprite paths: PASS");
++
++        foreach (string nonNull in new[] { "{\"instanceID\":4}", "{\"instanceID\":\"0\"}", "{\"instanceID\":0,\"guid\":\"abc\"}" })
++        {
++            var other = ReadWrappedMemoryObject("{\"Tilemap\":" + nonNull + "}", "Tilemap");
++            Require(!IsPreviewNullReference(doc, nullPath, absentDisk, other),
++                "Simulation failed: invalid, non-null, or differently typed live reference was accepted.");
++        }
++        var differentDisk = ReadWrappedMemoryObject("{\"Tilemap\":{\"fileID\":560583496}}", "Tilemap");
++        Require(!IsPreviewNullReference(doc, nullPath, differentDisk, absentLive),
++            "Simulation failed: a non-null serialized reference was accepted.");
++        report.simulations.Add("nonzero and malformed Object references remain strict: PASS");
+     }
+ 
+     private static TilemapRenderer ValidateObjects(Scene scene, Material lakeMaterial,

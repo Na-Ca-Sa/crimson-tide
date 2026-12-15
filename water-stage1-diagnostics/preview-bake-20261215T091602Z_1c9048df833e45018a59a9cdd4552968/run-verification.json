@@ -1,0 +1,130 @@
+{
+  "result": "stopped at pre-bake-strict-comparison",
+  "failure": "System.InvalidOperationException: Scene comparison stopped at approved-baseline-to-pre-bake-memory\r\n  at CrimsonTideSeaDepthStageOne.CompareCheckpoint (CrimsonTideSeaDepthStageOne+SceneReport report, System.String label, System.String before, System.String after, System.Boolean baked, System.String seaGuid) [0x000c5] in D:\\Download\\crimson-tide\\Assets\\Editor\\CrimsonTideSeaDepthStageOne.cs:639 \r\n  at CrimsonTideSeaDepthStageOne.BakePreview () [0x004a3] in D:\\Download\\crimson-tide\\Assets\\Editor\\CrimsonTideSeaDepthStageOne.cs:160 ",
+  "official_to_baseline_strict": {
+    "before_open": "PASS",
+    "after_unity_save": "FAIL",
+    "data_difference_count": 55,
+    "representation_difference_count": 2
+  },
+  "comparison_checkpoints": [
+    {
+      "name": "baseline-to-byte-copy",
+      "result": "equivalent within scope",
+      "counts": {},
+      "groups": []
+    },
+    {
+      "name": "approved-baseline-to-pre-bake-memory",
+      "result": "different",
+      "counts": {
+        "data": 61
+      },
+      "groups": [
+        [
+          "data",
+          "Water_Grid/TM_LkeWa",
+          "m_AnimationSpeed",
+          "2.5",
+          "2.5000002",
+          2
+        ],
+        [
+          "data",
+          "Water_Grid/TM_LkeWa",
+          "m_AnimationSpeed",
+          "2.5000002",
+          "2.5",
+          5
+        ],
+        [
+          "data",
+          "Water_Grid/TM_Sae",
+          "m_AnimationSpeed",
+          "2.5",
+          "2.5000002",
+          22
+        ],
+        [
+          "data",
+          "Water_Grid/TM_Sae",
+          "m_AnimationSpeed",
+          "2.5000002",
+          "2.5",
+          5
+        ],
+        [
+          "data",
+          "Water_Grid/TM_Sae (1)",
+          "m_AnimationSpeed",
+          "2.5",
+          "2.5000002",
+          17
+        ],
+        [
+          "data",
+          "Water_Grid/TM_Sae (1)",
+          "m_AnimationSpeed",
+          "2.5000002",
+          "2.5",
+          10
+        ]
+      ]
+    }
+  ],
+  "bake_invoked": false,
+  "preview_assets_folder_present": false,
+  "source_sha256": "febe9e859d46cb3bee29a71299fa43873b9c5a24e6b6f0b586de4a9862b40544",
+  "baseline_report_sha256": "d65ddf150976f35943925139f77070424e341329e8d57d606928e03b94663c79",
+  "official_sha256": "f7ede469f3ac72291c4e2fdaa64639f291ebcbf47deddd945dc3e1b25fa8e670",
+  "comparison_scene_sha256": "febe9e859d46cb3bee29a71299fa43873b9c5a24e6b6f0b586de4a9862b40544",
+  "editor_script_sha256_before": "6f947f9a9eda4081e46537838a0beff463ab27e6878683bcee3494a713842cb3",
+  "editor_script_sha256_after": "72c9879625e95a653f5206414475fd4a56496c6f1eb56909a5b2ef5aaf41925b",
+  "protected_count": 21,
+  "protected_mismatches": [],
+  "evidence_sha256": {
+    "00-official.unity": "f7ede469f3ac72291c4e2fdaa64639f291ebcbf47deddd945dc3e1b25fa8e670",
+    "00-verified-baseline.unity": "febe9e859d46cb3bee29a71299fa43873b9c5a24e6b6f0b586de4a9862b40544",
+    "01-copy.unity": "febe9e859d46cb3bee29a71299fa43873b9c5a24e6b6f0b586de4a9862b40544",
+    "02-unbaked-resaved.unity": "372ea7b1c325e42926b0213415e94ecd23da89e75ae68eeb637d42aca34c42c7",
+    "99-before-rollback.unity": "372ea7b1c325e42926b0213415e94ecd23da89e75ae68eeb637d42aca34c42c7"
+  },
+  "console": {
+    "success": true,
+    "message": "Retrieved 8 log entries.",
+    "data": [
+      "<b><color=#cc7a00>MCP-FOR-UNITY</color></b>: [WebSocket] Unexpected receive error: WebSocket is not initialised",
+      "<b><color=#2EA3FF>MCP-FOR-UNITY</color></b>: [ExecuteMenuItem] Handling menu item command",
+      "[Sea Depth YAML Tests] PASS (79)\nmapping order keeps the same data: PASS\ndocument order keeps the same data: PASS\nsorting order: PASS\ntile index: PASS\ntile list order: PASS\ntransform position: PASS\nexternal material reference: PASS\ninternal object reference: PASS\nscalar type change: PASS\ncomponent removal: PASS\nmalformed YAML stops comparison: PASS\nverified axes preserve mapping meaning: PASS\nverified y value: PASS\nquoted y changes key interpretation: PASS\ny outside a verified path: PASS\ny in a shape with an unknown extra key: PASS\nverified y cannot change its value type to quoted text: PASS\nrenaming y to existing z is a duplicate: PASS\nrenaming y to a different field remains a data change: PASS\nreject ambiguous key 1: PASS\nreject ambiguous key 0x10: PASS\nreject ambiguous key true: PASS\nreject ambiguous key null: PASS\nreject ambiguous key ~: PASS\nreject ambiguous key n: PASS\nreject ambiguous key 2026-12-15: PASS\nreject ambiguous key 'true': PASS\nduplicate y cannot silently discard a value: PASS\nVector2 key order: PASS\nRect y value: PASS\nQuaternion signs stay ordered by field and value: PASS\nGrid Vector3 y value: PASS\nBounds center y value: PASS\nLight2D shape vector sequence: PASS\nunverified MonoBehaviour cannot claim Light2D paths: PASS\nidentical animated tile mapping: PASS\nanimated tile mapping key order: PASS\nanimated tile coordinate x: PASS\nanimated tile coordinate y: PASS\nanimated tile coordinate z: PASS\nanimated tile coordinates accept both Int32 limits: PASS\nanimated tile missing coordinate: PASS\nanimated tile duplicate coordinate: PASS\nanimated tile extra coordinate: PASS\nanimated tile quoted coordinate: PASS\nanimated tile decimal coordinate: PASS\nanimated tile coordinate outside Int32: PASS\nanimated tile mapping tag: PASS\nanimated tile mapping anchor: PASS\nanimated shape outside allowed path: PASS\nanimated shape outside Tilemap class: PASS\nanimated Sprite fileID: PASS\nanimated Sprite guid: PASS\nanimated Sprite type: PASS\nanimated Sprite order: PASS\nanimated tile entry order: PASS\nanimated Sprite added: PASS\nanimated Sprite removed: PASS\nanimated tile added: PASS\nanimated tile removed: PASS",
+      "Account API did not become accessible within 30 seconds. This may be due to network issues or editor focus.",
+      "<b><color=#2EA3FF>MCP-FOR-UNITY</color></b>: [ExecuteMenuItem] Handling menu item command",
+      "[Sea Depth Preview] FAIL: System.InvalidOperationException: Scene comparison stopped at approved-baseline-to-pre-bake-memory",
+      "<b><color=#cc7a00>MCP-FOR-UNITY</color></b>: [WebSocket] Receive loop error: The remote party closed the WebSocket connection without completing the close handshake.",
+      "<b><color=#cc7a00>MCP-FOR-UNITY</color></b>: [WebSocket] Connection closed: The remote party closed the WebSocket connection without completing the close handshake."
+    ]
+  },
+  "editor_scene": {
+    "success": true,
+    "message": "1 scene(s) loaded.",
+    "data": {
+      "scenes": [
+        {
+          "name": "Map_Comparison_20261215T083936Z_c1d3269dbc7c4a64abff74c1a85afa55",
+          "path": "Assets/Scenes/Map_Comparison_20261215T083936Z_c1d3269dbc7c4a64abff74c1a85afa55.unity",
+          "buildIndex": -1,
+          "isLoaded": true,
+          "isDirty": false,
+          "isActive": true,
+          "rootCount": 4
+        }
+      ]
+    }
+  },
+  "menu_reply": {
+    "success": false,
+    "message": null,
+    "error": "Unity plugin session 7f6b5491-e99c-412c-b832-1dca2968a70a disconnected while awaiting command_result",
+    "data": null,
+    "hint": "retry"
+  }
+}

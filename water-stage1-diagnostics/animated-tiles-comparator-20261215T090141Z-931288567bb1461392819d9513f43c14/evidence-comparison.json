@@ -1,0 +1,2323 @@
+{
+  "tests_old": 35,
+  "tests_new": 39,
+  "comparison_results": [
+    {
+      "name": "official-to-copy-before-open",
+      "begin_count": 1,
+      "end_count": 1,
+      "differences": [],
+      "errors": [],
+      "counts": {},
+      "strict_pass": true
+    },
+    {
+      "name": "copy-before-to-after-unity-save",
+      "begin_count": 1,
+      "end_count": 1,
+      "differences": [
+        {
+          "classification": "data",
+          "gameObject": "Water_Grid/TM_LkeWa",
+          "component": "Tilemap",
+          "unityClassId": "1839735485",
+          "localFileId": "132443957",
+          "field": "$/Tilemap/m_AnimatedTiles[37]/second/m_AnimationSpeed",
+          "beforeType": "decimal",
+          "afterType": "decimal",
+          "before": "2.5",
+          "after": "2.5000002",
+          "verified_csv_row": {
+            "index": "37",
+            "x": "-3",
+            "y": "-12",
+            "z": "0",
+            "float32_before": "0x40200000",
+            "float32_after": "0x40200001"
+          }
+        },
+        {
+          "classification": "data",
+          "gameObject": "Water_Grid/TM_LkeWa",
+          "component": "Tilemap",
+          "unityClassId": "1839735485",
+          "localFileId": "132443957",
+          "field": "$/Tilemap/m_AnimatedTiles[46]/second/m_AnimationSpeed",
+          "beforeType": "decimal",
+          "afterType": "decimal",
+          "before": "2.5",
+          "after": "2.5000002",
+          "verified_csv_row": {
+            "index": "46",
+            "x": "24",
+            "y": "-8",
+            "z": "0",
+            "float32_before": "0x40200000",
+            "float32_after": "0x40200001"
+          }
+        },
+        {
+          "classification": "data",
+          "gameObject": "Water_Grid/TM_LkeWa",
+          "component": "Tilemap",
+          "unityClassId": "1839735485",
+          "localFileId": "132443957",
+          "field": "$/Tilemap/m_AnimatedTiles[47]/second/m_AnimationSpeed",
+          "beforeType": "decimal",
+          "afterType": "decimal",
+          "before": "2.5",
+          "after": "2.5000002",
+          "verified_csv_row": {
+            "index": "47",
+            "x": "-4",
+            "y": "-7",
+            "z": "0",
+            "float32_before": "0x40200000",
+            "float32_after": "0x40200001"
+          }
+        },
+        {
+          "classification": "data",
+          "gameObject": "Water_Grid/TM_LkeWa",
+          "component": "Tilemap",
+          "unityClassId": "1839735485",
+          "localFileId": "132443957",
+          "field": "$/Tilemap/m_AnimatedTiles[57]/second/m_AnimationSpeed",
+          "beforeType": "decimal",
+          "afterType": "decimal",
+          "before": "2.5000002",
+          "after": "2.5",
+          "verified_csv_row": {
+            "index": "57",
+            "x": "-4",
+            "y": "-2",
+            "z": "0",
+            "float32_before": "0x40200001",
+            "float32_after": "0x40200000"
+          }
+        },
+        {
+          "classification": "data",
+          "gameObject": "Water_Grid/TM_LkeWa",
+          "component": "Tilemap",
+          "unityClassId": "1839735485",
+          "localFileId": "132443957",
+          "field": "$/Tilemap/m_AnimatedTiles[66]/second/m_AnimationSpeed",
+          "beforeType": "decimal",
+          "afterType": "decimal",
+          "before": "2.5",
+          "after": "2.5000002",
+          "verified_csv_row": {
+            "index": "66",
+            "x": "24",
+            "y": "2",
+            "z": "0",
+            "float32_before": "0x40200000",
+            "float32_after": "0x40200001"
+          }
+        },
+        {
+          "classification": "data",
+          "gameObject": "Water_Grid/TM_LkeWa",
+          "component": "Tilemap",
+          "unityClassId": "1839735485",
+          "localFileId": "132443957",
+          "field": "$/Tilemap/m_AnimatedTiles[77]/second/m_AnimationSpeed",
+          "beforeType": "decimal",
+          "afterType": "decimal",
+          "before": "2.5",
+          "after": "2.5000002",
+          "verified_csv_row": {
+            "index": "77",
+            "x": "-2",
+            "y": "6",
+            "z": "0",
+            "float32_before": "0x40200000",
+            "float32_after": "0x40200001"
+          }
+        },
+        {
+          "classification": "representation",
+          "gameObject": "Water_Grid/WaterManager",
+          "component": "MonoBehaviour Assembly-CSharp::WaterHeightmapGenerator",
+          "unityClassId": "114",
+          "localFileId": "415143967",
+          "field": "$/MonoBehaviour/useSeaCoast",
+          "beforeType": "",
+          "afterType": "",
+          "before": "(implicit 0)",
+          "after": "0"
+        },
+        {
+          "classification": "representation",
+          "gameObject": "Water_Grid/WaterManager",
+          "component": "MonoBehaviour Assembly-CSharp::WaterHeightmapGenerator",
+          "unityClassId": "114",
+          "localFileId": "415143967",
+          "field": "$/MonoBehaviour/seaCoastCorner",
+          "beforeType": "",
+          "afterType": "",
+          "before": "(implicit {x: 0, y: 0})",
+          "after": "{x: 0, y: 0}"
+        },
+        {
+          "classification": "data",
+          "gameObject": "Water_Grid/TM_Sae (1)",
+          "component": "Tilemap",
+          "unityClassId": "1839735485",
+          "localFileId": "1589997759",
+          "field": "$/Tilemap/m_AnimatedTiles[20]/second/m_AnimationSpeed",
+          "beforeType": "decimal",
+          "afterType": "decimal",
+          "before": "2.5",
+          "after": "2.5000002",
+          "verified_csv_row": {
+            "index": "20",
+            "x": "34",
+            "y": "-130",
+            "z": "0",
+            "float32_before": "0x40200000",
+            "float32_after": "0x40200001"
+          }
+        },
+        {
+          "classification": "data",
+          "gameObject": "Water_Grid/TM_Sae (1)",
+          "component": "Tilemap",
+          "unityClassId": "1839735485",
+          "localFileId": "1589997759",
+          "field": "$/Tilemap/m_AnimatedTiles[38]/second/m_AnimationSpeed",
+          "beforeType": "decimal",
+          "afterType": "decimal",
+          "before": "2.5",
+          "after": "2.5000002",
+          "verified_csv_row": {
+            "index": "38",
+            "x": "52",
+            "y": "-130",
+            "z": "0",
+            "float32_before": "0x40200000",
+            "float32_after": "0x40200001"
+          }
+        },
+        {
+          "classification": "data",
+          "gameObject": "Water_Grid/TM_Sae (1)",
+          "component": "Tilemap",
+          "unityClassId": "1839735485",
+          "localFileId": "1589997759",
+          "field": "$/Tilemap/m_AnimatedTiles[60]/second/m_AnimationSpeed",
+          "beforeType": "decimal",
+          "afterType": "decimal",
+          "before": "2.5",
+          "after": "2.5000002",
+          "verified_csv_row": {
+            "index": "60",
+            "x": "71",
+            "y": "-129",
+            "z": "0",
+            "float32_before": "0x40200000",
+            "float32_after": "0x40200001"
+          }
+        },
+        {
+          "classification": "data",
+          "gameObject": "Water_Grid/TM_Sae (1)",
+          "component": "Tilemap",
+          "unityClassId": "1839735485",
+          "localFileId": "1589997759",
+          "field": "$/Tilemap/m_AnimatedTiles[65]/second/m_AnimationSpeed",
+          "beforeType": "decimal",
+          "afterType": "decimal",
+          "before": "2.5000002",
+          "after": "2.5",
+          "verified_csv_row": {
+            "index": "65",
+            "x": "76",
+            "y": "-129",
+            "z": "0",
+            "float32_before": "0x40200001",
+            "float32_after": "0x40200000"
+          }
+        },
+        {
+          "classification": "data",
+          "gameObject": "Water_Grid/TM_Sae (1)",
+          "component": "Tilemap",
+          "unityClassId": "1839735485",
+          "localFileId": "1589997759",
+          "field": "$/Tilemap/m_AnimatedTiles[98]/second/m_AnimationSpeed",
+          "beforeType": "decimal",
+          "afterType": "decimal",
+          "before": "2.5000002",
+          "after": "2.5",
+          "verified_csv_row": {
+            "index": "98",
+            "x": "12",
+            "y": "-128",
+            "z": "0",
+            "float32_before": "0x40200001",
+            "float32_after": "0x40200000"
+          }
+        },
+        {
+          "classification": "data",
+          "gameObject": "Water_Grid/TM_Sae (1)",
+          "component": "Tilemap",
+          "unityClassId": "1839735485",
+          "localFileId": "1589997759",
+          "field": "$/Tilemap/m_AnimatedTiles[111]/second/m_AnimationSpeed",
+          "beforeType": "decimal",
+          "afterType": "decimal",
+          "before": "2.5000002",
+          "after": "2.5",
+          "verified_csv_row": {
+            "index": "111",
+            "x": "119",
+            "y": "-128",
+            "z": "0",
+            "float32_before": "0x40200001",
+            "float32_after": "0x40200000"
+          }
+        },
+        {
+          "classification": "data",
+          "gameObject": "Water_Grid/TM_Sae (1)",
+          "component": "Tilemap",
+          "unityClassId": "1839735485",
+          "localFileId": "1589997759",
+          "field": "$/Tilemap/m_AnimatedTiles[124]/second/m_AnimationSpeed",
+          "beforeType": "decimal",
+          "afterType": "decimal",
+          "before": "2.5",
+          "after": "2.5000002",
+          "verified_csv_row": {
+            "index": "124",
+            "x": "126",
+            "y": "-125",
+            "z": "0",
+            "float32_before": "0x40200000",
+            "float32_after": "0x40200001"
+          }
+        },
+        {
+          "classification": "data",
+          "gameObject": "Water_Grid/TM_Sae (1)",
+          "component": "Tilemap",
+          "unityClassId": "1839735485",
+          "localFileId": "1589997759",
+          "field": "$/Tilemap/m_AnimatedTiles[138]/second/m_AnimationSpeed",
+          "beforeType": "decimal",
+          "afterType": "decimal",
+          "before": "2.5000002",
+          "after": "2.5",
+          "verified_csv_row": {
+            "index": "138",
+            "x": "11",
+            "y": "-120",
+            "z": "0",
+            "float32_before": "0x40200001",
+            "float32_after": "0x40200000"
+          }
+        },
+        {
+          "classification": "data",
+          "gameObject": "Water_Grid/TM_Sae (1)",
+          "component": "Tilemap",
+          "unityClassId": "1839735485",
+          "localFileId": "1589997759",
+          "field": "$/Tilemap/m_AnimatedTiles[153]/second/m_AnimationSpeed",
+          "beforeType": "decimal",
+          "afterType": "decimal",
+          "before": "2.5000002",
+          "after": "2.5",
+          "verified_csv_row": {
+            "index": "153",
+            "x": "134",
+            "y": "-115",
+            "z": "0",
+            "float32_before": "0x40200001",
+            "float32_after": "0x40200000"
+          }
+        },
+        {
+          "classification": "data",
+          "gameObject": "Water_Grid/TM_Sae (1)",
+          "component": "Tilemap",
+          "unityClassId": "1839735485",
+          "localFileId": "1589997759",
+          "field": "$/Tilemap/m_AnimatedTiles[210]/second/m_AnimationSpeed",
+          "beforeType": "decimal",
+          "afterType": "decimal",
+          "before": "2.5000002",
+          "after": "2.5",
+          "verified_csv_row": {
+            "index": "210",
+            "x": "145",
+            "y": "-93",
+            "z": "0",
+            "float32_before": "0x40200001",
+            "float32_after": "0x40200000"
+          }
+        },
+        {
+          "classification": "data",
+          "gameObject": "Water_Grid/TM_Sae (1)",
+          "component": "Tilemap",
+          "unityClassId": "1839735485",
+          "localFileId": "1589997759",
+          "field": "$/Tilemap/m_AnimatedTiles[236]/second/m_AnimationSpeed",
+          "beforeType": "decimal",
+          "afterType": "decimal",
+          "before": "2.5",
+          "after": "2.5000002",
+          "verified_csv_row": {
+            "index": "236",
+            "x": "28",
+            "y": "-89",
+            "z": "0",
+            "float32_before": "0x40200000",
+            "float32_after": "0x40200001"
+          }
+        },
+        {
+          "classification": "data",
+          "gameObject": "Water_Grid/TM_Sae (1)",
+          "component": "Tilemap",
+          "unityClassId": "1839735485",
+          "localFileId": "1589997759",
+          "field": "$/Tilemap/m_AnimatedTiles[248]/second/m_AnimationSpeed",
+          "beforeType": "decimal",
+          "afterType": "decimal",
+          "before": "2.5",
+          "after": "2.5000002",
+          "verified_csv_row": {
+            "index": "248",
+            "x": "84",
+            "y": "-89",
+            "z": "0",
+            "float32_before": "0x40200000",
+            "float32_after": "0x40200001"
+          }
+        },
+        {
+          "classification": "data",
+          "gameObject": "Water_Grid/TM_Sae (1)",
+          "component": "Tilemap",
+          "unityClassId": "1839735485",
+          "localFileId": "1589997759",
+          "field": "$/Tilemap/m_AnimatedTiles[268]/second/m_AnimationSpeed",
+          "beforeType": "decimal",
+          "afterType": "decimal",
+          "before": "2.5000002",
+          "after": "2.5",
+          "verified_csv_row": {
+            "index": "268",
+            "x": "67",
+            "y": "-88",
+            "z": "0",
+            "float32_before": "0x40200001",
+            "float32_after": "0x40200000"
+          }
+        },
+        {
+          "classification": "data",
+          "gameObject": "Water_Grid/TM_Sae (1)",
+          "component": "Tilemap",
+          "unityClassId": "1839735485",
+          "localFileId": "1589997759",
+          "field": "$/Tilemap/m_AnimatedTiles[309]/second/m_AnimationSpeed",
+          "beforeType": "decimal",
+          "afterType": "decimal",
+          "before": "2.5",
+          "after": "2.5000002",
+          "verified_csv_row": {
+            "index": "309",
+            "x": "89",
+            "y": "-85",
+            "z": "0",
+            "float32_before": "0x40200000",
+            "float32_after": "0x40200001"
+          }
+        },
+        {
+          "classification": "data",
+          "gameObject": "Water_Grid/TM_Sae (1)",
+          "component": "Tilemap",
+          "unityClassId": "1839735485",
+          "localFileId": "1589997759",
+          "field": "$/Tilemap/m_AnimatedTiles[311]/second/m_AnimationSpeed",
+          "beforeType": "decimal",
+          "afterType": "decimal",
+          "before": "2.5000002",
+          "after": "2.5",
+          "verified_csv_row": {
+            "index": "311",
+            "x": "145",
+            "y": "-85",
+            "z": "0",
+            "float32_before": "0x40200001",
+            "float32_after": "0x40200000"
+          }
+        },
+        {
+          "classification": "data",
+          "gameObject": "Water_Grid/TM_Sae (1)",
+          "component": "Tilemap",
+          "unityClassId": "1839735485",
+          "localFileId": "1589997759",
+          "field": "$/Tilemap/m_AnimatedTiles[342]/second/m_AnimationSpeed",
+          "beforeType": "decimal",
+          "afterType": "decimal",
+          "before": "2.5",
+          "after": "2.5000002",
+          "verified_csv_row": {
+            "index": "342",
+            "x": "90",
+            "y": "-70",
+            "z": "0",
+            "float32_before": "0x40200000",
+            "float32_after": "0x40200001"
+          }
+        },
+        {
+          "classification": "data",
+          "gameObject": "Water_Grid/TM_Sae (1)",
+          "component": "Tilemap",
+          "unityClassId": "1839735485",
+          "localFileId": "1589997759",
+          "field": "$/Tilemap/m_AnimatedTiles[367]/second/m_AnimationSpeed",
+          "beforeType": "decimal",
+          "afterType": "decimal",
+          "before": "2.5000002",
+          "after": "2.5",
+          "verified_csv_row": {
+            "index": "367",
+            "x": "145",
+            "y": "-60",
+            "z": "0",
+            "float32_before": "0x40200001",
+            "float32_after": "0x40200000"
+          }
+        },
+        {
+          "classification": "data",
+          "gameObject": "Water_Grid/TM_Sae (1)",
+          "component": "Tilemap",
+          "unityClassId": "1839735485",
+          "localFileId": "1589997759",
+          "field": "$/Tilemap/m_AnimatedTiles[394]/second/m_AnimationSpeed",
+          "beforeType": "decimal",
+          "afterType": "decimal",
+          "before": "2.5000002",
+          "after": "2.5",
+          "verified_csv_row": {
+            "index": "394",
+            "x": "91",
+            "y": "-47",
+            "z": "0",
+            "float32_before": "0x40200001",
+            "float32_after": "0x40200000"
+          }
+        },
+        {
+          "classification": "data",
+          "gameObject": "Water_Grid/TM_Sae (1)",
+          "component": "Tilemap",
+          "unityClassId": "1839735485",
+          "localFileId": "1589997759",
+          "field": "$/Tilemap/m_AnimatedTiles[406]/second/m_AnimationSpeed",
+          "beforeType": "decimal",
+          "afterType": "decimal",
+          "before": "2.5",
+          "after": "2.5000002",
+          "verified_csv_row": {
+            "index": "406",
+            "x": "143",
+            "y": "-42",
+            "z": "0",
+            "float32_before": "0x40200000",
+            "float32_after": "0x40200001"
+          }
+        },
+        {
+          "classification": "data",
+          "gameObject": "Water_Grid/TM_Sae (1)",
+          "component": "Tilemap",
+          "unityClassId": "1839735485",
+          "localFileId": "1589997759",
+          "field": "$/Tilemap/m_AnimatedTiles[413]/second/m_AnimationSpeed",
+          "beforeType": "decimal",
+          "afterType": "decimal",
+          "before": "2.5",
+          "after": "2.5000002",
+          "verified_csv_row": {
+            "index": "413",
+            "x": "143",
+            "y": "-39",
+            "z": "0",
+            "float32_before": "0x40200000",
+            "float32_after": "0x40200001"
+          }
+        },
+        {
+          "classification": "data",
+          "gameObject": "Water_Grid/TM_Sae (1)",
+          "component": "Tilemap",
+          "unityClassId": "1839735485",
+          "localFileId": "1589997759",
+          "field": "$/Tilemap/m_AnimatedTiles[460]/second/m_AnimationSpeed",
+          "beforeType": "decimal",
+          "afterType": "decimal",
+          "before": "2.5",
+          "after": "2.5000002",
+          "verified_csv_row": {
+            "index": "460",
+            "x": "141",
+            "y": "-17",
+            "z": "0",
+            "float32_before": "0x40200000",
+            "float32_after": "0x40200001"
+          }
+        },
+        {
+          "classification": "data",
+          "gameObject": "Water_Grid/TM_Sae (1)",
+          "component": "Tilemap",
+          "unityClassId": "1839735485",
+          "localFileId": "1589997759",
+          "field": "$/Tilemap/m_AnimatedTiles[461]/second/m_AnimationSpeed",
+          "beforeType": "decimal",
+          "afterType": "decimal",
+          "before": "2.5",
+          "after": "2.5000002",
+          "verified_csv_row": {
+            "index": "461",
+            "x": "91",
+            "y": "-16",
+            "z": "0",
+            "float32_before": "0x40200000",
+            "float32_after": "0x40200001"
+          }
+        },
+        {
+          "classification": "data",
+          "gameObject": "Water_Grid/TM_Sae (1)",
+          "component": "Tilemap",
+          "unityClassId": "1839735485",
+          "localFileId": "1589997759",
+          "field": "$/Tilemap/m_AnimatedTiles[468]/second/m_AnimationSpeed",
+          "beforeType": "decimal",
+          "afterType": "decimal",
+          "before": "2.5000002",
+          "after": "2.5",
+          "verified_csv_row": {
+            "index": "468",
+            "x": "141",
+            "y": "-13",
+            "z": "0",
+            "float32_before": "0x40200001",
+            "float32_after": "0x40200000"
+          }
+        },
+        {
+          "classification": "data",
+          "gameObject": "Water_Grid/TM_Sae (1)",
+          "component": "Tilemap",
+          "unityClassId": "1839735485",
+          "localFileId": "1589997759",
+          "field": "$/Tilemap/m_AnimatedTiles[492]/second/m_AnimationSpeed",
+          "beforeType": "decimal",
+          "afterType": "decimal",
+          "before": "2.5000002",
+          "after": "2.5",
+          "verified_csv_row": {
+            "index": "492",
+            "x": "139",
+            "y": "-3",
+            "z": "0",
+            "float32_before": "0x40200001",
+            "float32_after": "0x40200000"
+          }
+        },
+        {
+          "classification": "data",
+          "gameObject": "Water_Grid/TM_Sae (1)",
+          "component": "Tilemap",
+          "unityClassId": "1839735485",
+          "localFileId": "1589997759",
+          "field": "$/Tilemap/m_AnimatedTiles[496]/second/m_AnimationSpeed",
+          "beforeType": "decimal",
+          "afterType": "decimal",
+          "before": "2.5",
+          "after": "2.5000002",
+          "verified_csv_row": {
+            "index": "496",
+            "x": "139",
+            "y": "-2",
+            "z": "0",
+            "float32_before": "0x40200000",
+            "float32_after": "0x40200001"
+          }
+        },
+        {
+          "classification": "data",
+          "gameObject": "Water_Grid/TM_Sae (1)",
+          "component": "Tilemap",
+          "unityClassId": "1839735485",
+          "localFileId": "1589997759",
+          "field": "$/Tilemap/m_AnimatedTiles[509]/second/m_AnimationSpeed",
+          "beforeType": "decimal",
+          "afterType": "decimal",
+          "before": "2.5000002",
+          "after": "2.5",
+          "verified_csv_row": {
+            "index": "509",
+            "x": "91",
+            "y": "3",
+            "z": "0",
+            "float32_before": "0x40200001",
+            "float32_after": "0x40200000"
+          }
+        },
+        {
+          "classification": "data",
+          "gameObject": "Water_Grid/TM_Sae (1)",
+          "component": "Tilemap",
+          "unityClassId": "1839735485",
+          "localFileId": "1589997759",
+          "field": "$/Tilemap/m_AnimatedTiles[522]/second/m_AnimationSpeed",
+          "beforeType": "decimal",
+          "afterType": "decimal",
+          "before": "2.5000002",
+          "after": "2.5",
+          "verified_csv_row": {
+            "index": "522",
+            "x": "89",
+            "y": "7",
+            "z": "0",
+            "float32_before": "0x40200001",
+            "float32_after": "0x40200000"
+          }
+        },
+        {
+          "classification": "data",
+          "gameObject": "Water_Grid/TM_Sae (1)",
+          "component": "Tilemap",
+          "unityClassId": "1839735485",
+          "localFileId": "1589997759",
+          "field": "$/Tilemap/m_AnimatedTiles[524]/second/m_AnimationSpeed",
+          "beforeType": "decimal",
+          "afterType": "decimal",
+          "before": "2.5000002",
+          "after": "2.5",
+          "verified_csv_row": {
+            "index": "524",
+            "x": "132",
+            "y": "7",
+            "z": "0",
+            "float32_before": "0x40200001",
+            "float32_after": "0x40200000"
+          }
+        },
+        {
+          "classification": "data",
+          "gameObject": "Water_Grid/TM_Sae",
+          "component": "Tilemap",
+          "unityClassId": "1839735485",
+          "localFileId": "2136305587",
+          "field": "$/Tilemap/m_AnimatedTiles[43]/second/m_AnimationSpeed",
+          "beforeType": "decimal",
+          "afterType": "decimal",
+          "before": "2.5",
+          "after": "2.5000002",
+          "verified_csv_row": {
+            "index": "43",
+            "x": "57",
+            "y": "-130",
+            "z": "0",
+            "float32_before": "0x40200000",
+            "float32_after": "0x40200001"
+          }
+        },
+        {
+          "classification": "data",
+          "gameObject": "Water_Grid/TM_Sae",
+          "component": "Tilemap",
+          "unityClassId": "1839735485",
+          "localFileId": "2136305587",
+          "field": "$/Tilemap/m_AnimatedTiles[67]/second/m_AnimationSpeed",
+          "beforeType": "decimal",
+          "afterType": "decimal",
+          "before": "2.5000002",
+          "after": "2.5",
+          "verified_csv_row": {
+            "index": "67",
+            "x": "78",
+            "y": "-129",
+            "z": "0",
+            "float32_before": "0x40200001",
+            "float32_after": "0x40200000"
+          }
+        },
+        {
+          "classification": "data",
+          "gameObject": "Water_Grid/TM_Sae",
+          "component": "Tilemap",
+          "unityClassId": "1839735485",
+          "localFileId": "2136305587",
+          "field": "$/Tilemap/m_AnimatedTiles[85]/second/m_AnimationSpeed",
+          "beforeType": "decimal",
+          "afterType": "decimal",
+          "before": "2.5000002",
+          "after": "2.5",
+          "verified_csv_row": {
+            "index": "85",
+            "x": "96",
+            "y": "-129",
+            "z": "0",
+            "float32_before": "0x40200001",
+            "float32_after": "0x40200000"
+          }
+        },
+        {
+          "classification": "data",
+          "gameObject": "Water_Grid/TM_Sae",
+          "component": "Tilemap",
+          "unityClassId": "1839735485",
+          "localFileId": "2136305587",
+          "field": "$/Tilemap/m_AnimatedTiles[111]/second/m_AnimationSpeed",
+          "beforeType": "decimal",
+          "afterType": "decimal",
+          "before": "2.5000002",
+          "after": "2.5",
+          "verified_csv_row": {
+            "index": "111",
+            "x": "119",
+            "y": "-128",
+            "z": "0",
+            "float32_before": "0x40200001",
+            "float32_after": "0x40200000"
+          }
+        },
+        {
+          "classification": "data",
+          "gameObject": "Water_Grid/TM_Sae",
+          "component": "Tilemap",
+          "unityClassId": "1839735485",
+          "localFileId": "2136305587",
+          "field": "$/Tilemap/m_AnimatedTiles[113]/second/m_AnimationSpeed",
+          "beforeType": "decimal",
+          "afterType": "decimal",
+          "before": "2.5",
+          "after": "2.5000002",
+          "verified_csv_row": {
+            "index": "113",
+            "x": "119",
+            "y": "-127",
+            "z": "0",
+            "float32_before": "0x40200000",
+            "float32_after": "0x40200001"
+          }
+        },
+        {
+          "classification": "data",
+          "gameObject": "Water_Grid/TM_Sae",
+          "component": "Tilemap",
+          "unityClassId": "1839735485",
+          "localFileId": "2136305587",
+          "field": "$/Tilemap/m_AnimatedTiles[167]/second/m_AnimationSpeed",
+          "beforeType": "decimal",
+          "afterType": "decimal",
+          "before": "2.5000002",
+          "after": "2.5",
+          "verified_csv_row": {
+            "index": "167",
+            "x": "138",
+            "y": "-110",
+            "z": "0",
+            "float32_before": "0x40200001",
+            "float32_after": "0x40200000"
+          }
+        },
+        {
+          "classification": "data",
+          "gameObject": "Water_Grid/TM_Sae",
+          "component": "Tilemap",
+          "unityClassId": "1839735485",
+          "localFileId": "2136305587",
+          "field": "$/Tilemap/m_AnimatedTiles[179]/second/m_AnimationSpeed",
+          "beforeType": "decimal",
+          "afterType": "decimal",
+          "before": "2.5000002",
+          "after": "2.5",
+          "verified_csv_row": {
+            "index": "179",
+            "x": "11",
+            "y": "-105",
+            "z": "0",
+            "float32_before": "0x40200001",
+            "float32_after": "0x40200000"
+          }
+        },
+        {
+          "classification": "data",
+          "gameObject": "Water_Grid/TM_Sae",
+          "component": "Tilemap",
+          "unityClassId": "1839735485",
+          "localFileId": "2136305587",
+          "field": "$/Tilemap/m_AnimatedTiles[182]/second/m_AnimationSpeed",
+          "beforeType": "decimal",
+          "afterType": "decimal",
+          "before": "2.5000002",
+          "after": "2.5",
+          "verified_csv_row": {
+            "index": "182",
+            "x": "11",
+            "y": "-104",
+            "z": "0",
+            "float32_before": "0x40200001",
+            "float32_after": "0x40200000"
+          }
+        },
+        {
+          "classification": "data",
+          "gameObject": "Water_Grid/TM_Sae",
+          "component": "Tilemap",
+          "unityClassId": "1839735485",
+          "localFileId": "2136305587",
+          "field": "$/Tilemap/m_AnimatedTiles[184]/second/m_AnimationSpeed",
+          "beforeType": "decimal",
+          "afterType": "decimal",
+          "before": "2.5000002",
+          "after": "2.5",
+          "verified_csv_row": {
+            "index": "184",
+            "x": "143",
+            "y": "-104",
+            "z": "0",
+            "float32_before": "0x40200001",
+            "float32_after": "0x40200000"
+          }
+        },
+        {
+          "classification": "data",
+          "gameObject": "Water_Grid/TM_Sae",
+          "component": "Tilemap",
+          "unityClassId": "1839735485",
+          "localFileId": "2136305587",
+          "field": "$/Tilemap/m_AnimatedTiles[189]/second/m_AnimationSpeed",
+          "beforeType": "decimal",
+          "afterType": "decimal",
+          "before": "2.5000002",
+          "after": "2.5",
+          "verified_csv_row": {
+            "index": "189",
+            "x": "144",
+            "y": "-102",
+            "z": "0",
+            "float32_before": "0x40200001",
+            "float32_after": "0x40200000"
+          }
+        },
+        {
+          "classification": "data",
+          "gameObject": "Water_Grid/TM_Sae",
+          "component": "Tilemap",
+          "unityClassId": "1839735485",
+          "localFileId": "2136305587",
+          "field": "$/Tilemap/m_AnimatedTiles[203]/second/m_AnimationSpeed",
+          "beforeType": "decimal",
+          "afterType": "decimal",
+          "before": "2.5000002",
+          "after": "2.5",
+          "verified_csv_row": {
+            "index": "203",
+            "x": "145",
+            "y": "-96",
+            "z": "0",
+            "float32_before": "0x40200001",
+            "float32_after": "0x40200000"
+          }
+        },
+        {
+          "classification": "data",
+          "gameObject": "Water_Grid/TM_Sae",
+          "component": "Tilemap",
+          "unityClassId": "1839735485",
+          "localFileId": "2136305587",
+          "field": "$/Tilemap/m_AnimatedTiles[227]/second/m_AnimationSpeed",
+          "beforeType": "decimal",
+          "afterType": "decimal",
+          "before": "2.5000002",
+          "after": "2.5",
+          "verified_csv_row": {
+            "index": "227",
+            "x": "17",
+            "y": "-89",
+            "z": "0",
+            "float32_before": "0x40200001",
+            "float32_after": "0x40200000"
+          }
+        },
+        {
+          "classification": "data",
+          "gameObject": "Water_Grid/TM_Sae",
+          "component": "Tilemap",
+          "unityClassId": "1839735485",
+          "localFileId": "2136305587",
+          "field": "$/Tilemap/m_AnimatedTiles[272]/second/m_AnimationSpeed",
+          "beforeType": "decimal",
+          "afterType": "decimal",
+          "before": "2.5",
+          "after": "2.5000002",
+          "verified_csv_row": {
+            "index": "272",
+            "x": "71",
+            "y": "-88",
+            "z": "0",
+            "float32_before": "0x40200000",
+            "float32_after": "0x40200001"
+          }
+        },
+        {
+          "classification": "data",
+          "gameObject": "Water_Grid/TM_Sae",
+          "component": "Tilemap",
+          "unityClassId": "1839735485",
+          "localFileId": "2136305587",
+          "field": "$/Tilemap/m_AnimatedTiles[339]/second/m_AnimationSpeed",
+          "beforeType": "decimal",
+          "afterType": "decimal",
+          "before": "2.5000002",
+          "after": "2.5",
+          "verified_csv_row": {
+            "index": "339",
+            "x": "145",
+            "y": "-72",
+            "z": "0",
+            "float32_before": "0x40200001",
+            "float32_after": "0x40200000"
+          }
+        },
+        {
+          "classification": "data",
+          "gameObject": "Water_Grid/TM_Sae",
+          "component": "Tilemap",
+          "unityClassId": "1839735485",
+          "localFileId": "2136305587",
+          "field": "$/Tilemap/m_AnimatedTiles[376]/second/m_AnimationSpeed",
+          "beforeType": "decimal",
+          "afterType": "decimal",
+          "before": "2.5",
+          "after": "2.5000002",
+          "verified_csv_row": {
+            "index": "376",
+            "x": "144",
+            "y": "-56",
+            "z": "0",
+            "float32_before": "0x40200000",
+            "float32_after": "0x40200001"
+          }
+        },
+        {
+          "classification": "data",
+          "gameObject": "Water_Grid/TM_Sae",
+          "component": "Tilemap",
+          "unityClassId": "1839735485",
+          "localFileId": "2136305587",
+          "field": "$/Tilemap/m_AnimatedTiles[481]/second/m_AnimationSpeed",
+          "beforeType": "decimal",
+          "afterType": "decimal",
+          "before": "2.5000002",
+          "after": "2.5",
+          "verified_csv_row": {
+            "index": "481",
+            "x": "90",
+            "y": "-7",
+            "z": "0",
+            "float32_before": "0x40200001",
+            "float32_after": "0x40200000"
+          }
+        },
+        {
+          "classification": "data",
+          "gameObject": "Water_Grid/TM_Sae",
+          "component": "Tilemap",
+          "unityClassId": "1839735485",
+          "localFileId": "2136305587",
+          "field": "$/Tilemap/m_AnimatedTiles[518]/second/m_AnimationSpeed",
+          "beforeType": "decimal",
+          "afterType": "decimal",
+          "before": "2.5000002",
+          "after": "2.5",
+          "verified_csv_row": {
+            "index": "518",
+            "x": "134",
+            "y": "5",
+            "z": "0",
+            "float32_before": "0x40200001",
+            "float32_after": "0x40200000"
+          }
+        },
+        {
+          "classification": "data",
+          "gameObject": "Water_Grid/TM_Sae",
+          "component": "Tilemap",
+          "unityClassId": "1839735485",
+          "localFileId": "2136305587",
+          "field": "$/Tilemap/m_AnimatedTiles[526]/second/m_AnimationSpeed",
+          "beforeType": "decimal",
+          "afterType": "decimal",
+          "before": "2.5000002",
+          "after": "2.5",
+          "verified_csv_row": {
+            "index": "526",
+            "x": "130",
+            "y": "8",
+            "z": "0",
+            "float32_before": "0x40200001",
+            "float32_after": "0x40200000"
+          }
+        },
+        {
+          "classification": "data",
+          "gameObject": "Water_Grid/TM_Sae",
+          "component": "Tilemap",
+          "unityClassId": "1839735485",
+          "localFileId": "2136305587",
+          "field": "$/Tilemap/m_AnimatedTiles[532]/second/m_AnimationSpeed",
+          "beforeType": "decimal",
+          "afterType": "decimal",
+          "before": "2.5000002",
+          "after": "2.5",
+          "verified_csv_row": {
+            "index": "532",
+            "x": "130",
+            "y": "10",
+            "z": "0",
+            "float32_before": "0x40200001",
+            "float32_after": "0x40200000"
+          }
+        },
+        {
+          "classification": "data",
+          "gameObject": "Water_Grid/TM_Sae",
+          "component": "Tilemap",
+          "unityClassId": "1839735485",
+          "localFileId": "2136305587",
+          "field": "$/Tilemap/m_AnimatedTiles[550]/second/m_AnimationSpeed",
+          "beforeType": "decimal",
+          "afterType": "decimal",
+          "before": "2.5000002",
+          "after": "2.5",
+          "verified_csv_row": {
+            "index": "550",
+            "x": "95",
+            "y": "13",
+            "z": "0",
+            "float32_before": "0x40200001",
+            "float32_after": "0x40200000"
+          }
+        },
+        {
+          "classification": "data",
+          "gameObject": "Water_Grid/TM_Sae",
+          "component": "Tilemap",
+          "unityClassId": "1839735485",
+          "localFileId": "2136305587",
+          "field": "$/Tilemap/m_AnimatedTiles[574]/second/m_AnimationSpeed",
+          "beforeType": "decimal",
+          "afterType": "decimal",
+          "before": "2.5",
+          "after": "2.5000002",
+          "verified_csv_row": {
+            "index": "574",
+            "x": "119",
+            "y": "13",
+            "z": "0",
+            "float32_before": "0x40200000",
+            "float32_after": "0x40200001"
+          }
+        }
+      ],
+      "errors": [],
+      "counts": {
+        "data": 55,
+        "representation": 2
+      },
+      "strict_pass": false,
+      "csv_rows_matched": 55
+    },
+    {
+      "name": "official-to-copy-after-unity-save",
+      "begin_count": 1,
+      "end_count": 1,
+      "differences": [
+        {
+          "classification": "data",
+          "gameObject": "Water_Grid/TM_LkeWa",
+          "component": "Tilemap",
+          "unityClassId": "1839735485",
+          "localFileId": "132443957",
+          "field": "$/Tilemap/m_AnimatedTiles[37]/second/m_AnimationSpeed",
+          "beforeType": "decimal",
+          "afterType": "decimal",
+          "before": "2.5",
+          "after": "2.5000002",
+          "verified_csv_row": {
+            "index": "37",
+            "x": "-3",
+            "y": "-12",
+            "z": "0",
+            "float32_before": "0x40200000",
+            "float32_after": "0x40200001"
+          }
+        },
+        {
+          "classification": "data",
+          "gameObject": "Water_Grid/TM_LkeWa",
+          "component": "Tilemap",
+          "unityClassId": "1839735485",
+          "localFileId": "132443957",
+          "field": "$/Tilemap/m_AnimatedTiles[46]/second/m_AnimationSpeed",
+          "beforeType": "decimal",
+          "afterType": "decimal",
+          "before": "2.5",
+          "after": "2.5000002",
+          "verified_csv_row": {
+            "index": "46",
+            "x": "24",
+            "y": "-8",
+            "z": "0",
+            "float32_before": "0x40200000",
+            "float32_after": "0x40200001"
+          }
+        },
+        {
+          "classification": "data",
+          "gameObject": "Water_Grid/TM_LkeWa",
+          "component": "Tilemap",
+          "unityClassId": "1839735485",
+          "localFileId": "132443957",
+          "field": "$/Tilemap/m_AnimatedTiles[47]/second/m_AnimationSpeed",
+          "beforeType": "decimal",
+          "afterType": "decimal",
+          "before": "2.5",
+          "after": "2.5000002",
+          "verified_csv_row": {
+            "index": "47",
+            "x": "-4",
+            "y": "-7",
+            "z": "0",
+            "float32_before": "0x40200000",
+            "float32_after": "0x40200001"
+          }
+        },
+        {
+          "classification": "data",
+          "gameObject": "Water_Grid/TM_LkeWa",
+          "component": "Tilemap",
+          "unityClassId": "1839735485",
+          "localFileId": "132443957",
+          "field": "$/Tilemap/m_AnimatedTiles[57]/second/m_AnimationSpeed",
+          "beforeType": "decimal",
+          "afterType": "decimal",
+          "before": "2.5000002",
+          "after": "2.5",
+          "verified_csv_row": {
+            "index": "57",
+            "x": "-4",
+            "y": "-2",
+            "z": "0",
+            "float32_before": "0x40200001",
+            "float32_after": "0x40200000"
+          }
+        },
+        {
+          "classification": "data",
+          "gameObject": "Water_Grid/TM_LkeWa",
+          "component": "Tilemap",
+          "unityClassId": "1839735485",
+          "localFileId": "132443957",
+          "field": "$/Tilemap/m_AnimatedTiles[66]/second/m_AnimationSpeed",
+          "beforeType": "decimal",
+          "afterType": "decimal",
+          "before": "2.5",
+          "after": "2.5000002",
+          "verified_csv_row": {
+            "index": "66",
+            "x": "24",
+            "y": "2",
+            "z": "0",
+            "float32_before": "0x40200000",
+            "float32_after": "0x40200001"
+          }
+        },
+        {
+          "classification": "data",
+          "gameObject": "Water_Grid/TM_LkeWa",
+          "component": "Tilemap",
+          "unityClassId": "1839735485",
+          "localFileId": "132443957",
+          "field": "$/Tilemap/m_AnimatedTiles[77]/second/m_AnimationSpeed",
+          "beforeType": "decimal",
+          "afterType": "decimal",
+          "before": "2.5",
+          "after": "2.5000002",
+          "verified_csv_row": {
+            "index": "77",
+            "x": "-2",
+            "y": "6",
+            "z": "0",
+            "float32_before": "0x40200000",
+            "float32_after": "0x40200001"
+          }
+        },
+        {
+          "classification": "representation",
+          "gameObject": "Water_Grid/WaterManager",
+          "component": "MonoBehaviour Assembly-CSharp::WaterHeightmapGenerator",
+          "unityClassId": "114",
+          "localFileId": "415143967",
+          "field": "$/MonoBehaviour/useSeaCoast",
+          "beforeType": "",
+          "afterType": "",
+          "before": "(implicit 0)",
+          "after": "0"
+        },
+        {
+          "classification": "representation",
+          "gameObject": "Water_Grid/WaterManager",
+          "component": "MonoBehaviour Assembly-CSharp::WaterHeightmapGenerator",
+          "unityClassId": "114",
+          "localFileId": "415143967",
+          "field": "$/MonoBehaviour/seaCoastCorner",
+          "beforeType": "",
+          "afterType": "",
+          "before": "(implicit {x: 0, y: 0})",
+          "after": "{x: 0, y: 0}"
+        },
+        {
+          "classification": "data",
+          "gameObject": "Water_Grid/TM_Sae (1)",
+          "component": "Tilemap",
+          "unityClassId": "1839735485",
+          "localFileId": "1589997759",
+          "field": "$/Tilemap/m_AnimatedTiles[20]/second/m_AnimationSpeed",
+          "beforeType": "decimal",
+          "afterType": "decimal",
+          "before": "2.5",
+          "after": "2.5000002",
+          "verified_csv_row": {
+            "index": "20",
+            "x": "34",
+            "y": "-130",
+            "z": "0",
+            "float32_before": "0x40200000",
+            "float32_after": "0x40200001"
+          }
+        },
+        {
+          "classification": "data",
+          "gameObject": "Water_Grid/TM_Sae (1)",
+          "component": "Tilemap",
+          "unityClassId": "1839735485",
+          "localFileId": "1589997759",
+          "field": "$/Tilemap/m_AnimatedTiles[38]/second/m_AnimationSpeed",
+          "beforeType": "decimal",
+          "afterType": "decimal",
+          "before": "2.5",
+          "after": "2.5000002",
+          "verified_csv_row": {
+            "index": "38",
+            "x": "52",
+            "y": "-130",
+            "z": "0",
+            "float32_before": "0x40200000",
+            "float32_after": "0x40200001"
+          }
+        },
+        {
+          "classification": "data",
+          "gameObject": "Water_Grid/TM_Sae (1)",
+          "component": "Tilemap",
+          "unityClassId": "1839735485",
+          "localFileId": "1589997759",
+          "field": "$/Tilemap/m_AnimatedTiles[60]/second/m_AnimationSpeed",
+          "beforeType": "decimal",
+          "afterType": "decimal",
+          "before": "2.5",
+          "after": "2.5000002",
+          "verified_csv_row": {
+            "index": "60",
+            "x": "71",
+            "y": "-129",
+            "z": "0",
+            "float32_before": "0x40200000",
+            "float32_after": "0x40200001"
+          }
+        },
+        {
+          "classification": "data",
+          "gameObject": "Water_Grid/TM_Sae (1)",
+          "component": "Tilemap",
+          "unityClassId": "1839735485",
+          "localFileId": "1589997759",
+          "field": "$/Tilemap/m_AnimatedTiles[65]/second/m_AnimationSpeed",
+          "beforeType": "decimal",
+          "afterType": "decimal",
+          "before": "2.5000002",
+          "after": "2.5",
+          "verified_csv_row": {
+            "index": "65",
+            "x": "76",
+            "y": "-129",
+            "z": "0",
+            "float32_before": "0x40200001",
+            "float32_after": "0x40200000"
+          }
+        },
+        {
+          "classification": "data",
+          "gameObject": "Water_Grid/TM_Sae (1)",
+          "component": "Tilemap",
+          "unityClassId": "1839735485",
+          "localFileId": "1589997759",
+          "field": "$/Tilemap/m_AnimatedTiles[98]/second/m_AnimationSpeed",
+          "beforeType": "decimal",
+          "afterType": "decimal",
+          "before": "2.5000002",
+          "after": "2.5",
+          "verified_csv_row": {
+            "index": "98",
+            "x": "12",
+            "y": "-128",
+            "z": "0",
+            "float32_before": "0x40200001",
+            "float32_after": "0x40200000"
+          }
+        },
+        {
+          "classification": "data",
+          "gameObject": "Water_Grid/TM_Sae (1)",
+          "component": "Tilemap",
+          "unityClassId": "1839735485",
+          "localFileId": "1589997759",
+          "field": "$/Tilemap/m_AnimatedTiles[111]/second/m_AnimationSpeed",
+          "beforeType": "decimal",
+          "afterType": "decimal",
+          "before": "2.5000002",
+          "after": "2.5",
+          "verified_csv_row": {
+            "index": "111",
+            "x": "119",
+            "y": "-128",
+            "z": "0",
+            "float32_before": "0x40200001",
+            "float32_after": "0x40200000"
+          }
+        },
+        {
+          "classification": "data",
+          "gameObject": "Water_Grid/TM_Sae (1)",
+          "component": "Tilemap",
+          "unityClassId": "1839735485",
+          "localFileId": "1589997759",
+          "field": "$/Tilemap/m_AnimatedTiles[124]/second/m_AnimationSpeed",
+          "beforeType": "decimal",
+          "afterType": "decimal",
+          "before": "2.5",
+          "after": "2.5000002",
+          "verified_csv_row": {
+            "index": "124",
+            "x": "126",
+            "y": "-125",
+            "z": "0",
+            "float32_before": "0x40200000",
+            "float32_after": "0x40200001"
+          }
+        },
+        {
+          "classification": "data",
+          "gameObject": "Water_Grid/TM_Sae (1)",
+          "component": "Tilemap",
+          "unityClassId": "1839735485",
+          "localFileId": "1589997759",
+          "field": "$/Tilemap/m_AnimatedTiles[138]/second/m_AnimationSpeed",
+          "beforeType": "decimal",
+          "afterType": "decimal",
+          "before": "2.5000002",
+          "after": "2.5",
+          "verified_csv_row": {
+            "index": "138",
+            "x": "11",
+            "y": "-120",
+            "z": "0",
+            "float32_before": "0x40200001",
+            "float32_after": "0x40200000"
+          }
+        },
+        {
+          "classification": "data",
+          "gameObject": "Water_Grid/TM_Sae (1)",
+          "component": "Tilemap",
+          "unityClassId": "1839735485",
+          "localFileId": "1589997759",
+          "field": "$/Tilemap/m_AnimatedTiles[153]/second/m_AnimationSpeed",
+          "beforeType": "decimal",
+          "afterType": "decimal",
+          "before": "2.5000002",
+          "after": "2.5",
+          "verified_csv_row": {
+            "index": "153",
+            "x": "134",
+            "y": "-115",
+            "z": "0",
+            "float32_before": "0x40200001",
+            "float32_after": "0x40200000"
+          }
+        },
+        {
+          "classification": "data",
+          "gameObject": "Water_Grid/TM_Sae (1)",
+          "component": "Tilemap",
+          "unityClassId": "1839735485",
+          "localFileId": "1589997759",
+          "field": "$/Tilemap/m_AnimatedTiles[210]/second/m_AnimationSpeed",
+          "beforeType": "decimal",
+          "afterType": "decimal",
+          "before": "2.5000002",
+          "after": "2.5",
+          "verified_csv_row": {
+            "index": "210",
+            "x": "145",
+            "y": "-93",
+            "z": "0",
+            "float32_before": "0x40200001",
+            "float32_after": "0x40200000"
+          }
+        },
+        {
+          "classification": "data",
+          "gameObject": "Water_Grid/TM_Sae (1)",
+          "component": "Tilemap",
+          "unityClassId": "1839735485",
+          "localFileId": "1589997759",
+          "field": "$/Tilemap/m_AnimatedTiles[236]/second/m_AnimationSpeed",
+          "beforeType": "decimal",
+          "afterType": "decimal",
+          "before": "2.5",
+          "after": "2.5000002",
+          "verified_csv_row": {
+            "index": "236",
+            "x": "28",
+            "y": "-89",
+            "z": "0",
+            "float32_before": "0x40200000",
+            "float32_after": "0x40200001"
+          }
+        },
+        {
+          "classification": "data",
+          "gameObject": "Water_Grid/TM_Sae (1)",
+          "component": "Tilemap",
+          "unityClassId": "1839735485",
+          "localFileId": "1589997759",
+          "field": "$/Tilemap/m_AnimatedTiles[248]/second/m_AnimationSpeed",
+          "beforeType": "decimal",
+          "afterType": "decimal",
+          "before": "2.5",
+          "after": "2.5000002",
+          "verified_csv_row": {
+            "index": "248",
+            "x": "84",
+            "y": "-89",
+            "z": "0",
+            "float32_before": "0x40200000",
+            "float32_after": "0x40200001"
+          }
+        },
+        {
+          "classification": "data",
+          "gameObject": "Water_Grid/TM_Sae (1)",
+          "component": "Tilemap",
+          "unityClassId": "1839735485",
+          "localFileId": "1589997759",
+          "field": "$/Tilemap/m_AnimatedTiles[268]/second/m_AnimationSpeed",
+          "beforeType": "decimal",
+          "afterType": "decimal",
+          "before": "2.5000002",
+          "after": "2.5",
+          "verified_csv_row": {
+            "index": "268",
+            "x": "67",
+            "y": "-88",
+            "z": "0",
+            "float32_before": "0x40200001",
+            "float32_after": "0x40200000"
+          }
+        },
+        {
+          "classification": "data",
+          "gameObject": "Water_Grid/TM_Sae (1)",
+          "component": "Tilemap",
+          "unityClassId": "1839735485",
+          "localFileId": "1589997759",
+          "field": "$/Tilemap/m_AnimatedTiles[309]/second/m_AnimationSpeed",
+          "beforeType": "decimal",
+          "afterType": "decimal",
+          "before": "2.5",
+          "after": "2.5000002",
+          "verified_csv_row": {
+            "index": "309",
+            "x": "89",
+            "y": "-85",
+            "z": "0",
+            "float32_before": "0x40200000",
+            "float32_after": "0x40200001"
+          }
+        },
+        {
+          "classification": "data",
+          "gameObject": "Water_Grid/TM_Sae (1)",
+          "component": "Tilemap",
+          "unityClassId": "1839735485",
+          "localFileId": "1589997759",
+          "field": "$/Tilemap/m_AnimatedTiles[311]/second/m_AnimationSpeed",
+          "beforeType": "decimal",
+          "afterType": "decimal",
+          "before": "2.5000002",
+          "after": "2.5",
+          "verified_csv_row": {
+            "index": "311",
+            "x": "145",
+            "y": "-85",
+            "z": "0",
+            "float32_before": "0x40200001",
+            "float32_after": "0x40200000"
+          }
+        },
+        {
+          "classification": "data",
+          "gameObject": "Water_Grid/TM_Sae (1)",
+          "component": "Tilemap",
+          "unityClassId": "1839735485",
+          "localFileId": "1589997759",
+          "field": "$/Tilemap/m_AnimatedTiles[342]/second/m_AnimationSpeed",
+          "beforeType": "decimal",
+          "afterType": "decimal",
+          "before": "2.5",
+          "after": "2.5000002",
+          "verified_csv_row": {
+            "index": "342",
+            "x": "90",
+            "y": "-70",
+            "z": "0",
+            "float32_before": "0x40200000",
+            "float32_after": "0x40200001"
+          }
+        },
+        {
+          "classification": "data",
+          "gameObject": "Water_Grid/TM_Sae (1)",
+          "component": "Tilemap",
+          "unityClassId": "1839735485",
+          "localFileId": "1589997759",
+          "field": "$/Tilemap/m_AnimatedTiles[367]/second/m_AnimationSpeed",
+          "beforeType": "decimal",
+          "afterType": "decimal",
+          "before": "2.5000002",
+          "after": "2.5",
+          "verified_csv_row": {
+            "index": "367",
+            "x": "145",
+            "y": "-60",
+            "z": "0",
+            "float32_before": "0x40200001",
+            "float32_after": "0x40200000"
+          }
+        },
+        {
+          "classification": "data",
+          "gameObject": "Water_Grid/TM_Sae (1)",
+          "component": "Tilemap",
+          "unityClassId": "1839735485",
+          "localFileId": "1589997759",
+          "field": "$/Tilemap/m_AnimatedTiles[394]/second/m_AnimationSpeed",
+          "beforeType": "decimal",
+          "afterType": "decimal",
+          "before": "2.5000002",
+          "after": "2.5",
+          "verified_csv_row": {
+            "index": "394",
+            "x": "91",
+            "y": "-47",
+            "z": "0",
+            "float32_before": "0x40200001",
+            "float32_after": "0x40200000"
+          }
+        },
+        {
+          "classification": "data",
+          "gameObject": "Water_Grid/TM_Sae (1)",
+          "component": "Tilemap",
+          "unityClassId": "1839735485",
+          "localFileId": "1589997759",
+          "field": "$/Tilemap/m_AnimatedTiles[406]/second/m_AnimationSpeed",
+          "beforeType": "decimal",
+          "afterType": "decimal",
+          "before": "2.5",
+          "after": "2.5000002",
+          "verified_csv_row": {
+            "index": "406",
+            "x": "143",
+            "y": "-42",
+            "z": "0",
+            "float32_before": "0x40200000",
+            "float32_after": "0x40200001"
+          }
+        },
+        {
+          "classification": "data",
+          "gameObject": "Water_Grid/TM_Sae (1)",
+          "component": "Tilemap",
+          "unityClassId": "1839735485",
+          "localFileId": "1589997759",
+          "field": "$/Tilemap/m_AnimatedTiles[413]/second/m_AnimationSpeed",
+          "beforeType": "decimal",
+          "afterType": "decimal",
+          "before": "2.5",
+          "after": "2.5000002",
+          "verified_csv_row": {
+            "index": "413",
+            "x": "143",
+            "y": "-39",
+            "z": "0",
+            "float32_before": "0x40200000",
+            "float32_after": "0x40200001"
+          }
+        },
+        {
+          "classification": "data",
+          "gameObject": "Water_Grid/TM_Sae (1)",
+          "component": "Tilemap",
+          "unityClassId": "1839735485",
+          "localFileId": "1589997759",
+          "field": "$/Tilemap/m_AnimatedTiles[460]/second/m_AnimationSpeed",
+          "beforeType": "decimal",
+          "afterType": "decimal",
+          "before": "2.5",
+          "after": "2.5000002",
+          "verified_csv_row": {
+            "index": "460",
+            "x": "141",
+            "y": "-17",
+            "z": "0",
+            "float32_before": "0x40200000",
+            "float32_after": "0x40200001"
+          }
+        },
+        {
+          "classification": "data",
+          "gameObject": "Water_Grid/TM_Sae (1)",
+          "component": "Tilemap",
+          "unityClassId": "1839735485",
+          "localFileId": "1589997759",
+          "field": "$/Tilemap/m_AnimatedTiles[461]/second/m_AnimationSpeed",
+          "beforeType": "decimal",
+          "afterType": "decimal",
+          "before": "2.5",
+          "after": "2.5000002",
+          "verified_csv_row": {
+            "index": "461",
+            "x": "91",
+            "y": "-16",
+            "z": "0",
+            "float32_before": "0x40200000",
+            "float32_after": "0x40200001"
+          }
+        },
+        {
+          "classification": "data",
+          "gameObject": "Water_Grid/TM_Sae (1)",
+          "component": "Tilemap",
+          "unityClassId": "1839735485",
+          "localFileId": "1589997759",
+          "field": "$/Tilemap/m_AnimatedTiles[468]/second/m_AnimationSpeed",
+          "beforeType": "decimal",
+          "afterType": "decimal",
+          "before": "2.5000002",
+          "after": "2.5",
+          "verified_csv_row": {
+            "index": "468",
+            "x": "141",
+            "y": "-13",
+            "z": "0",
+            "float32_before": "0x40200001",
+            "float32_after": "0x40200000"
+          }
+        },
+        {
+          "classification": "data",
+          "gameObject": "Water_Grid/TM_Sae (1)",
+          "component": "Tilemap",
+          "unityClassId": "1839735485",
+          "localFileId": "1589997759",
+          "field": "$/Tilemap/m_AnimatedTiles[492]/second/m_AnimationSpeed",
+          "beforeType": "decimal",
+          "afterType": "decimal",
+          "before": "2.5000002",
+          "after": "2.5",
+          "verified_csv_row": {
+            "index": "492",
+            "x": "139",
+            "y": "-3",
+            "z": "0",
+            "float32_before": "0x40200001",
+            "float32_after": "0x40200000"
+          }
+        },
+        {
+          "classification": "data",
+          "gameObject": "Water_Grid/TM_Sae (1)",
+          "component": "Tilemap",
+          "unityClassId": "1839735485",
+          "localFileId": "1589997759",
+          "field": "$/Tilemap/m_AnimatedTiles[496]/second/m_AnimationSpeed",
+          "beforeType": "decimal",
+          "afterType": "decimal",
+          "before": "2.5",
+          "after": "2.5000002",
+          "verified_csv_row": {
+            "index": "496",
+            "x": "139",
+            "y": "-2",
+            "z": "0",
+            "float32_before": "0x40200000",
+            "float32_after": "0x40200001"
+          }
+        },
+        {
+          "classification": "data",
+          "gameObject": "Water_Grid/TM_Sae (1)",
+          "component": "Tilemap",
+          "unityClassId": "1839735485",
+          "localFileId": "1589997759",
+          "field": "$/Tilemap/m_AnimatedTiles[509]/second/m_AnimationSpeed",
+          "beforeType": "decimal",
+          "afterType": "decimal",
+          "before": "2.5000002",
+          "after": "2.5",
+          "verified_csv_row": {
+            "index": "509",
+            "x": "91",
+            "y": "3",
+            "z": "0",
+            "float32_before": "0x40200001",
+            "float32_after": "0x40200000"
+          }
+        },
+        {
+          "classification": "data",
+          "gameObject": "Water_Grid/TM_Sae (1)",
+          "component": "Tilemap",
+          "unityClassId": "1839735485",
+          "localFileId": "1589997759",
+          "field": "$/Tilemap/m_AnimatedTiles[522]/second/m_AnimationSpeed",
+          "beforeType": "decimal",
+          "afterType": "decimal",
+          "before": "2.5000002",
+          "after": "2.5",
+          "verified_csv_row": {
+            "index": "522",
+            "x": "89",
+            "y": "7",
+            "z": "0",
+            "float32_before": "0x40200001",
+            "float32_after": "0x40200000"
+          }
+        },
+        {
+          "classification": "data",
+          "gameObject": "Water_Grid/TM_Sae (1)",
+          "component": "Tilemap",
+          "unityClassId": "1839735485",
+          "localFileId": "1589997759",
+          "field": "$/Tilemap/m_AnimatedTiles[524]/second/m_AnimationSpeed",
+          "beforeType": "decimal",
+          "afterType": "decimal",
+          "before": "2.5000002",
+          "after": "2.5",
+          "verified_csv_row": {
+            "index": "524",
+            "x": "132",
+            "y": "7",
+            "z": "0",
+            "float32_before": "0x40200001",
+            "float32_after": "0x40200000"
+          }
+        },
+        {
+          "classification": "data",
+          "gameObject": "Water_Grid/TM_Sae",
+          "component": "Tilemap",
+          "unityClassId": "1839735485",
+          "localFileId": "2136305587",
+          "field": "$/Tilemap/m_AnimatedTiles[43]/second/m_AnimationSpeed",
+          "beforeType": "decimal",
+          "afterType": "decimal",
+          "before": "2.5",
+          "after": "2.5000002",
+          "verified_csv_row": {
+            "index": "43",
+            "x": "57",
+            "y": "-130",
+            "z": "0",
+            "float32_before": "0x40200000",
+            "float32_after": "0x40200001"
+          }
+        },
+        {
+          "classification": "data",
+          "gameObject": "Water_Grid/TM_Sae",
+          "component": "Tilemap",
+          "unityClassId": "1839735485",
+          "localFileId": "2136305587",
+          "field": "$/Tilemap/m_AnimatedTiles[67]/second/m_AnimationSpeed",
+          "beforeType": "decimal",
+          "afterType": "decimal",
+          "before": "2.5000002",
+          "after": "2.5",
+          "verified_csv_row": {
+            "index": "67",
+            "x": "78",
+            "y": "-129",
+            "z": "0",
+            "float32_before": "0x40200001",
+            "float32_after": "0x40200000"
+          }
+        },
+        {
+          "classification": "data",
+          "gameObject": "Water_Grid/TM_Sae",
+          "component": "Tilemap",
+          "unityClassId": "1839735485",
+          "localFileId": "2136305587",
+          "field": "$/Tilemap/m_AnimatedTiles[85]/second/m_AnimationSpeed",
+          "beforeType": "decimal",
+          "afterType": "decimal",
+          "before": "2.5000002",
+          "after": "2.5",
+          "verified_csv_row": {
+            "index": "85",
+            "x": "96",
+            "y": "-129",
+            "z": "0",
+            "float32_before": "0x40200001",
+            "float32_after": "0x40200000"
+          }
+        },
+        {
+          "classification": "data",
+          "gameObject": "Water_Grid/TM_Sae",
+          "component": "Tilemap",
+          "unityClassId": "1839735485",
+          "localFileId": "2136305587",
+          "field": "$/Tilemap/m_AnimatedTiles[111]/second/m_AnimationSpeed",
+          "beforeType": "decimal",
+          "afterType": "decimal",
+          "before": "2.5000002",
+          "after": "2.5",
+          "verified_csv_row": {
+            "index": "111",
+            "x": "119",
+            "y": "-128",
+            "z": "0",
+            "float32_before": "0x40200001",
+            "float32_after": "0x40200000"
+          }
+        },
+        {
+          "classification": "data",
+          "gameObject": "Water_Grid/TM_Sae",
+          "component": "Tilemap",
+          "unityClassId": "1839735485",
+          "localFileId": "2136305587",
+          "field": "$/Tilemap/m_AnimatedTiles[113]/second/m_AnimationSpeed",
+          "beforeType": "decimal",
+          "afterType": "decimal",
+          "before": "2.5",
+          "after": "2.5000002",
+          "verified_csv_row": {
+            "index": "113",
+            "x": "119",
+            "y": "-127",
+            "z": "0",
+            "float32_before": "0x40200000",
+            "float32_after": "0x40200001"
+          }
+        },
+        {
+          "classification": "data",
+          "gameObject": "Water_Grid/TM_Sae",
+          "component": "Tilemap",
+          "unityClassId": "1839735485",
+          "localFileId": "2136305587",
+          "field": "$/Tilemap/m_AnimatedTiles[167]/second/m_AnimationSpeed",
+          "beforeType": "decimal",
+          "afterType": "decimal",
+          "before": "2.5000002",
+          "after": "2.5",
+          "verified_csv_row": {
+            "index": "167",
+            "x": "138",
+            "y": "-110",
+            "z": "0",
+            "float32_before": "0x40200001",
+            "float32_after": "0x40200000"
+          }
+        },
+        {
+          "classification": "data",
+          "gameObject": "Water_Grid/TM_Sae",
+          "component": "Tilemap",
+          "unityClassId": "1839735485",
+          "localFileId": "2136305587",
+          "field": "$/Tilemap/m_AnimatedTiles[179]/second/m_AnimationSpeed",
+          "beforeType": "decimal",
+          "afterType": "decimal",
+          "before": "2.5000002",
+          "after": "2.5",
+          "verified_csv_row": {
+            "index": "179",
+            "x": "11",
+            "y": "-105",
+            "z": "0",
+            "float32_before": "0x40200001",
+            "float32_after": "0x40200000"
+          }
+        },
+        {
+          "classification": "data",
+          "gameObject": "Water_Grid/TM_Sae",
+          "component": "Tilemap",
+          "unityClassId": "1839735485",
+          "localFileId": "2136305587",
+          "field": "$/Tilemap/m_AnimatedTiles[182]/second/m_AnimationSpeed",
+          "beforeType": "decimal",
+          "afterType": "decimal",
+          "before": "2.5000002",
+          "after": "2.5",
+          "verified_csv_row": {
+            "index": "182",
+            "x": "11",
+            "y": "-104",
+            "z": "0",
+            "float32_before": "0x40200001",
+            "float32_after": "0x40200000"
+          }
+        },
+        {
+          "classification": "data",
+          "gameObject": "Water_Grid/TM_Sae",
+          "component": "Tilemap",
+          "unityClassId": "1839735485",
+          "localFileId": "2136305587",
+          "field": "$/Tilemap/m_AnimatedTiles[184]/second/m_AnimationSpeed",
+          "beforeType": "decimal",
+          "afterType": "decimal",
+          "before": "2.5000002",
+          "after": "2.5",
+          "verified_csv_row": {
+            "index": "184",
+            "x": "143",
+            "y": "-104",
+            "z": "0",
+            "float32_before": "0x40200001",
+            "float32_after": "0x40200000"
+          }
+        },
+        {
+          "classification": "data",
+          "gameObject": "Water_Grid/TM_Sae",
+          "component": "Tilemap",
+          "unityClassId": "1839735485",
+          "localFileId": "2136305587",
+          "field": "$/Tilemap/m_AnimatedTiles[189]/second/m_AnimationSpeed",
+          "beforeType": "decimal",
+          "afterType": "decimal",
+          "before": "2.5000002",
+          "after": "2.5",
+          "verified_csv_row": {
+            "index": "189",
+            "x": "144",
+            "y": "-102",
+            "z": "0",
+            "float32_before": "0x40200001",
+            "float32_after": "0x40200000"
+          }
+        },
+        {
+          "classification": "data",
+          "gameObject": "Water_Grid/TM_Sae",
+          "component": "Tilemap",
+          "unityClassId": "1839735485",
+          "localFileId": "2136305587",
+          "field": "$/Tilemap/m_AnimatedTiles[203]/second/m_AnimationSpeed",
+          "beforeType": "decimal",
+          "afterType": "decimal",
+          "before": "2.5000002",
+          "after": "2.5",
+          "verified_csv_row": {
+            "index": "203",
+            "x": "145",
+            "y": "-96",
+            "z": "0",
+            "float32_before": "0x40200001",
+            "float32_after": "0x40200000"
+          }
+        },
+        {
+          "classification": "data",
+          "gameObject": "Water_Grid/TM_Sae",
+          "component": "Tilemap",
+          "unityClassId": "1839735485",
+          "localFileId": "2136305587",
+          "field": "$/Tilemap/m_AnimatedTiles[227]/second/m_AnimationSpeed",
+          "beforeType": "decimal",
+          "afterType": "decimal",
+          "before": "2.5000002",
+          "after": "2.5",
+          "verified_csv_row": {
+            "index": "227",
+            "x": "17",
+            "y": "-89",
+            "z": "0",
+            "float32_before": "0x40200001",
+            "float32_after": "0x40200000"
+          }
+        },
+        {
+          "classification": "data",
+          "gameObject": "Water_Grid/TM_Sae",
+          "component": "Tilemap",
+          "unityClassId": "1839735485",
+          "localFileId": "2136305587",
+          "field": "$/Tilemap/m_AnimatedTiles[272]/second/m_AnimationSpeed",
+          "beforeType": "decimal",
+          "afterType": "decimal",
+          "before": "2.5",
+          "after": "2.5000002",
+          "verified_csv_row": {
+            "index": "272",
+            "x": "71",
+            "y": "-88",
+            "z": "0",
+            "float32_before": "0x40200000",
+            "float32_after": "0x40200001"
+          }
+        },
+        {
+          "classification": "data",
+          "gameObject": "Water_Grid/TM_Sae",
+          "component": "Tilemap",
+          "unityClassId": "1839735485",
+          "localFileId": "2136305587",
+          "field": "$/Tilemap/m_AnimatedTiles[339]/second/m_AnimationSpeed",
+          "beforeType": "decimal",
+          "afterType": "decimal",
+          "before": "2.5000002",
+          "after": "2.5",
+          "verified_csv_row": {
+            "index": "339",
+            "x": "145",
+            "y": "-72",
+            "z": "0",
+            "float32_before": "0x40200001",
+            "float32_after": "0x40200000"
+          }
+        },
+        {
+          "classification": "data",
+          "gameObject": "Water_Grid/TM_Sae",
+          "component": "Tilemap",
+          "unityClassId": "1839735485",
+          "localFileId": "2136305587",
+          "field": "$/Tilemap/m_AnimatedTiles[376]/second/m_AnimationSpeed",
+          "beforeType": "decimal",
+          "afterType": "decimal",
+          "before": "2.5",
+          "after": "2.5000002",
+          "verified_csv_row": {
+            "index": "376",
+            "x": "144",
+            "y": "-56",
+            "z": "0",
+            "float32_before": "0x40200000",
+            "float32_after": "0x40200001"
+          }
+        },
+        {
+          "classification": "data",
+          "gameObject": "Water_Grid/TM_Sae",
+          "component": "Tilemap",
+          "unityClassId": "1839735485",
+          "localFileId": "2136305587",
+          "field": "$/Tilemap/m_AnimatedTiles[481]/second/m_AnimationSpeed",
+          "beforeType": "decimal",
+          "afterType": "decimal",
+          "before": "2.5000002",
+          "after": "2.5",
+          "verified_csv_row": {
+            "index": "481",
+            "x": "90",
+            "y": "-7",
+            "z": "0",
+            "float32_before": "0x40200001",
+            "float32_after": "0x40200000"
+          }
+        },
+        {
+          "classification": "data",
+          "gameObject": "Water_Grid/TM_Sae",
+          "component": "Tilemap",
+          "unityClassId": "1839735485",
+          "localFileId": "2136305587",
+          "field": "$/Tilemap/m_AnimatedTiles[518]/second/m_AnimationSpeed",
+          "beforeType": "decimal",
+          "afterType": "decimal",
+          "before": "2.5000002",
+          "after": "2.5",
+          "verified_csv_row": {
+            "index": "518",
+            "x": "134",
+            "y": "5",
+            "z": "0",
+            "float32_before": "0x40200001",
+            "float32_after": "0x40200000"
+          }
+        },
+        {
+          "classification": "data",
+          "gameObject": "Water_Grid/TM_Sae",
+          "component": "Tilemap",
+          "unityClassId": "1839735485",
+          "localFileId": "2136305587",
+          "field": "$/Tilemap/m_AnimatedTiles[526]/second/m_AnimationSpeed",
+          "beforeType": "decimal",
+          "afterType": "decimal",
+          "before": "2.5000002",
+          "after": "2.5",
+          "verified_csv_row": {
+            "index": "526",
+            "x": "130",
+            "y": "8",
+            "z": "0",
+            "float32_before": "0x40200001",
+            "float32_after": "0x40200000"
+          }
+        },
+        {
+          "classification": "data",
+          "gameObject": "Water_Grid/TM_Sae",
+          "component": "Tilemap",
+          "unityClassId": "1839735485",
+          "localFileId": "2136305587",
+          "field": "$/Tilemap/m_AnimatedTiles[532]/second/m_AnimationSpeed",
+          "beforeType": "decimal",
+          "afterType": "decimal",
+          "before": "2.5000002",
+          "after": "2.5",
+          "verified_csv_row": {
+            "index": "532",
+            "x": "130",
+            "y": "10",
+            "z": "0",
+            "float32_before": "0x40200001",
+            "float32_after": "0x40200000"
+          }
+        },
+        {
+          "classification": "data",
+          "gameObject": "Water_Grid/TM_Sae",
+          "component": "Tilemap",
+          "unityClassId": "1839735485",
+          "localFileId": "2136305587",
+          "field": "$/Tilemap/m_AnimatedTiles[550]/second/m_AnimationSpeed",
+          "beforeType": "decimal",
+          "afterType": "decimal",
+          "before": "2.5000002",
+          "after": "2.5",
+          "verified_csv_row": {
+            "index": "550",
+            "x": "95",
+            "y": "13",
+            "z": "0",
+            "float32_before": "0x40200001",
+            "float32_after": "0x40200000"
+          }
+        },
+        {
+          "classification": "data",
+          "gameObject": "Water_Grid/TM_Sae",
+          "component": "Tilemap",
+          "unityClassId": "1839735485",
+          "localFileId": "2136305587",
+          "field": "$/Tilemap/m_AnimatedTiles[574]/second/m_AnimationSpeed",
+          "beforeType": "decimal",
+          "afterType": "decimal",
+          "before": "2.5",
+          "after": "2.5000002",
+          "verified_csv_row": {
+            "index": "574",
+            "x": "119",
+            "y": "13",
+            "z": "0",
+            "float32_before": "0x40200000",
+            "float32_after": "0x40200001"
+          }
+        }
+      ],
+      "errors": [],
+      "counts": {
+        "data": 55,
+        "representation": 2
+      },
+      "strict_pass": false,
+      "csv_rows_matched": 55
+    }
+  ],
+  "validated_against_independent_csv": true,
+  "compiled_assembly_sha256": "485f65f73e3d3e5fdc0769f96034c53bb6932b4340f141d3a2d41b74c1f2a4f9",
+  "process_exit_code": 0,
+  "sha256_after": {
+    "Assets/Scenes/Map.unity": "f7ede469f3ac72291c4e2fdaa64639f291ebcbf47deddd945dc3e1b25fa8e670",
+    "Assets/Scenes/Map.unity.meta": "204f446bc13539151c15af875550a7fa6f791662e967572a1b4b06fd0005dad1",
+    "Assets/Scripts/WaterHeightmapGenerator.cs": "1068fdbd614abaa4086eb1c9b6df195b84c9b35ce2584cc2a8fff0f4d6411212",
+    "Assets/Sprites/Water/WaterMaterialNew.mat": "bb40f86e78de27f4c2c7aa075f7ea437888dfd4b116c0e17bd4b81267aea6b0d",
+    "Assets/Sprites/Water/WaterMaterialNew.mat.meta": "f90845a161637f8872eedf5c046582e691f545d34f261746657f214b24945243",
+    "Assets/Sprites/Water/GeneratedHeightMap.png": "9abc8131dd8f3a9c920be4aa68e22c0fadeac6e24bd48fea57d9dc5cb830c503",
+    "Assets/Sprites/Water/GeneratedHeightMap.png.meta": "67f819a63dbf4aeac161c8b5edbf716a7f1380e6fea3eea96f15b33a74f87e85",
+    "Assets/Sprites/Water/WaterShader.shadergraph": "f9a49cb130b2b4383eacba1f2437712f56a53067241747ad9970c3debed9d0f9",
+    "Assets/Sprites/Water/WaterShader.shadergraph.meta": "c65cc88a828e781172047e080afcb6703035c5ab41f5b4d6f4b0f66df51eb348",
+    "Assets/Sprites/Water/FoamSubGraph.shadersubgraph": "20374465945810755e78a81c54c6030538774a7fe54d708d2737b855fde9b311",
+    "Assets/Sprites/Water/FoamSubGraph.shadersubgraph.meta": "0c9afd13e7d5177565db8b566a4520b1797a360232dcf15ae5c10066851b6879",
+    "Assets/Sprites/Water/CausticSubGraph.shadersubgraph": "1657c5a2e15bf7804fa6dde6813cd81e1121e36d879b995992d39e15dbcaa3dd",
+    "Assets/Sprites/Water/CausticSubGraph.shadersubgraph.meta": "f8a0a2e7615987cbcc7ad6593808fc4c70d9b2da2435dff390934e607a65665d",
+    "Assets/Sprites/Water/SpecularSubGraph.shadersubgraph": "8809ff7af0008c728f96c1b1e3ba1c612ea676a8bf0416078138285ec5cde8f4",
+    "Assets/Sprites/Water/SpecularSubGraph.shadersubgraph.meta": "a4431a85e30d8649a08c126dca6edcc0d4ba9fc1c29f8fd23d62ed261291884c",
+    "Assets/Sand Fade/SG_SandFade.shadergraph": "0607e4400280d4d43948c51f635f55f305a76a5c4d1268863e342c5f77fa7ae4",
+    "Assets/Sand Fade/SG_SandFade.shadergraph.meta": "31ef11e05433c8f2bab9ae0b801a325449654000ec8d5fd629e12123c79ab47b",
+    "Assets/Sprites/Water/FoamMaterial.mat": "d02521ada5cb189d6f34ab574d1391cbe2c460854e4f604def9277efd32c247d",
+    "Assets/Sprites/Water/FoamMaterial.mat.meta": "78adce287eeeafad3528447fe0a2505bd34824959abcd3044837ff37bc591d54",
+    "Assets/Scripts/WaterHeightmapGenerator.cs.meta": "9e7ec73a400a7384361927d00b334af6e5014312277e5dcdacd9df3a8d2d1343",
+    "backup-water-stage1-20261215T075419Z-209be078d2b24c3c9ac0ab83495216d3/Assets/Scenes/Map.unity": "f7ede469f3ac72291c4e2fdaa64639f291ebcbf47deddd945dc3e1b25fa8e670"
+  },
+  "protected_mismatches": [],
+  "editor_script_after_sha256": "6f947f9a9eda4081e46537838a0beff463ab27e6878683bcee3494a713842cb3",
+  "evidence_after": {
+    "01-copy-before-open.unity": "f7ede469f3ac72291c4e2fdaa64639f291ebcbf47deddd945dc3e1b25fa8e670",
+    "02-copy-after-unity-save.unity": "febe9e859d46cb3bee29a71299fa43873b9c5a24e6b6f0b586de4a9862b40544"
+  }
+}

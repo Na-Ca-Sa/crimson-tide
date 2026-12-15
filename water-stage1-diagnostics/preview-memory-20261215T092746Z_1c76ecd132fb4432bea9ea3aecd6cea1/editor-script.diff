@@ -1,0 +1,304 @@
+--- before/Assets/Editor/CrimsonTideSeaDepthStageOne.cs
++++ after/Assets/Editor/CrimsonTideSeaDepthStageOne.cs
+@@ -18,8 +18,8 @@
+     private const string MenuPath = "Tools/Water/Bake Sea Depth Preview";
+     private const string OfficialScene = "Assets/Scenes/Map.unity";
+     private const string BackupScene = "backup-water-stage1-20261215T075419Z-209be078d2b24c3c9ac0ab83495216d3/Assets/Scenes/Map.unity";
+-    private const string StageFolder = "Assets/Sprites/Water/__SeaDepthPreview_20261215T091602Z_1c9048df833e45018a59a9cdd4552968";
+-    private const string Diagnostics = "water-stage1-diagnostics/preview-bake-20261215T091602Z_1c9048df833e45018a59a9cdd4552968";
++    private const string StageFolder = "Assets/Sprites/Water/__SeaDepthMemory_20261215T092746Z_1c76ecd132fb4432bea9ea3aecd6cea1";
++    private const string Diagnostics = "water-stage1-diagnostics/preview-memory-20261215T092746Z_1c76ecd132fb4432bea9ea3aecd6cea1";
+     private const string BaselineScene = "water-stage1-diagnostics/scene-control-20261215T083936Z_c1d3269dbc7c4a64abff74c1a85afa55/02-copy-after-unity-save.unity";
+     private const string BaselineSceneSha256 = "febe9e859d46cb3bee29a71299fa43873b9c5a24e6b6f0b586de4a9862b40544";
+     private const string BaselineReport = "water-stage1-diagnostics/unity-save-baseline-20261215T091248Z-297fb6a0cf544f899af31a96b868cd7f/unity-save-baseline.json";
+@@ -55,6 +55,7 @@
+                 "Map no longer matches the independent backup.");
+             RunComparisonTests(report);
+             RunPreviewGateTests(report);
++            RunMemoryPreviewTests(report);
+             Require(Hash(OfficialScene).SequenceEqual(Hash(BackupScene)),
+                 "Map changed while running YAML comparison tests.");
+             Debug.Log("[Sea Depth YAML Tests] PASS (" + report.simulations.Count + ")\n" +
+@@ -126,6 +127,7 @@
+             checkpoint = "simulation";
+             RunComparisonTests(report);
+             RunPreviewGateTests(report);
++            RunMemoryPreviewTests(report);
+             CopyEvidence("00-official.unity", OfficialScene);
+             CopyEvidence("00-verified-baseline.unity", BaselineScene);
+             string baselineYaml = ReadScene(BaselineScene);
+@@ -150,14 +152,11 @@
+             TilemapRenderer lakeRenderer = ValidateObjects(preview, lakeMaterial, out Tilemap sea,
+                 out seaRenderer, out manager);
+ 
+-            checkpoint = "pre-bake-serialize-memory";
+-            Require(HasSha256(PreviewScene, BaselineSceneSha256), "Opening Unity changed the preview file before its checkpoint.");
+-            Require(EditorSceneManager.SaveScene(preview, PreviewScene),
+-                "Unity could not serialize the untouched preview.");
+-            string unbakedYaml = ReadScene(PreviewScene);
+-            CopyEvidence("02-unbaked-resaved.unity", PreviewScene);
+-            checkpoint = "pre-bake-strict-comparison";
+-            CompareCheckpoint(report, "approved-baseline-to-pre-bake-memory", baselineYaml, unbakedYaml, false, null);
++            checkpoint = "opened-preview-memory";
++            Require(HasSha256(PreviewScene, BaselineSceneSha256), "Opening Unity changed the unsaved preview file.");
++            var beforeBake = CaptureTilemaps(preview, "02-opened");
++            VerifyLoadedTilemaps(report, baselineYaml, beforeBake);
++            checkpoint = "pre-bake-paths";
+             VerifyActivePreview(preview);
+             ValidateObjects(preview, lakeMaterial, out _, out _, out _);
+             VerifyOwnedPreviewFolder(stageGuid);
+@@ -198,6 +197,8 @@
+             SaveEvidence("bake-attempt.txt", "Exactly one call to the sea heightmap generator on the preview.");
+             manager.BakeHeightmapToPng();
+ 
++            checkpoint = "after-generator-memory";
++            VerifySameTilemaps(report, "generator-memory-delta", beforeBake, CaptureTilemaps(preview, "03-after-generator"));
+             Vector3 origin = sea.CellToWorld(OriginCell);
+             Texture2D depth = AssetDatabase.LoadAssetAtPath<Texture2D>(SeaHeightPath);
+             TextureImporter importer = AssetImporter.GetAtPath(SeaHeightPath) as TextureImporter;
+@@ -239,21 +240,19 @@
+                     lakeMaterial.ComputeCRC() == lakeCrc,
+                 "The preview lake no longer points to the original assets.");
+ 
++            checkpoint = "after-material-memory";
++            VerifySameTilemaps(report, "assignment-memory-delta", beforeBake, CaptureTilemaps(preview, "04-after-assignment"));
++            Require(HasSha256(PreviewScene, BaselineSceneSha256),
++                "The preview file was saved unexpectedly.");
+             EditorSceneManager.MarkSceneDirty(preview);
+-            Require(SceneManager.GetActiveScene().path == PreviewScene && SceneManager.sceneCount == 1 &&
+-                    EditorSceneManager.SaveScene(preview, PreviewScene), "Unity could not save the preview scene.");
+-            string bakedYaml = ReadScene(PreviewScene);
+-            CopyEvidence("03-baked-preview.unity", PreviewScene);
+-            checkpoint = "compare-baked";
+-            string seaGuid = AssetDatabase.AssetPathToGUID(SeaMaterialPath);
+-            CompareCheckpoint(report, "unbaked-to-baked", unbakedYaml, bakedYaml, true, seaGuid);
++            SaveEvidence("unsaved-preview.txt", "Only the assets have been saved. Scene state for review is in memory.");
+             Require(Hash(OfficialScene).SequenceEqual(officialHash) && Hash(BackupScene).SequenceEqual(officialHash) &&
+                     lakeFiles.Select((path, index) => Hash(path).SequenceEqual(lakeHashes[index])).All(same => same),
+                 "The official map, its independent backup, or the lake assets changed while baking.");
+ 
+             report.result = "passed";
+             WriteReport(report);
+-            Debug.Log("[Sea Depth Preview] PASS. Map_Preview is open. " +
++            Debug.Log("[Sea Depth Preview] PASS. Map_Preview is open in Edit mode with unsaved Scene changes. " +
+                       "Sea texture 146x146, origin (9,-131), scale 1/146, linear, bilinear, clamp, uncompressed. " +
+                       "Sample depths, material parity, Scene diff, original Scene and lake hashes verified.");
+         }
+@@ -373,6 +372,217 @@
+                 !IsReadyPreview(PreviewScene, PreviewScene, 1, false, false),
+             "Simulation failed: scene guard conditions");
+         report.simulations.Add("preview rejects official, multiple, dirty and unloaded scenes: PASS");
++    }
++
++    private sealed class MemoryTilemap
++    {
++        public string name;
++        public string tilemap;
++        public string transform;
++    }
++
++    private static Dictionary<string, MemoryTilemap> CaptureTilemaps(Scene preview, string checkpoint)
++    {
++        Require(preview.path == PreviewScene && preview.isLoaded && SceneManager.sceneCount == 1 &&
++                SceneManager.GetActiveScene().path == PreviewScene && !EditorApplication.isPlayingOrWillChangePlaymode &&
++                HasSha256(PreviewScene, BaselineSceneSha256),
++            "Memory capture must read the only active, unsaved preview scene in Edit mode.");
++        var snapshots = new Dictionary<string, MemoryTilemap>(StringComparer.Ordinal);
++        foreach (var tilemap in preview.GetRootGameObjects().SelectMany(root => root.GetComponentsInChildren<Tilemap>(true)))
++        {
++            string id = GlobalObjectId.GetGlobalObjectIdSlow(tilemap).targetObjectId.ToString();
++            Require(id != "0" && tilemap.gameObject.scene == preview, "Unidentified preview Tilemap.");
++            var snap = new MemoryTilemap { name = tilemap.name, tilemap = EditorJsonUtility.ToJson(tilemap),
++                transform = EditorJsonUtility.ToJson(tilemap.transform) };
++            Require(!string.IsNullOrEmpty(snap.tilemap) && snap.tilemap != "{}" &&
++                    !string.IsNullOrEmpty(snap.transform) && snap.transform != "{}",
++                "Unity could not export complete in-memory Tilemap and Transform data for " + tilemap.name);
++            snapshots.Add(id, snap);
++            SaveEvidence($"{checkpoint}-{id}.tilemap.json", snap.tilemap);
++            SaveEvidence($"{checkpoint}-{id}.transform.json", snap.transform);
++        }
++        Require(snapshots.Count > 0, "No Tilemaps in the current preview.");
++        return snapshots;
++    }
++
++    private static YamlMappingNode ReadMemoryTilemap(string json)
++    {
++        var stream = new YamlStream();
++        using (var reader = new StringReader(json))
++            stream.Load(reader);
++        Require(stream.Documents.Count == 1, "Expected exactly one serialized in-memory Tilemap mapping.");
++        return Map(stream.Documents[0].RootNode);
++    }
++
++    private static List<YamlNode> ReadCellSequence(YamlMappingNode map, string field)
++    {
++        YamlNode n = Get(map, field);
++        if (n is YamlSequenceNode sequence)
++            return sequence.Children.ToList();
++        // Unity YAML writes an empty native map as {}, while its JSON can use [].
++        if (n is YamlMappingNode empty && empty.Children.Count == 0 && field == "m_AnimatedTiles")
++            return new List<YamlNode>();
++        throw new InvalidDataException("Unity did not expose the complete " + field + " cell sequence.");
++    }
++
++    private static Vector3Int ReadMemoryCell(YamlNode item)
++    {
++        var xyz = Map(Get(Map(item), "first"));
++        Require(HasPlainInt32Fields(xyz, "x", "y", "z") ||
++                (xyz.Children.Count == 3 && IsPlainNode(xyz) &&
++                 xyz.Children.All(pair => pair.Key is YamlScalarNode key &&
++                    (key.Style == ScalarStyle.DoubleQuoted || key.Style == ScalarStyle.Plain) &&
++                    IsPlainNode(key) && new[] { "x", "y", "z" }.Contains(key.Value) &&
++                    pair.Value is YamlScalarNode value && IsPlainScalar(value, value.Value) &&
++                    int.TryParse(value.Value, System.Globalization.NumberStyles.AllowLeadingSign,
++                        System.Globalization.CultureInfo.InvariantCulture, out _))),
++            "Unexpected Tilemap coordinate shape in the in-memory capture.");
++        return new Vector3Int(int.Parse(Text(Get(xyz, "x")), System.Globalization.CultureInfo.InvariantCulture),
++            int.Parse(Text(Get(xyz, "y")), System.Globalization.CultureInfo.InvariantCulture),
++            int.Parse(Text(Get(xyz, "z")), System.Globalization.CultureInfo.InvariantCulture));
++    }
++
++    private static uint ReadSpeedBits(YamlNode value)
++    {
++        Require(value is YamlScalarNode, "Unity did not expose the authored m_AnimationSpeed.");
++        var scalar = (YamlScalarNode)value;
++        Require(IsPlainScalar(scalar, scalar.Value), "m_AnimationSpeed must be a plain numerical scalar.");
++        Require(float.TryParse(scalar.Value, System.Globalization.NumberStyles.Float,
++                    System.Globalization.CultureInfo.InvariantCulture, out float speed) &&
++                !float.IsNaN(speed) && !float.IsInfinity(speed), "Unable to read precise finite m_AnimationSpeed.");
++        return BitConverter.ToUInt32(BitConverter.GetBytes(speed), 0);
++    }
++
++    private static void VerifyLoadedTilemaps(SceneReport report, string baselineYaml,
++        Dictionary<string, MemoryTilemap> snapshots)
++    {
++        const uint baselineLow = 0x40200000;
++        const uint baselineHigh = 0x40200001;
++        var seen = new HashSet<uint>();
++        var result = new Checkpoint { name = "approved-source-to-opened-memory" };
++        report.comparisons.Add(result);
++        var docs = ReadDocuments(baselineYaml);
++        var tilemapDocs = docs.records.Values.Where(doc => doc.classId == "1839735485").ToArray();
++        Require(tilemapDocs.Length == snapshots.Count && tilemapDocs.All(doc => snapshots.ContainsKey(doc.id)),
++            "Opening the preview changed the set of Tilemap component IDs.");
++
++        foreach (SceneDocument doc in tilemapDocs)
++        {
++            string owner = docs.FindPath(doc.owner);
++            var disk = Map(Get(Map(ParseBody(doc)), "Tilemap"));
++            var live = ReadMemoryTilemap(snapshots[doc.id].tilemap);
++            foreach (string field in new[] { "m_Tiles", "m_AnimatedTiles" })
++            {
++                var a = ReadCellSequence(disk, field);
++                var b = ReadCellSequence(live, field);
++                Require(a.Count == b.Count, $"Opening {owner} changed the size of {field}: {a.Count} to {b.Count}.");
++                for (int i = 0; i < a.Count; i++)
++                {
++                    Vector3Int expectedCell = ReadMemoryCell(a[i]);
++                    Vector3Int liveCell = ReadMemoryCell(b[i]);
++                    string path = "$/Tilemap/" + field + "[" + i + "]";
++                    Require(expectedCell == liveCell, $"Opening {owner} changed {path}/first: {expectedCell} to {liveCell}.");
++                    var diskValue = Map(Get(Map(a[i]), "second"));
++                    var liveValue = Map(Get(Map(b[i]), "second"));
++                    if (field == "m_Tiles")
++                    {
++                        Require(Text(Get(diskValue, "m_TileIndex")) == Text(Get(liveValue, "m_TileIndex")),
++                            $"Opening {owner} changed the tile index at {expectedCell}.");
++                        continue;
++                    }
++
++                    YamlNode diskSpeed = Get(diskValue, "m_AnimationSpeed");
++                    YamlNode liveSpeed = Get(liveValue, "m_AnimationSpeed");
++                    uint expectedBits = ReadSpeedBits(diskSpeed);
++                    uint liveBits = ReadSpeedBits(liveSpeed);
++                    if (expectedBits == liveBits)
++                        seen.Add(expectedBits);
++                    else
++                        Add(result, doc, owner, $"{path}/second/m_AnimationSpeed, cell {expectedCell}",
++                            $"{Text(diskSpeed)} (0x{expectedBits:X8})", $"{Text(liveSpeed)} (0x{liveBits:X8})", "data");
++                }
++            }
++        }
++
++        bool calibrated = seen.Contains(baselineLow) && seen.Contains(baselineHigh);
++        SaveEvidence("live-float32-calibration.txt", "Exact in-memory matches for the approved bit examples: " +
++            $"0x40200000={seen.Contains(baselineLow)}, 0x40200001={seen.Contains(baselineHigh)}.\n");
++        result.result = result.differences.Count == 0 && calibrated ? "equivalent within scope" : "different or unverified";
++        Require(calibrated, "The in-memory reader did not demonstrate both exact Float32 sample values on live tiles.");
++        Require(result.differences.Count == 0, "Opening the preview changed authored animation speed before bake.");
++    }
++
++    private static void VerifySameTilemaps(SceneReport report, string name,
++        Dictionary<string, MemoryTilemap> before, Dictionary<string, MemoryTilemap> after)
++    {
++        var result = new Checkpoint { name = name };
++        report.comparisons.Add(result);
++        foreach (string id in before.Keys.Concat(after.Keys).Distinct())
++        {
++            before.TryGetValue(id, out MemoryTilemap a);
++            after.TryGetValue(id, out MemoryTilemap b);
++            if (a != null && b != null && a.name == b.name && a.tilemap == b.tilemap && a.transform == b.transform)
++                continue;
++
++            var doc = new SceneDocument { id = id, classId = "1839735485", component = "Tilemap" };
++            if (a == null || b == null)
++            {
++                Add(result, doc, (a ?? b).name, "$component", a?.name, b?.name, "data");
++                continue;
++            }
++
++            if (a.tilemap != b.tilemap)
++                CompareNode(result, doc, a.name, "$/Tilemap", ReadMemoryTilemap(a.tilemap), ReadMemoryTilemap(b.tilemap));
++            if (a.transform != b.transform)
++            {
++                doc.classId = "4";
++                doc.component = "Transform";
++                CompareNode(result, doc, a.name, "$/Transform", ReadMemoryTilemap(a.transform), ReadMemoryTilemap(b.transform));
++            }
++
++            // The raw snapshots remain the gate even if parsed field diagnostics were inconclusive.
++            if (!result.differences.Any(diff => diff.localFileId == id))
++                Add(result, doc, a.name, "$snapshot", "previous raw state", "different raw state", "unclassified");
++        }
++        result.result = result.differences.Count == 0 ? "equivalent within scope" : "different";
++        Require(result.differences.Count == 0, "Tilemap memory changed during " + name);
++    }
++
++    private static void RunMemoryPreviewTests(SceneReport report)
++    {
++        const string json = "{\"m_AnimatedTiles\":[{\"first\":{\"x\":2,\"y\":-3,\"z\":0},\"second\":{\"m_AnimationSpeed\":2.5}}," +
++            "{\"first\":{\"x\":3,\"y\":-3,\"z\":0},\"second\":{\"m_AnimationSpeed\":2.5000002}}]}";
++        var entries = ReadCellSequence(ReadMemoryTilemap(json), "m_AnimatedTiles");
++        Require(ReadSpeedBits(Get(Map(Get(Map(entries[0]), "second")), "m_AnimationSpeed")) == 0x40200000 &&
++                ReadSpeedBits(Get(Map(Get(Map(entries[1]), "second")), "m_AnimationSpeed")) == 0x40200001,
++            "Simulation failed: memory reader loses a Float32 bit.");
++        report.simulations.Add("memory reader preserves both Float32 bit patterns: PASS");
++        Require(ReadMemoryCell(entries[0]) == new Vector3Int(2, -3, 0) &&
++                ReadMemoryCell(entries[1]) == new Vector3Int(3, -3, 0),
++            "Simulation failed: memory reader changed the Tilemap coordinates.");
++        report.simulations.Add("memory reader preserves cell coordinates and order: PASS");
++
++        var snapshots = new Dictionary<string, MemoryTilemap> {
++            { "91", new MemoryTilemap { name = "Test", tilemap = json, transform = "{}" } }
++        };
++        var comparison = new SceneReport();
++        VerifySameTilemaps(comparison, "simulation-identical-memory", snapshots, snapshots);
++        report.simulations.Add("memory guard accepts identical snapshots: PASS");
++
++        var altered = new Dictionary<string, MemoryTilemap> {
++            { "91", new MemoryTilemap { name = "Test", tilemap = json.Replace(":2.5000002", ":2.5"), transform = "{}" } }
++        };
++        bool rejected = false;
++        try
++        {
++            VerifySameTilemaps(new SceneReport(), "simulation-changed-memory", snapshots, altered);
++        }
++        catch (InvalidOperationException)
++        {
++            rejected = true;
++        }
++        Require(rejected, "Simulation failed: a single Float32 bit was accepted.");
++        report.simulations.Add("memory guard rejects a one-bit Float32 change: PASS");
+     }
+ 
+     private static TilemapRenderer ValidateObjects(Scene scene, Material lakeMaterial,
