@@ -1,6 +1,4 @@
 using UnityEngine;
-using UnityEngine.Rendering.Universal;
-using static UnityEditor.PlayerSettings;
 
 public class EnemyHealth : MonoBehaviour
 {
@@ -12,6 +10,7 @@ public class EnemyHealth : MonoBehaviour
     SpriteRenderer sr;
     Color c;
     private bool dead;
+    private Knockback knockback;
     [SerializeField] public float deadTime = 1f;
 
 
@@ -26,6 +25,8 @@ public class EnemyHealth : MonoBehaviour
     void Awake()
     {
         Instance = this;
+        if (!TryGetComponent(out knockback))
+            knockback = gameObject.AddComponent<Knockback>();
 
         sr = GetComponent<SpriteRenderer>();
         c = sr.color;
@@ -57,8 +58,16 @@ public class EnemyHealth : MonoBehaviour
         if (dead) return;
 
         currentHealth -= damage;
-        health = currentHealth;
 
         Debug.Log("Enemy HP: " + currentHealth);
+    }
+
+    public void TakeDamage(int damage, Vector2 hitDirection)
+    {
+        if (dead || currentHealth <= 0) return;
+
+        TakeDamage(damage);
+        if (damage > 0 && currentHealth > 0)
+            knockback.Push(hitDirection);
     }
 }

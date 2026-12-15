@@ -1,8 +1,11 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 
+[DefaultExecutionOrder(-50)]
 public class Gun : MonoBehaviour
 {
+    private const int MagazineCapacity = 12;
+
     public static Gun Instance;
     private Rigidbody2D rb;
     [SerializeField] private Transform firePos;
@@ -17,15 +20,22 @@ public class Gun : MonoBehaviour
     public bool IsHoldingGun;
     public bool IsHoldingAxe;
     private bool IsReloading;
+    private float reloadCompleteTime;
     public int currentAmmo;
+    private int totalAmmo;
+    private int ReserveAmmo => totalAmmo - currentAmmo;
 
-    [SerializeField] private AxeDamage axeDamage;
+    [SerializeField] private AxeAttack axeDamage;
 
     void Awake()
     {
         if (Instance == null)
         {
             Instance = this;
+            if (axeDamage == null)
+                axeDamage = GetComponentInChildren<AxeAttack>();
+            if (axeDamage == null)
+                axeDamage = gameObject.AddComponent<AxeAttack>();
         }
         else
         {
@@ -35,31 +45,86 @@ public class Gun : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        currentAmmo = maxAmmo;
+        usesHotbarSelection = Inventory.Instance != null && Inventory.Instance.HasFixedGunSlot;
+        totalAmmo = maxAmmo;
+        currentAmmo = usesHotbarSelection ? Mathf.Min(MagazineCapacity, totalAmmo) : maxAmmo;
     }
 
-    // Update is called once per frame
+    internal void AddAmmo(int amount)
+    {
+        totalAmmo += amount;
+    }
+
+    private void Update()
+    {
+        if (!usesHotbarSelection) return;
+
+        bool shouldHoldGun = Inventory.Instance != null && Inventory.Instance.IsGunSlotSelected;
+        if (shouldHoldGun == IsHoldingGun) return;
+
+        IsHoldingGun = shouldHoldGun;
+        anim.SetInteger("WeaponType", IsHoldingGun ? 1 : 0);
+        if (!IsHoldingGun)
+            EndReload();
+
+        // Play before MeleeCombat.Update so an attack from the newly selected slot can take over.
+        anim.Play(IsHoldingGun ? "Base Layer.Gun.equip_gun" : "Base Layer.Gun.unequip_gun", 0, 0f);
+        SetHotbarCursor();
+    }
+
     void LateUpdate()
     {
+        if (IsReloading && Time.time >= reloadCompleteTime)
+        {
+            currentAmmo = usesHotbarSelection ? Mathf.Min(MagazineCapacity, totalAmmo) : maxAmmo;
+            EndReload();
+            Debug.Log("Reloaded! Current Ammo: " + currentAmmo);
+        }
+
+        if (usesHotbarSelection)
+        {
+            Debug.Assert(!IsHoldingGun || !MeleeCombat.IsHoldingMelee, "Gun and melee cannot both be equipped.", this);
+            Inventory inventory = Inventory.Instance;
+            if (IsHoldingGun && Time.timeScale > 0f)
+            {
+                if (inventory != null && !inventory.IsOpen && !inventory.IsUsingMouseOnItem)
+                    Shoot();
+                StartReload();
+            }
+
+            Debug.Assert(currentAmmo >= 0 && currentAmmo <= MagazineCapacity && ReserveAmmo >= 0,
+                "Magazine ammo must fit the magazine and cannot exceed total ammo.", this);
+            if (inventory != null)
+                inventory.UpdateBulletCount(IsHoldingGun, currentAmmo, ReserveAmmo);
+
+            return;
+        }
+
         // Đang cầm vũ khí cận chiến thì cất súng.
         if (MeleeCombat.IsHoldingMelee)
         {
             IsHoldingGun = false;
+            IsHoldingAxe = false;
             return;
         }
 
-        Shoot();
         useGun();
+        useAxe();
+        Shoot();
         reload();
+        Attack();
     }
     void Shoot()
     {
-        if(Mouse.current.leftButton.isPressed && Time.time > nextShot && currentAmmo > 0 && IsHoldingGun == true && IsReloading == false && Player.Instance.IsRun==false)
+        if (Mouse.current != null && Mouse.current.leftButton.isPressed && Time.time > nextShot
+            && currentAmmo > 0 && IsHoldingGun && !IsReloading && !Player.Instance.IsRun)
         {
-            anim.Play("Gun.Shoot", 0, 0f);
+            anim.Play("Base Layer.Gun.Shoot", 0, 0f);
             nextShot = Time.time + timeBtwShots;
             Instantiate(bulletPrefabs, firePos.position, firePos.rotation);
             currentAmmo--;
+            if (usesHotbarSelection)
+                totalAmmo--;
             Debug.Log("Current Ammo: " + currentAmmo);
 
         }
@@ -67,11 +132,14 @@ public class Gun : MonoBehaviour
     }
     void useGun()
     {
+        if (Keyboard.current == null) return;
+
         if (Keyboard.current.digit2Key.wasPressedThisFrame && IsHoldingGun == false)
         {
             anim.SetTrigger("EquipGun");
             anim.SetInteger("WeaponType", 1);
             IsHoldingGun = true;
+            IsHoldingAxe = false;
             Debug.Log("EQUIP: " + anim.GetInteger("WeaponType"));
 
 
@@ -85,24 +153,58 @@ public class Gun : MonoBehaviour
 
         }
     }
-    async void reload()
+    private void StartReload()
     {
-        if (Keyboard.current.rKey.wasPressedThisFrame && currentAmmo < maxAmmo && IsReloading==false && IsHoldingGun == true)
+        int capacity = usesHotbarSelection ? MagazineCapacity : maxAmmo;
+        if (!IsHoldingGun || IsReloading || currentAmmo >= capacity)
+            return;
+
+        if (usesHotbarSelection && ReserveAmmo <= 0)
+            return;
+
+        bool autoReload = usesHotbarSelection && currentAmmo == 0;
+        bool manualReload = Keyboard.current != null && Keyboard.current.rKey.wasPressedThisFrame;
+        if (!autoReload && !manualReload)
+            return;
+
+        IsReloading = true;
+        reloadCompleteTime = Time.time + 2f;
+        anim.SetBool("IsReload", true);
+    }
+
+    private void EndReload()
+    {
+        if (!IsReloading) return;
+
+        IsReloading = false;
+        anim.SetBool("IsReload", false);
+    }
+
+    private void SetHotbarCursor()
+    {
+        if (IsHoldingGun && hotbarCombatCursor == null)
+            hotbarCombatCursor = CursorManager.CreateCombatCursor();
+
+        Vector2 hotspot = IsHoldingGun ? new Vector2(hotbarCombatCursor.width / 2, hotbarCombatCursor.height / 2) : Vector2.zero;
+        Cursor.SetCursor(IsHoldingGun ? hotbarCombatCursor : null, hotspot, CursorMode.Auto);
+    }
+
+    private void OnDisable()
+    {
+        if (usesHotbarSelection && IsHoldingGun)
         {
-            IsReloading = true;
-            anim.SetBool("IsReload", true);
-            await Awaitable.WaitForSecondsAsync(2f);
-            currentAmmo = maxAmmo;
-            anim.SetBool("IsReload", false);
-            IsReloading = false;
-            Debug.Log("Reloaded! Current Ammo: " + currentAmmo);
-            
+            IsHoldingGun = false;
+            EndReload();
+            SetHotbarCursor();
+            if (Inventory.Instance != null)
+                Inventory.Instance.UpdateBulletCount(false, currentAmmo, ReserveAmmo);
         }
-        if (currentAmmo == maxAmmo)
-        {
-            IsReloading = false;
-            anim.SetBool("IsReload", false);
-        }
+    }
+
+    private void OnDestroy()
+    {
+        if (hotbarCombatCursor != null)
+            Destroy(hotbarCombatCursor);
     }
 
     void useAxe()
@@ -129,14 +231,7 @@ public class Gun : MonoBehaviour
         if (Mouse.current.leftButton.isPressed && Time.time > nextAttack && IsHoldingAxe==true && Player.Instance.IsRun == false)
         {
             anim.Play("Axe.Axe_attack", 0, 0f);
-
-            if (axeDamage != null)
-            {
-                axeDamage.Attack();
-            }
-            else
-            {
-            }
+            axeDamage.Attack();
             nextAttack = Time.time + timeBtwAttacks;
         }
     }

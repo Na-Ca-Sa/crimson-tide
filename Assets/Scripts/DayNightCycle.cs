@@ -125,7 +125,10 @@ public class DayNightCycle : MonoBehaviour
         }
         globalLight.color = lightCol.Evaluate(t);
         float g=globalIntensity.Evaluate(t);
-        globalLight.intensity = g;
+        // Existing scene curves run from 0.067 at night to 1 at midday.
+        float daylight = Mathf.InverseLerp(0.067f, 1f, g);
+        globalLight.intensity = Mathf.Lerp(0.04f, 0.5f, daylight);
+        isNight = g < 0.6f;
         playerLight.intensity = 2f + g;
         playerLight.shadowIntensity = 1f-g;
         flashLight.intensity = 2f + g;

@@ -5,6 +5,7 @@ public class Bullets : MonoBehaviour
     [SerializeField] private float moveSpeed = 30f;
     [SerializeField] private float timeDestroy = 0.5f;
     private int damage = 25;
+    private bool hasHit;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -23,9 +24,11 @@ public class Bullets : MonoBehaviour
 
     private void OnTriggerEnter2D(Collider2D collision)
     {
-        if (collision.CompareTag("Enemy"))
+        EnemyHealth enemy = collision.GetComponentInParent<EnemyHealth>();
+        if (enemy != null && !hasHit)
         {
-            collision.GetComponent<EnemyHealth>().currentHealth -= damage;
+            hasHit = true;
+            enemy.TakeDamage(damage, -transform.up);
             Destroy(gameObject, 0);
         }
     }

@@ -5,9 +5,12 @@ using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
 
+[DefaultExecutionOrder(-100)]
 public class Inventory : MonoBehaviour
 {
     public static Inventory Instance;
+
+    private const int GunHotbarIndex = 1;
 
     public GameObject hotbarObj;
     [SerializeField] private ItemSO[] fixedHotbarItems = System.Array.Empty<ItemSO>();
@@ -48,6 +51,7 @@ public class Inventory : MonoBehaviour
     private GameObject glow;
 
     private int equippedHotbarIndex = 0;
+    public int EquippedHotbarIndex => equippedHotbarIndex;
     public float equippedOpacity = 0.9f;
     public float normalOpacity = 0.5f;
 
@@ -57,6 +61,12 @@ public class Inventory : MonoBehaviour
     public TextMeshProUGUI itemDescriptionText;
 
     public TextMeshProUGUI itemName;
+    [SerializeField] private ItemSO ammoItem;
+    [SerializeField] private GameObject bulletCountPanel;
+    public TextMeshProUGUI bulletCount;
+    private (int magazine, int reserve)? displayedBulletCount;
+    private Color bulletCountColor;
+    private float emptyAmmoSince;
 
     public List<Recipe> allRecipes = new List<Recipe>();
     public Transform craftingGrid;
@@ -78,10 +88,17 @@ public class Inventory : MonoBehaviour
     // Cho MeleeCombat biết khi nào chuột đang được dùng cho việc khác.
     public bool IsOpen => container.activeSelf;
     internal bool AnimatesUI => animateUI;
+    internal bool HasFixedGunSlot => hotbarSlots.Count > GunHotbarIndex
+        && fixedHotbarItems.Length > GunHotbarIndex
+        && fixedHotbarItems[GunHotbarIndex] != null
+        && fixedHotbarItems[GunHotbarIndex].itemName == "Sung";
+    internal bool IsGunSlotSelected => equippedHotbarIndex == GunHotbarIndex;
     public bool IsUsingMouseOnItem => isDragging || hoveredItem != null || lastPickupFrame == Time.frameCount;
     private void Awake()
     {
         Instance = this;
+        if (bulletCount != null)
+            bulletCountColor = bulletCount.color;
 
         inventorySlots.AddRange(inventorySlotParent.GetComponentsInChildren<Slot>());
         hotbarSlots.AddRange(hotbarObj.GetComponentsInChildren<Slot>());
@@ -152,8 +169,8 @@ public class Inventory : MonoBehaviour
         UpdateDragItemPosition();
         EndDrag();
 
-        UpdateSlotVisuals();
         HandleHotbarSelection();
+        UpdateSlotVisuals();
         HandleDropEquippedItem();
 
         if (animateUI && container.activeInHierarchy)
@@ -163,6 +180,32 @@ public class Inventory : MonoBehaviour
         }
         UpdateItemDescription();
         GetHoverItemName();
+    }
+
+    internal void UpdateBulletCount(bool visible, int magazine, int reserve)
+    {
+        if (bulletCountPanel == null || bulletCount == null)
+            return;
+
+        if (visible)
+        {
+            bool isEmpty = magazine == 0 && reserve == 0;
+            if (displayedBulletCount != (magazine, reserve))
+            {
+                bulletCount.text = $"{magazine}/{reserve}";
+                displayedBulletCount = (magazine, reserve);
+                if (isEmpty)
+                    emptyAmmoSince = Time.unscaledTime;
+            }
+
+            bool flashRed = isEmpty && Mathf.Repeat(Time.unscaledTime - emptyAmmoSince, 1f) < 0.5f;
+            Color countColor = flashRed ? new Color(1f, 0f, 0f, bulletCountColor.a) : bulletCountColor;
+            if (bulletCount.color != countColor)
+                bulletCount.color = countColor;
+        }
+
+        if (bulletCountPanel.activeSelf != visible)
+            bulletCountPanel.SetActive(visible);
     }
 
     private static CanvasGroup GetCanvasGroup(GameObject panel)
@@ -184,6 +227,16 @@ public class Inventory : MonoBehaviour
 
     public int AddItem(ItemSO itemToAdd, int amount, bool hotbarFirst = false, int durability = -1)
     {
+        if (amount <= 0)
+            return 0;
+
+        if (ammoItem != null && itemToAdd == ammoItem && Gun.Instance != null)
+        {
+            Gun.Instance.AddAmmo(amount);
+            RefreshCraftingButtons();
+            return 0;
+        }
+
         int remaining = amount;
 
         List<Slot> targetSlots = new List<Slot>();

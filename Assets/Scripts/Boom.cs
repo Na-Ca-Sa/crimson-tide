@@ -2,34 +2,20 @@ using UnityEngine;
 
 public class Boom : MonoBehaviour
 {
-    private bool playerInRange = false;
+    private PlayerStats playerInRange;
+    [SerializeField, Min(0)] private int damage = 20;
 
     public void Damage()
     {
-        Debug.Log("Damage da duoc goi!");
-        Debug.Log("Player In Range: " + playerInRange);
-
-        if (StatsManager.Instance == null)
-        {
-            Debug.LogError("StatsManager.Instance is null!");
-            return;
-        }
-
-        if (playerInRange)
-        {
-            StatsManager.Instance.currentHealth -= 20;
-
-            Debug.Log("Player Health: "
-                      + StatsManager.Instance.currentHealth);
-        }
+        if (playerInRange != null)
+            playerInRange.TakeHit(damage, transform.position);
     }
 
-    private void OnTriggerStay2D(Collider2D collision)
+    private void OnTriggerEnter2D(Collider2D collision)
     {
         if (collision.CompareTag("Player"))
         {
-            playerInRange = true;
-            Debug.Log("Player vao vung no");
+            playerInRange = collision.GetComponentInParent<PlayerStats>();
         }
     }
 
@@ -37,8 +23,7 @@ public class Boom : MonoBehaviour
     {
         if (collision.CompareTag("Player"))
         {
-            playerInRange = false;
-            Debug.Log("Player ra khoi vung no");
+            playerInRange = null;
         }
     }
 }
