@@ -123,11 +123,17 @@ public class Slot : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
 
     public void OnPointerEnter(PointerEventData eventData)
     {
-        if (!Inventory.Instance.container.activeInHierarchy) return;
+        Inventory inventory = Inventory.Instance;
+        if (inventory == null || (!inventory.AnimatesUI && !inventory.container.activeInHierarchy)) return;
         hovering = true;
     }
 
     public void OnPointerExit(PointerEventData eventData)
+    {
+        hovering = false;
+    }
+
+    private void OnDisable()
     {
         hovering = false;
     }

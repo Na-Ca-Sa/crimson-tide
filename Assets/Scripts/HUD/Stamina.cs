@@ -5,23 +5,26 @@ public class Stamina : MonoBehaviour
 {
     public Image targetImage;
     public Image BackgroundImage;
+    [SerializeField] private bool animateChanges;
+    private StatBarMotion motion;
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-        
-    }
+    private void Update() => setScaleByRatio();
 
-    // Update is called once per frame
-    void Update()
-    {
-        setScaleByRatio();
-    }
+    private void OnDisable() => motion?.Reset();
 
     public void setScaleByRatio()
     {
-        // Debug.Log(StatsManager.Instance.currentHunger + " " + StatsManager.Instance.maxHunger);
-        float ratio = Mathf.Clamp01((float)StatsManager.Instance.currentStamina / (float)StatsManager.Instance.maxStamina);
+        StatsManager stats = StatsManager.Instance;
+        if (stats == null) return;
+
+        if (animateChanges)
+        {
+            motion ??= new StatBarMotion(targetImage, BackgroundImage, true);
+            motion.Refresh(stats.currentStamina, stats.maxStamina);
+            return;
+        }
+
+        float ratio = Mathf.Clamp01((float)stats.currentStamina / stats.maxStamina);
         targetImage.transform.localScale = new Vector3(ratio, 1f, 1f);
         BackgroundImage.transform.localScale = new Vector3(1f - ratio, 1f, 1f);
     }

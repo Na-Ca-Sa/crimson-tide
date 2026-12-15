@@ -10,6 +10,9 @@ public class EnemyPop : MonoBehaviour
     [SerializeField] private EnemyHealth enemyHealth;
     [SerializeField] private float attackDuration = 0.5f;
     [SerializeField] private Boom boom;
+    [SerializeField] private EnemyAudio sounds = new EnemyAudio();
+    [SerializeField] private AudioClip explosion;
+    private bool explosionPlayed;
 
     private Rigidbody2D rb;
     private Vector2 direction;
@@ -18,11 +21,23 @@ public class EnemyPop : MonoBehaviour
     void Awake()
     {
         rb = GetComponent<Rigidbody2D>();
+        sounds.Initialize(gameObject);
         enemyHealth.health = enemyHealth.maxHealth;
+    }
+
+    void OnDisable() => sounds.Stop();
+
+    void PlayExplosionOnce()
+    {
+        if (explosionPlayed) return;
+        explosionPlayed = true;
+        sounds.Stop();
+        EnemyAudio.PlayDeathSound(explosion, transform.position);
     }
 
     void Update()
     {
+        if (enemyHealth.currentHealth <= 0) PlayExplosionOnce();
         if (isAttacking)
         {
             direction = Vector2.zero;
@@ -31,6 +46,7 @@ public class EnemyPop : MonoBehaviour
 
         if (attackRange.Attack || enemyHealth.currentHealth <= 0)
         {
+            sounds.Stop();
             StartCoroutine(Attack());
             return;
         }
@@ -75,6 +91,8 @@ public class EnemyPop : MonoBehaviour
         {
             anim.SetBool("IsRun", false);
         }
+        bool chasing = direction != Vector2.zero;
+        sounds.UpdateState(chasing, chasing, loopAlert: true);
     }
 
     IEnumerator Attack()
@@ -89,9 +107,15 @@ public class EnemyPop : MonoBehaviour
 
     }
 
+    public void PlayExplosionWarning(AudioClip warning)
+    {
+        if (!explosionPlayed && enemyHealth.currentHealth > 0)
+            sounds.PlayWarning(warning);
+    }
+
     public void ExplodeDamage()
     {
-
+        PlayExplosionOnce();
         boom.Damage();
         enemyHealth.currentHealth = 0;
         enabled = false;

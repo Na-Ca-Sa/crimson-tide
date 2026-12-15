@@ -41,7 +41,10 @@ public class MeleeCombat : MonoBehaviour
 
         currentWeapon = weapon;
         IsHoldingMelee = weapon != null;
-        anim.SetInteger("WeaponType", weapon != null ? weapon.animatorWeaponType : 0);
+
+        // Gun.Update owns WeaponType while the fixed gun slot is selected.
+        if (!Inventory.Instance.HasFixedGunSlot || !Inventory.Instance.IsGunSlotSelected)
+            anim.SetInteger("WeaponType", weapon != null ? weapon.animatorWeaponType : 0);
     }
 
     private bool CanAttack()
@@ -60,6 +63,8 @@ public class MeleeCombat : MonoBehaviour
     private IEnumerator Attack(WeaponSO weapon)
     {
         anim.Play(weapon.attackStateName, 0, 0f);
+        bool isAxe = weapon.animatorWeaponType == 2;
+        if (isAxe) SfxManager.Play("MeleeSwing");
 
         yield return new WaitForSeconds(weapon.hitDelay);
 
@@ -68,6 +73,7 @@ public class MeleeCombat : MonoBehaviour
 
         if (HitEnemies(weapon))
         {
+            if (isAxe) SfxManager.Play("BladeHit");
             // Chỉ mòn khi đánh trúng.
             Inventory.Instance.DamageEquippedWeapon(1);
         }
@@ -86,7 +92,7 @@ public class MeleeCombat : MonoBehaviour
             if (hit.isTrigger) continue; // bỏ qua vùng phát hiện, chỉ tính thân địch
 
             EnemyHealth enemy = hit.GetComponentInParent<EnemyHealth>();
-            if (enemy == null || damaged.Contains(enemy)) continue;
+            if (enemy == null || enemy.currentHealth <= 0 || damaged.Contains(enemy)) continue;
 
             Vector2 toEnemy = (Vector2)enemy.transform.position - origin;
             if (Vector2.Angle(forward, toEnemy) > weapon.arcAngle * 0.5f) continue;
