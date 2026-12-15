@@ -48,5 +48,15 @@ public class EnemyHealth : MonoBehaviour
             Destroy(gameObject, deadTime);
         }
     }
+
+    public void TakeDamage(int damage)
+    {
+        if (dead) return;
+
+        currentHealth -= damage;
+        health = currentHealth;
+
+        Debug.Log("Enemy HP: " + currentHealth);
+    }
 }
 

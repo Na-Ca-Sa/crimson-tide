@@ -18,6 +18,9 @@ public class Gun : MonoBehaviour
     public bool IsHoldingAxe;
     private bool IsReloading;
     public int currentAmmo;
+
+    [SerializeField] private AxeDamage axeDamage;
+
     void Awake()
     {
         if (Instance == null)
@@ -118,9 +121,18 @@ public class Gun : MonoBehaviour
     }
     void Attack()
     {
+
         if (Mouse.current.leftButton.isPressed && Time.time > nextAttack && IsHoldingAxe==true && Player.Instance.IsRun == false)
         {
             anim.Play("Axe.Axe_attack", 0, 0f);
+
+            if (axeDamage != null)
+            {
+                axeDamage.Attack();
+            }
+            else
+            {
+            }
             nextAttack = Time.time + timeBtwAttacks;
         }
     }
