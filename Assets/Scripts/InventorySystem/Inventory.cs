@@ -16,6 +16,12 @@ public class Inventory : MonoBehaviour
 
     public GameObject inventoryPanel;
     public GameObject craftingPanel;
+    [SerializeField] private bool animateUI;
+
+    private CanvasGroup containerFade;
+    private CanvasGroup inventoryFade;
+    private CanvasGroup craftingFade;
+    private CanvasGroup activeTabFade;
 
     public Image inventoryTabBTN;
     public Sprite defaultInventorySprite;
@@ -71,6 +77,7 @@ public class Inventory : MonoBehaviour
 
     // Cho MeleeCombat biết khi nào chuột đang được dùng cho việc khác.
     public bool IsOpen => container.activeSelf;
+    internal bool AnimatesUI => animateUI;
     public bool IsUsingMouseOnItem => isDragging || hoveredItem != null || lastPickupFrame == Time.frameCount;
     private void Awake()
     {
@@ -94,6 +101,14 @@ public class Inventory : MonoBehaviour
     }
     void Start()
     {
+        if (animateUI)
+        {
+            containerFade = GetCanvasGroup(container);
+            inventoryFade = GetCanvasGroup(inventoryPanel);
+            craftingFade = GetCanvasGroup(craftingPanel);
+            GetCanvasGroup(itemDescriptionParent).blocksRaycasts = false;
+        }
+
         container.SetActive(false);
         itemDescriptionParent.SetActive(false);
 
@@ -109,6 +124,13 @@ public class Inventory : MonoBehaviour
         {
             // Debug.Log("Key pressed");
             container.SetActive(!container.activeInHierarchy);
+
+            if (animateUI && IsOpen)
+            {
+                containerFade.alpha = 0f;
+                if (activeTabFade != null)
+                    activeTabFade.alpha = 1f;
+            }
 
             if (!container.activeInHierarchy)
                 HideCraftingIngredients();
@@ -134,8 +156,24 @@ public class Inventory : MonoBehaviour
         HandleHotbarSelection();
         HandleDropEquippedItem();
 
+        if (animateUI && container.activeInHierarchy)
+        {
+            AdvanceFade(containerFade, 0.20f);
+            AdvanceFade(activeTabFade, 0.15f);
+        }
         UpdateItemDescription();
         GetHoverItemName();
+    }
+
+    private static CanvasGroup GetCanvasGroup(GameObject panel)
+    {
+        return panel.TryGetComponent(out CanvasGroup group) ? group : panel.AddComponent<CanvasGroup>();
+    }
+
+    private static void AdvanceFade(CanvasGroup group, float duration)
+    {
+        if (group != null && group.alpha < 1f)
+            group.alpha = Mathf.MoveTowards(group.alpha, 1f, Time.unscaledDeltaTime / duration);
     }
 
     private bool IsFixedHotbarSlot(Slot slot)
@@ -237,7 +275,7 @@ public class Inventory : MonoBehaviour
 
     private void EndDrag()
     {
-        if(Mouse.current.leftButton.wasReleasedThisFrame && isDragging)
+        if (isDragging && Mouse.current != null && Mouse.current.leftButton.wasReleasedThisFrame)
         {
             Debug.Log("enddrag");
 
@@ -260,7 +298,7 @@ public class Inventory : MonoBehaviour
     {
         foreach (Slot slot in allSlots)
         {
-            if (slot.hovering)
+            if (slot.hovering && (!animateUI || slot.isActiveAndEnabled))
             {
                 return slot;
             }
@@ -441,7 +479,7 @@ public class Inventory : MonoBehaviour
 
             bool isSelected = hotbarSlots.IndexOf(slot) == equippedHotbarIndex;
 
-            if (slot.hovering)
+            if (slot.hovering && (!animateUI || IsOpen))
             {
                 slotImage.sprite = hoveringSlot;
             }
@@ -499,24 +537,22 @@ public class Inventory : MonoBehaviour
 
     private void UpdateItemDescription()
     {
-        Slot hoveredSlot = GetHoveredSlot();
-        
-        if (hoveredSlot != null)
+        Slot hoveredSlot = !animateUI || container.activeInHierarchy ? GetHoveredSlot() : null;
+        ItemSO item = hoveredSlot != null ? hoveredSlot.GetItem() : null;
+        if (item == null)
         {
-            ItemSO hoveredItem = hoveredSlot.GetItem();
-
-            if (hoveredItem != null)
-            {
-                itemDescriptionParent.SetActive(true);
-                itemDescriptionImage.sprite = hoveredItem.icon;
-                itemDescriptionImage.preserveAspect = true;
-                descriptionItemNameText.text = hoveredItem.itemName;
-                itemDescriptionText.text = hoveredItem.description;
-                return;
-            }
-            itemDescriptionParent.SetActive(false); 
+            itemDescriptionParent.SetActive(false);
+            return;
         }
-        itemDescriptionParent.SetActive(false);
+
+        if (itemDescriptionImage != null && itemDescriptionImage != dragIcon)
+        {
+            itemDescriptionImage.sprite = item.icon;
+            itemDescriptionImage.preserveAspect = true;
+        }
+        descriptionItemNameText.text = item.itemName;
+        itemDescriptionText.text = item.description;
+        itemDescriptionParent.SetActive(true);
     }
 
     public void ConsumeEquippedItem(int amount = 1)
@@ -712,6 +748,7 @@ public class Inventory : MonoBehaviour
         if (inventoryPanel == null || craftingPanel == null)
             return;
 
+        StartTabFade(inventoryPanel, inventoryFade);
         inventoryPanel.SetActive(true);
         craftingPanel.SetActive(false);
 
@@ -721,12 +758,25 @@ public class Inventory : MonoBehaviour
 
     public void ShowCraftingTab()
     {
+        StartTabFade(craftingPanel, craftingFade);
         inventoryPanel.SetActive(false);
         craftingPanel.SetActive(true);
         RefreshCraftingButtons();
 
         inventoryTabBTN.sprite = defaultInventorySprite;
         craftingTabBTN.sprite = selectedCraftingSprite;
+    }
+
+    private void StartTabFade(GameObject panel, CanvasGroup fade)
+    {
+        if (fade == null || !IsOpen || panel.activeSelf)
+            return;
+
+        if (activeTabFade != null)
+            activeTabFade.alpha = 1f;
+
+        activeTabFade = fade;
+        fade.alpha = 0f;
     }
 
     private void GetHoverItemName()
