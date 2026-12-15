@@ -8,6 +8,8 @@ public class Gun : MonoBehaviour
     [SerializeField] private Transform firePos;
     [SerializeField] private GameObject bulletPrefabs;
     [SerializeField] private float timeBtwShots = 0.2f;
+    [SerializeField] private float timeBtwAttacks = 0.5f;
+    private float nextAttack;
     private float nextShot;
     [SerializeField] private int maxAmmo = 24;
 
