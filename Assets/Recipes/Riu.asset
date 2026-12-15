@@ -12,6 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9ace947f80a4fc249bbabecb8bed4c55, type: 3}
   m_Name: Riu
   m_EditorClassIdentifier: Assembly-CSharp::Recipe
-  ingredients: []
-  result: {fileID: 0}
+  ingredients:
+  - item: {fileID: 11400000, guid: 101d6c93dadb7fa42a127daeeaefd1c5, type: 2}
+    amount: 0
+  result: {fileID: 11400000, guid: 05e154d476078f546be6c6f753fa6804, type: 2}
   resultAmount: 1
