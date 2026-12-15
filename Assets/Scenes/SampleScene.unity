@@ -6043,6 +6043,159 @@ RectTransform:
   m_CorrespondingSourceObject: {fileID: 8237231574537792587, guid: 699ed2a474e78d544a221d6cac872c47, type: 3}
   m_PrefabInstance: {fileID: 998294574}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1011072023
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1011072024}
+  - component: {fileID: 1011072025}
+  m_Layer: 5
+  m_Name: HotBarSlots
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &1011072024
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1011072023}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 1846355030}
+  - {fileID: 1178690997}
+  - {fileID: 1902498310}
+  - {fileID: 1512480219}
+  - {fileID: 1208749317}
+  m_Father: {fileID: 1016031179}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 0, y: -284.6}
+  m_SizeDelta: {x: 320, y: 100}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &1011072025
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1011072023}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8a8695521f0d02e499659fee002a26c2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.GridLayoutGroup
+  m_Padding:
+    m_Left: 0
+    m_Right: 0
+    m_Top: 0
+    m_Bottom: 0
+  m_ChildAlignment: 0
+  m_StartCorner: 0
+  m_StartAxis: 0
+  m_CellSize: {x: 45, y: 45}
+  m_Spacing: {x: 24, y: 10}
+  m_Constraint: 1
+  m_ConstraintCount: 6
+--- !u!1 &1016031178
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1016031179}
+  - component: {fileID: 1016031180}
+  m_Layer: 5
+  m_Name: Inventory
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &1016031179
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1016031178}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 177810220}
+  - {fileID: 1011072024}
+  - {fileID: 662835768}
+  - {fileID: 1864258297}
+  m_Father: {fileID: 2097619157}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &1016031180
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1016031178}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c7ec52b1b7943c64eadf0cfda29228bf, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Inventory
+  hotbarObj: {fileID: 1011072023}
+  inventorySlotParent: {fileID: 2022052582}
+  container: {fileID: 177810219}
+  inventoryPanel: {fileID: 1140731909}
+  craftingPanel: {fileID: 1059378753}
+  inventoryTabBTN: {fileID: 180974919}
+  defaultInventorySprite: {fileID: 21300000, guid: fc462bf32c326ff4b94c3876a146ea2b, type: 3}
+  selectedInventorySprite: {fileID: 21300000, guid: 0ae366984d6539942bb9978f05b0bb60, type: 3}
+  craftingTabBTN: {fileID: 2114387857}
+  defaultCraftingSprite: {fileID: 5978328477909567580, guid: 63cec815890648748ac7ebe3f5f371ee, type: 3}
+  selectedCraftingSprite: {fileID: -4727717527150316790, guid: 00572d6711f417a478e2a7fcb23e30cd, type: 3}
+  defaultSlotSprite: {fileID: 8417420941954122440, guid: 79c9b6ad24462a041a7534e2abfd9ae8, type: 3}
+  selectedSlotSprite: {fileID: 676495433617053050, guid: ff978018711e9c0408f9b31ca427aed5, type: 3}
+  hoveringSlot: {fileID: -316854828821609722, guid: 1ae9094a0eaa2d1438fc0f824b74115b, type: 3}
+  dragContainer: {fileID: 662835771}
+  dragIcon: {fileID: 662835769}
+  dragBackground: {fileID: 662835770}
+  playerPosition: {fileID: 257982138}
+  pickupRange: 2
+  equippedOpacity: 0.9
+  normalOpacity: 0.5
+  itemDescriptionParent: {fileID: 11250695}
+  itemDescriptionImage: {fileID: 662835772}
+  descriptionItemNameText: {fileID: 11250694}
+  itemDescriptionText: {fileID: 11250693}
+  itemName: {fileID: 1096187257}
+  allRecipes:
+  - {fileID: 11400000, guid: efa1bbcbce4ef664bafdc0b6570ddf67, type: 2}
+  - {fileID: 11400000, guid: d7a7b292633ead44aa8faf4d21bf13fe, type: 2}
+  - {fileID: 11400000, guid: 1bcca8b30d569154db2e4d926abe976c, type: 2}
+  - {fileID: 11400000, guid: 54d57752e3f2cd84fafb0ce05e986d29, type: 2}
+  craftingGrid: {fileID: 1059378755}
+  itemNeededPanel: {fileID: 920636047}
+  itemNeededGrid: {fileID: 391999352}
+  craftingBtnPrefab: {fileID: 7367686143747994255, guid: c5be75486ff93b847955d11a46a103aa, type: 3}
+  itemNeededUIPrefab: {fileID: 3208560172931306211, guid: e8018cf3f7abc33499663d6e23203423, type: 3}
 --- !u!1 &1054261114
 GameObject:
   m_ObjectHideFlags: 0
