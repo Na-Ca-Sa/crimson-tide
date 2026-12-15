@@ -209,6 +209,7 @@ public class Gun : MonoBehaviour
     {
         if (Keyboard.current.digit1Key.wasPressedThisFrame && IsHoldingAxe == false)
         {
+            anim.SetTrigger("EquipAxe");
             anim.SetInteger("WeaponType", 2);
             IsHoldingAxe = true;
             IsHoldingGun = false;
@@ -218,6 +219,7 @@ public class Gun : MonoBehaviour
         }
         else if (Keyboard.current.digit1Key.wasPressedThisFrame && IsHoldingAxe == true)
         {
+            anim.SetTrigger("UnequipAxe");
             anim.SetInteger("WeaponType", 0);
             IsHoldingAxe = false;
             Debug.Log("UNEQUIP: " + anim.GetInteger("WeaponType"));
