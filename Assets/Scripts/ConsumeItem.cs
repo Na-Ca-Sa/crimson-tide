@@ -3,13 +3,17 @@ using UnityEngine.InputSystem;
 
 public class ConsumeItem : MonoBehaviour
 {
+    [Header("Health")]
     public int bangGoHealthIncrease = 10;
+    public int MedkitHealthIncrease = 50;
 
+    [Header("Thirt")]
     public int chaiNuocThirstIncrease = 10;
 
+    [Header("Hunger")]
     public int MiLyHungerIncrease = 20;
 
-    public int MedkitHealthIncrease = 50;
+
 
     // Update is called once per frame
     void Update()
@@ -78,7 +82,7 @@ public class ConsumeItem : MonoBehaviour
         if (StatsManager.Instance.currentHunger < StatsManager.Instance.maxHunger)
         {
             Inventory.Instance.ConsumeEquippedItem(1);
-            StatsManager.Instance.currentThirst = Mathf.Min(StatsManager.Instance.currentHunger + MiLyHungerIncrease, StatsManager.Instance.maxHunger);
+            StatsManager.Instance.currentHunger = Mathf.Min(StatsManager.Instance.currentHunger + MiLyHungerIncrease, StatsManager.Instance.maxHunger);
             Debug.Log("Player hunger increased by " + MiLyHungerIncrease + ". Current hunger: " + StatsManager.Instance.currentHunger);
         }
         else

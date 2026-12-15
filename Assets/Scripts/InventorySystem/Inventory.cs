@@ -10,6 +10,7 @@ public class Inventory : MonoBehaviour
     public static Inventory Instance;
 
     public GameObject hotbarObj;
+    [SerializeField] private ItemSO[] fixedHotbarItems = System.Array.Empty<ItemSO>();
     public GameObject inventorySlotParent;
     public GameObject container;
 
@@ -80,6 +81,14 @@ public class Inventory : MonoBehaviour
         allSlots.AddRange(inventorySlots);
         allSlots.AddRange(hotbarSlots);
 
+        Debug.Assert(fixedHotbarItems.Length <= hotbarSlots.Count, "Fixed items must fit in the hotbar.", this);
+        for (int i = 0; i < Mathf.Min(fixedHotbarItems.Length, hotbarSlots.Count); i++)
+        {
+            ItemSO item = fixedHotbarItems[i];
+            if (item != null)
+                hotbarSlots[i].SetItem(item);
+        }
+
         PopulateCraftingGrid();
         HideCraftingIngredients();
     }
@@ -129,6 +138,12 @@ public class Inventory : MonoBehaviour
         GetHoverItemName();
     }
 
+    private bool IsFixedHotbarSlot(Slot slot)
+    {
+        int index = hotbarSlots.IndexOf(slot);
+        return index >= 0 && index < fixedHotbarItems.Length && fixedHotbarItems[index] != null;
+    }
+
     public int AddItem(ItemSO itemToAdd, int amount, bool hotbarFirst = false, int durability = -1)
     {
         int remaining = amount;
@@ -144,6 +159,8 @@ public class Inventory : MonoBehaviour
         {
             targetSlots.AddRange(allSlots);
         }
+
+        targetSlots.RemoveAll(IsFixedHotbarSlot);
 
         foreach (Slot slot in targetSlots) // loop through all slots in the inventory and hotbar
         {
@@ -197,7 +214,7 @@ public class Inventory : MonoBehaviour
         {
             Slot hovered = GetHoveredSlot();
 
-            if (hovered != null && hovered.HasItem())
+            if (hovered != null && hovered.HasItem() && !IsFixedHotbarSlot(hovered))
             {
                 draggedSlot = hovered;
                 isDragging = true;
@@ -253,7 +270,7 @@ public class Inventory : MonoBehaviour
 
     private void HandleDrop(Slot from, Slot to)
     {
-        if (from == to || to == null) // do nothing if the same slot or target slot is null
+        if (from == to || to == null || IsFixedHotbarSlot(from) || IsFixedHotbarSlot(to))
         {
             return; 
         }
@@ -393,25 +410,24 @@ public class Inventory : MonoBehaviour
 
         lastPickupFrame = Time.frameCount;
 
-
-        int remaining = AddItem(hoveredItem.item, hoveredItem.amount, true, hoveredItem.durability);
-        SfxManager.Play("Pickup");
+        int originalAmount = hoveredItem.amount;
+        int remaining = AddItem(hoveredItem.item, originalAmount, true, hoveredItem.durability);
 
         if (remaining <= 0)
         {
             Destroy(hoveredItem.gameObject);
         }
-        else
+        else if (remaining < originalAmount)
         {
             hoveredItem.amount = remaining;
         }
 
-        lastPickupFrame = Time.frameCount;
-
-        lastPickupFrame = Time.frameCount;
-
         hoveredItem = null;
         hoveredSpriteRenderer = null;
+        RestoreGlow();
+
+        if (remaining < originalAmount)
+            SfxManager.Play("Pickup");
     }
 
     private void UpdateSlotVisuals()
@@ -463,7 +479,7 @@ public class Inventory : MonoBehaviour
         
         Slot equippedSlot = hotbarSlots[equippedHotbarIndex];
 
-        if(!equippedSlot.HasItem()) return;
+        if (!equippedSlot.HasItem() || IsFixedHotbarSlot(equippedSlot)) return;
 
         ItemSO itemSO = equippedSlot.GetItem();
         GameObject prefab = itemSO.itemPrefab;
@@ -507,7 +523,7 @@ public class Inventory : MonoBehaviour
     {
         Slot equippedSlot = hotbarSlots[equippedHotbarIndex];
 
-        if (!equippedSlot.HasItem()) return;
+        if (!equippedSlot.HasItem() || IsFixedHotbarSlot(equippedSlot)) return;
         
         int newAmount = equippedSlot.GetAmount() - amount;
 
@@ -525,6 +541,8 @@ public class Inventory : MonoBehaviour
     public void DamageEquippedWeapon(int amount)
     {
         Slot equippedSlot = hotbarSlots[equippedHotbarIndex];
+        if (IsFixedHotbarSlot(equippedSlot)) return;
+
         bool hadItem = equippedSlot.HasItem();
         equippedSlot.ReduceDurability(amount);
         if (hadItem && !equippedSlot.HasItem())
@@ -653,7 +671,7 @@ public class Inventory : MonoBehaviour
             int remaining = requirement.Value;
             foreach (Slot slot in allSlots)
             {
-                if (slot.GetItem() != requirement.Key)
+                if (slot.GetItem() != requirement.Key || IsFixedHotbarSlot(slot))
                     continue;
 
                 int take = Mathf.Min(slot.GetAmount(), remaining);
@@ -678,7 +696,7 @@ public class Inventory : MonoBehaviour
 
             foreach (Slot slot in allSlots)
             {
-                if (slot.GetItem() == requirement.Key)
+                if (slot.GetItem() == requirement.Key && !IsFixedHotbarSlot(slot))
                     totalFound += slot.GetAmount();
             }
             if (totalFound < requirement.Value)
