@@ -51,6 +51,7 @@ public class Inventory : MonoBehaviour
     private GameObject glow;
 
     private int equippedHotbarIndex = 0;
+    public int EquippedHotbarIndex => equippedHotbarIndex;
     public float equippedOpacity = 0.9f;
     public float normalOpacity = 0.5f;
 

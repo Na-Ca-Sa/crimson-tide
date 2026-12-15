@@ -25,15 +25,17 @@ public class Gun : MonoBehaviour
     private int totalAmmo;
     private int ReserveAmmo => totalAmmo - currentAmmo;
 
-    [SerializeField] private AxeDamage axeDamage;
-    private bool usesHotbarSelection;
-    private Texture2D hotbarCombatCursor;
+    [SerializeField] private AxeAttack axeDamage;
 
     void Awake()
     {
         if (Instance == null)
         {
             Instance = this;
+            if (axeDamage == null)
+                axeDamage = GetComponentInChildren<AxeAttack>();
+            if (axeDamage == null)
+                axeDamage = gameObject.AddComponent<AxeAttack>();
         }
         else
         {
@@ -102,12 +104,15 @@ public class Gun : MonoBehaviour
         if (MeleeCombat.IsHoldingMelee)
         {
             IsHoldingGun = false;
+            IsHoldingAxe = false;
             return;
         }
 
-        Shoot();
         useGun();
-        StartReload();
+        useAxe();
+        Shoot();
+        reload();
+        Attack();
     }
     void Shoot()
     {
@@ -134,6 +139,7 @@ public class Gun : MonoBehaviour
             anim.SetTrigger("EquipGun");
             anim.SetInteger("WeaponType", 1);
             IsHoldingGun = true;
+            IsHoldingAxe = false;
             Debug.Log("EQUIP: " + anim.GetInteger("WeaponType"));
 
 
@@ -225,14 +231,7 @@ public class Gun : MonoBehaviour
         if (Mouse.current.leftButton.isPressed && Time.time > nextAttack && IsHoldingAxe==true && Player.Instance.IsRun == false)
         {
             anim.Play("Axe.Axe_attack", 0, 0f);
-
-            if (axeDamage != null)
-            {
-                axeDamage.Attack();
-            }
-            else
-            {
-            }
+            axeDamage.Attack();
             nextAttack = Time.time + timeBtwAttacks;
         }
     }

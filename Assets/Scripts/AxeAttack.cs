@@ -1,7 +1,8 @@
 using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 
-public class AxeDamage : MonoBehaviour
+public class AxeAttack : MonoBehaviour
 {
     [SerializeField] private Collider2D axeCollider;
     [SerializeField] private int damage = 36;
@@ -9,53 +10,63 @@ public class AxeDamage : MonoBehaviour
     [SerializeField] private float damageDuration = 0.15f;
 
     private bool isAttacking;
+    private readonly HashSet<EnemyHealth> damagedEnemies = new HashSet<EnemyHealth>();
 
-    void Start()
+    void Awake()
     {
-        axeCollider.enabled = false;
+        if (axeCollider != null)
+            axeCollider.enabled = false;
     }
 
     public void Attack()
     {
-        Debug.Log("AXE ATTACK CALLED!");
-
         if (!isAttacking)
             StartCoroutine(AttackRoutine());
     }
 
     IEnumerator AttackRoutine()
     {
-        Debug.Log("COROUTINE START");
-
         isAttacking = true;
+        damagedEnemies.Clear();
 
         yield return new WaitForSeconds(damageDelay);
 
-        axeCollider.enabled = true;
-        Debug.Log("COLLIDER ON");
+        if (axeCollider != null)
+        {
+            axeCollider.enabled = true;
+        }
+        else
+        {
+            // The player faces local down. Check the area in front of the axe.
+            Vector2 center = transform.position - transform.up;
+            foreach (Collider2D hit in Physics2D.OverlapBoxAll(center, new Vector2(2f, 2f), transform.eulerAngles.z, Physics2D.AllLayers))
+            {
+                if (!hit.isTrigger)
+                    DamageEnemy(hit);
+            }
+        }
 
         yield return new WaitForSeconds(damageDuration);
 
-        axeCollider.enabled = false;
+        if (axeCollider != null)
+            axeCollider.enabled = false;
         isAttacking = false;
-
-        Debug.Log("COLLIDER OFF");
     }
 
     private void OnTriggerEnter2D(Collider2D collision)
     {
-        if (!isAttacking || !axeCollider.enabled)
+        if (isAttacking && axeCollider != null && axeCollider.enabled && axeCollider.IsTouching(collision))
+            DamageEnemy(collision);
+    }
+
+    private void DamageEnemy(Collider2D hit)
+    {
+        EnemyHealth enemy = hit.GetComponentInParent<EnemyHealth>();
+        if (hit.isTrigger || enemy == null || !damagedEnemies.Add(enemy))
             return;
 
-        if (collision.CompareTag("Enemy"))
-        {
-            EnemyHealth enemy = collision.GetComponent<EnemyHealth>();
-
-            if (enemy != null)
-            {
-                enemy.TakeDamage(damage);
-                Debug.Log("ENEMY HIT: " + damage);
-            }
-        }
+        Vector2 direction = enemy.transform.position - transform.position;
+        Vector2 forward = -transform.up;
+        enemy.TakeDamage(damage, direction.sqrMagnitude > 0f ? direction : forward);
     }
 }

@@ -2,6 +2,14 @@ using UnityEngine;
 
 public class PlayerStats : MonoBehaviour
 {
+    private Knockback knockback;
+
+    private void Awake()
+    {
+        if (!TryGetComponent(out knockback))
+            knockback = gameObject.AddComponent<Knockback>();
+    }
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -13,10 +21,28 @@ public class PlayerStats : MonoBehaviour
 
     public void TakeDamage(int damage)
     {
-        StatsManager.Instance.currentHealth -= damage;
+        StatsManager.Instance.currentHealth = Mathf.Max(0, StatsManager.Instance.currentHealth - damage);
         if (StatsManager.Instance.currentHealth <= 0)
         {
             Destroy(gameObject);
         }
+    }
+
+    public void TakeHit(int damage, Vector2 attackOrigin)
+    {
+        if (damage <= 0 || StatsManager.Instance == null || StatsManager.Instance.currentHealth <= 0)
+            return;
+
+        Vector2 direction = (Vector2)transform.position - attackOrigin;
+        if (direction.sqrMagnitude == 0f)
+            direction = transform.up;
+
+        TakeDamage(damage);
+        if (StatsManager.Instance.currentHealth > 0)
+            knockback.Push(direction);
+
+        Camera camera = Camera.main;
+        if (camera != null && camera.TryGetComponent(out CameraFollow follow))
+            follow.ShakeOnHit();
     }
 }
