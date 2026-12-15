@@ -1,0 +1,247 @@
+--- before/Assets/Editor/CrimsonTideSeaDepthStageOne.cs
++++ after/Assets/Editor/CrimsonTideSeaDepthStageOne.cs
+@@ -592,30 +592,55 @@
+     private static void AlignKnownManagerDefaults(Checkpoint result, SceneDocument doc, string owner,
+         YamlNode before, YamlNode after)
+     {
++        if (!IsWaterHeightmapGenerator(before) || !IsWaterHeightmapGenerator(after))
++            return;
++
+         var left = Map(Get(Map(before), "MonoBehaviour"));
+         var right = Map(Get(Map(after), "MonoBehaviour"));
+-        // Both loaded WaterManagers were checked explicitly for these source-code defaults.
+         YamlNode leftCoast = Get(left, "useSeaCoast"), rightCoast = Get(right, "useSeaCoast");
+-        if ((leftCoast == null) != (rightCoast == null) && Text(leftCoast ?? rightCoast) == "0")
++        if ((leftCoast == null) != (rightCoast == null) && IsPlainScalar(leftCoast ?? rightCoast, "0"))
+         {
+             Add(result, doc, owner, "$/MonoBehaviour/useSeaCoast",
+                 leftCoast == null ? "(implicit 0)" : "0", rightCoast == null ? "(implicit 0)" : "0",
+                 "representation");
+-            (leftCoast == null ? left : right).Children.Add(new YamlScalarNode("useSeaCoast"), leftCoast ?? rightCoast);
+-        }
++            (leftCoast == null ? right : left).Children.Remove(new YamlScalarNode("useSeaCoast"));
++        }
++
+         YamlNode leftCorner = Get(left, "seaCoastCorner"), rightCorner = Get(right, "seaCoastCorner");
+-        if ((leftCorner == null) != (rightCorner == null))
+-        {
+-            var corner = Map(leftCorner ?? rightCorner);
+-            if (corner.Children.Count == 2 && Text(Get(corner, "x")) == "0" && Text(Get(corner, "y")) == "0")
+-            {
+-                Add(result, doc, owner, "$/MonoBehaviour/seaCoastCorner",
+-                    leftCorner == null ? "(implicit {x: 0, y: 0})" : "{x: 0, y: 0}",
+-                    rightCorner == null ? "(implicit {x: 0, y: 0})" : "{x: 0, y: 0}", "representation");
+-                (leftCorner == null ? left : right).Children.Add(new YamlScalarNode("seaCoastCorner"),
+-                    leftCorner ?? rightCorner);
+-            }
+-        }
++        if ((leftCorner == null) != (rightCorner == null) &&
++            (leftCorner ?? rightCorner) is YamlMappingNode corner &&
++            HasPlainInt32Fields(corner, "x", "y") &&
++            IsPlainScalar(Get(corner, "x"), "0") && IsPlainScalar(Get(corner, "y"), "0"))
++        {
++            Add(result, doc, owner, "$/MonoBehaviour/seaCoastCorner",
++                leftCorner == null ? "(implicit {x: 0, y: 0})" : "{x: 0, y: 0}",
++                rightCorner == null ? "(implicit {x: 0, y: 0})" : "{x: 0, y: 0}", "representation");
++            (leftCorner == null ? right : left).Children.Remove(new YamlScalarNode("seaCoastCorner"));
++        }
++    }
++
++    private static bool IsWaterHeightmapGenerator(YamlNode root)
++    {
++        return root is YamlMappingNode mapping && IsPlainNode(mapping) &&
++            Get(mapping, "MonoBehaviour") is YamlMappingNode manager && IsPlainNode(manager) &&
++            IsPlainScalar(Get(manager, "m_EditorClassIdentifier"), "Assembly-CSharp::WaterHeightmapGenerator") &&
++            Get(manager, "m_Script") is YamlMappingNode script && IsPlainNode(script) &&
++            script.Children.Count == 3 &&
++            script.Children.Keys.All(key => key is YamlScalarNode scalar && IsPlainScalar(key, scalar.Value)) &&
++            IsPlainScalar(Get(script, "fileID"), "11500000") &&
++            IsPlainScalar(Get(script, "guid"), "73161122ca3d9914b9396066dcae7305") &&
++            IsPlainScalar(Get(script, "type"), "3");
++    }
++
++    private static bool IsPlainNode(YamlNode node)
++    {
++        return string.IsNullOrEmpty(node.Tag) && string.IsNullOrEmpty(node.Anchor);
++    }
++
++    private static bool IsPlainScalar(YamlNode node, string value)
++    {
++        return node is YamlScalarNode scalar && IsPlainNode(scalar) &&
++            scalar.Style == ScalarStyle.Plain && scalar.Value == value;
+     }
+ 
+     private static void ValidateReference(YamlNode n, string guid)
+@@ -696,6 +721,9 @@
+ 
+     private static bool HasVerifiedCoordinateShape(SceneDocument doc, string path, YamlMappingNode mapping)
+     {
++        if (IsTilemapCellPath(doc, path))
++            return HasPlainInt32Fields(mapping, "x", "y", "z");
++
+         string shape = VerifiedCoordinateShape(doc, path);
+         if (shape == null)
+             return false;
+@@ -738,9 +766,6 @@
+                 return doc.classId == "1839735485" ? "x,y,z" : null;
+         }
+ 
+-        if (doc.classId == "1839735485" && Regex.IsMatch(path, @"^\$/Tilemap/m_Tiles\[\d+\]/first$"))
+-            return "x,y,z";
+-
+         if (IsVerifiedMonoBehaviour(doc, "519420030", "a79441f348de89743a2939f4d699eac1") &&
+             (path == "$/MonoBehaviour/m_ScreenSizeOverride" || path == "$/MonoBehaviour/m_ScreenCoordScaleBias"))
+             return "x,y,z,w";
+@@ -757,6 +782,24 @@
+         return null;
+     }
+ 
++    private static bool IsTilemapCellPath(SceneDocument doc, string path)
++    {
++        return doc.classId == "1839735485" && path.EndsWith("/first", StringComparison.Ordinal) &&
++            Regex.IsMatch(path, @"^\$/Tilemap/(?:m_Tiles|m_AnimatedTiles)\[[0-9]+\]/first$");
++    }
++
++    private static bool HasPlainInt32Fields(YamlMappingNode mapping, params string[] fields)
++    {
++        return IsPlainNode(mapping) && mapping.Children.Count == fields.Length &&
++            mapping.Children.All(pair =>
++                pair.Key is YamlScalarNode key && IsPlainScalar(key, key.Value) &&
++                fields.Contains(key.Value, StringComparer.Ordinal) &&
++                pair.Value is YamlScalarNode scalar && IsPlainScalar(scalar, scalar.Value) &&
++                Regex.IsMatch(scalar.Value ?? "", @"^[+-]?(?:0|[1-9][0-9]*)$") &&
++                int.TryParse(scalar.Value, System.Globalization.NumberStyles.AllowLeadingSign,
++                    System.Globalization.CultureInfo.InvariantCulture, out _));
++    }
++
+     private static bool IsVerifiedMonoBehaviour(SceneDocument doc, string localId, string scriptGuid)
+     {
+         return doc.classId == "114" && doc.id == localId &&
+@@ -772,6 +815,10 @@
+             AddNode(result, doc, owner, path, a, b, "data");
+             return;
+         }
++        if (IsTilemapCellPath(doc, path))
++            Require(a is YamlMappingNode cellA && b is YamlMappingNode cellB &&
++                    HasPlainInt32Fields(cellA, "x", "y", "z") && HasPlainInt32Fields(cellB, "x", "y", "z"),
++                "Invalid Unity Tilemap coordinate in #" + doc.id + " " + path);
+         if (a is YamlScalarNode first && b is YamlScalarNode second &&
+             string.IsNullOrEmpty(first.Anchor) && string.IsNullOrEmpty(second.Anchor) &&
+             first.Tag == second.Tag && first.Value == second.Value && first.Style == second.Style)
+@@ -920,6 +967,8 @@
+         report.simulations.Add("malformed YAML stops comparison: PASS");
+ 
+         RunYamlKeyTests(report, yaml);
++        RunAnimatedTileTests(report);
++        RunWaterManagerDefaultTests(report);
+     }
+ 
+     private static void RunYamlKeyTests(SceneReport report, string yaml)
+@@ -976,6 +1025,107 @@
+             unknownLight.Replace("y: -0.00000011920929", "y: 0"), "mapping key 'y'");
+     }
+ 
++    private static void RunAnimatedTileTests(SceneReport report)
++    {
++        const string cell = "{x: 1, y: 2, z: -3}";
++        const string sprite = "{fileID: 23, guid: abcdef01, type: 3}";
++        const string otherSprite = "{fileID: 24, guid: abcdef02, type: 3}";
++        const string spriteLine = "      - " + sprite + "\n";
++        const string otherSpriteLine = "      - " + otherSprite + "\n";
++        const string item = "  - first: " + cell + "\n    second:\n" +
++            "      serializedVersion: 2\n      m_AnimatedSprites:\n" + spriteLine + otherSpriteLine +
++            "      m_AnimationSpeed: 2.5\n      m_AnimationTimeOffset: 0\n      m_Flags: 0\n";
++        string otherItem = item.Replace(cell, "{x: 5, y: 2, z: -3}");
++        const string header = "--- !u!1839735485 &13\nTilemap:\n  m_GameObject: {fileID: 10}\n" +
++            "  m_AnimationFrameRate: 1\n  m_AnimatedTiles:\n";
++        string yaml = header + item;
++        const string coordinate = "/m_AnimatedTiles[0]/first";
++        var identical = new Checkpoint();
++        CompareScenes(identical, yaml, yaml, false, null);
++        Require(identical.differences.Count == 0, "Simulation failed: identical animated tile mapping");
++        report.simulations.Add("identical animated tile mapping: PASS");
++
++        Probe(report, "animated tile mapping key order", yaml,
++            yaml.Replace(cell, "{z: -3, x: 1, y: 2}"), false, "$yaml");
++        Probe(report, "animated tile coordinate x", yaml, yaml.Replace(cell, "{x: 9, y: 2, z: -3}"), true, coordinate + "/x");
++        Probe(report, "animated tile coordinate y", yaml, yaml.Replace(cell, "{x: 1, y: 9, z: -3}"), true, coordinate + "/y");
++        Probe(report, "animated tile coordinate z", yaml, yaml.Replace(cell, "{x: 1, y: 2, z: 9}"), true, coordinate + "/z");
++        Probe(report, "animated tile coordinates accept both Int32 limits", yaml,
++            yaml.Replace(cell, "{x: -2147483648, y: 2147483647, z: -3}"), true, coordinate);
++        const string invalid = "Invalid Unity Tilemap coordinate";
++        ProbeRejected(report, "animated tile missing coordinate", yaml, yaml.Replace(cell, "{x: 1, z: -3}"), invalid);
++        ProbeRejected(report, "animated tile duplicate coordinate", yaml,
++            yaml.Replace(cell, "{x: 1, y: 2, y: 4, z: -3}"), "Cannot parse Tilemap #13");
++        ProbeRejected(report, "animated tile extra coordinate", yaml,
++            yaml.Replace(cell, "{x: 1, y: 2, z: -3, extra: 4}"), invalid);
++        ProbeRejected(report, "animated tile quoted coordinate", yaml,
++            yaml.Replace(cell, "{x: '1', y: 2, z: -3}"), invalid);
++        ProbeRejected(report, "animated tile decimal coordinate", yaml,
++            yaml.Replace(cell, "{x: 1, y: 2.0, z: -3}"), invalid);
++        ProbeRejected(report, "animated tile coordinate outside Int32", yaml,
++            yaml.Replace(cell, "{x: 2147483648, y: 2, z: -3}"), invalid);
++        ProbeRejected(report, "animated tile mapping tag", yaml, yaml.Replace(cell, "!unsupported " + cell), invalid);
++        ProbeRejected(report, "animated tile mapping anchor", yaml, yaml.Replace(cell, "&cell " + cell), invalid);
++        ProbeRejected(report, "animated shape outside allowed path",
++            yaml.Replace("m_AnimatedTiles:", "otherTiles:"),
++            yaml.Replace("m_AnimatedTiles:", "otherTiles:").Replace(cell, "{x: 9, y: 2, z: -3}"),
++            "mapping key 'y'");
++        ProbeRejected(report, "animated shape outside Tilemap class",
++            yaml.Replace("!u!1839735485", "!u!114"),
++            yaml.Replace("!u!1839735485", "!u!114").Replace(cell, "{x: 9, y: 2, z: -3}"),
++            "mapping key 'y'");
++
++        const string refs = "/m_AnimatedTiles[0]/second/m_AnimatedSprites";
++        Probe(report, "animated Sprite fileID", yaml, yaml.Replace("fileID: 23", "fileID: 25"), true, refs + "[0]/fileID");
++        Probe(report, "animated Sprite guid", yaml, yaml.Replace("abcdef01", "abcdef03"), true, refs + "[0]/guid");
++        Probe(report, "animated Sprite type", yaml, yaml.Replace(sprite, sprite.Replace("type: 3", "type: 2")),
++            true, refs + "[0]/type");
++        Probe(report, "animated Sprite order", yaml,
++            yaml.Replace(spriteLine + otherSpriteLine, otherSpriteLine + spriteLine), true, refs + "[0]");
++        Probe(report, "animated tile entry order", yaml + otherItem, header + otherItem + item, true, coordinate);
++        Probe(report, "animated Sprite added", yaml, yaml.Replace(otherSpriteLine, otherSpriteLine + spriteLine), true, refs + "[2]");
++        Probe(report, "animated Sprite removed", yaml, yaml.Replace(otherSpriteLine, ""), true, refs + "[1]");
++        Probe(report, "animated tile added", yaml, yaml + otherItem, true, "/m_AnimatedTiles[1]");
++        Probe(report, "animated tile removed", yaml + otherItem, yaml, true, "/m_AnimatedTiles[1]");
++        string raised = yaml.Replace("m_AnimationSpeed: 2.5", "m_AnimationSpeed: 2.5000002");
++        const string speed = "/m_AnimatedTiles[0]/second/m_AnimationSpeed";
++        Probe(report, "Float32 animation speed 2.5 to 2.5000002", yaml, raised, true, speed);
++        Probe(report, "Float32 animation speed 2.5000002 to 2.5", raised, yaml, true, speed);
++        Probe(report, "animated time offset", yaml, yaml.Replace("m_AnimationTimeOffset: 0", "m_AnimationTimeOffset: 1"),
++            true, "/m_AnimationTimeOffset");
++        Probe(report, "animated flags", yaml, yaml.Replace("m_Flags: 0", "m_Flags: 1"), true, "/m_Flags");
++        Probe(report, "tilemap animation frame rate", yaml, yaml.Replace("m_AnimationFrameRate: 1", "m_AnimationFrameRate: 2"),
++            true, "/m_AnimationFrameRate");
++    }
++
++    private static void RunWaterManagerDefaultTests(SceneReport report)
++    {
++        const string guid = "73161122ca3d9914b9396066dcae7305";
++        const string manager = "--- !u!114 &415143967\nMonoBehaviour:\n" +
++            "  m_Script: {fileID: 11500000, guid: " + guid + ", type: 3}\n" +
++            "  m_EditorClassIdentifier: Assembly-CSharp::WaterHeightmapGenerator\n";
++        const string defaults = "  useSeaCoast: 0\n  seaCoastCorner: {x: 0, y: 0}\n";
++        Probe(report, "verified WaterManager implicit false", manager, manager + defaults, false, "/useSeaCoast");
++        Probe(report, "verified WaterManager implicit zero corner", manager, manager + defaults, false, "/seaCoastCorner");
++        Probe(report, "WaterManager true is not its implicit default", manager,
++            manager + defaults.Replace("useSeaCoast: 0", "useSeaCoast: 1"), true, "/useSeaCoast");
++        Probe(report, "WaterManager nonzero corner is not its implicit default", manager,
++            manager + defaults.Replace("x: 0, y: 0", "x: 0, y: 1"), true, "/seaCoastCorner");
++        Probe(report, "WaterManager quoted false is not its implicit default", manager,
++            manager + defaults.Replace("useSeaCoast: 0", "useSeaCoast: '0'"), true, "/useSeaCoast");
++        Probe(report, "WaterManager quoted zero corner is not its implicit default", manager,
++            manager + defaults.Replace("x: 0, y: 0", "x: 0, y: '0'"), true, "/seaCoastCorner");
++        string wrongGuid = manager.Replace(guid, "00112233445566778899aabbccddeeff");
++        Probe(report, "different script GUID cannot claim WaterManager defaults",
++            wrongGuid, wrongGuid + defaults, true, "/seaCoastCorner");
++        string wrongId = manager.Replace("&415143967", "&415143968");
++        Probe(report, "different component ID cannot claim WaterManager defaults",
++            wrongId, wrongId + defaults, true, "/useSeaCoast");
++        string wrongClass = manager.Replace("::WaterHeightmapGenerator", "::DifferentComponent");
++        Probe(report, "different editor class cannot claim WaterManager defaults",
++            wrongClass, wrongClass + defaults, true, "/useSeaCoast");
++    }
++
+     private static void ProbeRejected(SceneReport report, string name, string before, string after,
+         string expected)
+     {

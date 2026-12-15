@@ -1,0 +1,613 @@
+fileFormatVersion: 2
+guid: 29a3b6d15f48837499d95a2784af722e
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -2812624096096332376
+    second: Swamp_Trees_0
+  - first:
+      213: -3393428056927981070
+    second: Swamp_Trees_1
+  - first:
+      213: -2235539883319193934
+    second: Swamp_Trees_2
+  - first:
+      213: -5046542397208420104
+    second: Swamp_Trees_3
+  - first:
+      213: -2109674809303881581
+    second: Swamp_Trees_4
+  - first:
+      213: 2649803424538920458
+    second: Swamp_Trees_5
+  - first:
+      213: 3551277588848973778
+    second: Swamp_Trees_6
+  - first:
+      213: 2368500309817425654
+    second: Swamp_Trees_7
+  - first:
+      213: 5357378726410572763
+    second: Swamp_Trees_8
+  - first:
+      213: -3168770695346399856
+    second: Swamp_Trees_9
+  - first:
+      213: -4725823948761031737
+    second: Swamp_Trees_10
+  - first:
+      213: 2362051870466018779
+    second: Swamp_Trees_11
+  - first:
+      213: -5091868578210943282
+    second: Swamp_Trees_12
+  - first:
+      213: 3766575783435193724
+    second: Swamp_Trees_13
+  - first:
+      213: 5344519786308749823
+    second: Swamp_Trees_14
+  - first:
+      213: -7539783863484138426
+    second: Swamp_Trees_15
+  - first:
+      213: 652605020124709781
+    second: Swamp_Trees_16
+  - first:
+      213: -3753629146198160823
+    second: Swamp_Trees_17
+  - first:
+      213: 4783248948334442039
+    second: Swamp_Trees_18
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Swamp_Trees_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1523
+        width: 513
+        height: 525
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8a55979594d87f8d0800000000000000
+      internalID: -2812624096096332376
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Swamp_Trees_1
+      rect:
+        serializedVersion: 2
+        x: 523
+        y: 1548
+        width: 497
+        height: 486
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2f1b6ff492f18e0d0800000000000000
+      internalID: -3393428056927981070
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Swamp_Trees_2
+      rect:
+        serializedVersion: 2
+        x: 1072
+        y: 1553
+        width: 414
+        height: 442
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2be8a8d0254c9f0e0800000000000000
+      internalID: -2235539883319193934
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Swamp_Trees_3
+      rect:
+        serializedVersion: 2
+        x: 1558
+        y: 1558
+        width: 474
+        height: 447
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8f0a17e6d6417f9b0800000000000000
+      internalID: -5046542397208420104
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Swamp_Trees_4
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1061
+        width: 469
+        height: 421
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3982adf30fde8b2e0800000000000000
+      internalID: -2109674809303881581
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Swamp_Trees_5
+      rect:
+        serializedVersion: 2
+        x: 533
+        y: 1064
+        width: 465
+        height: 426
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a068144ec2ef5c420800000000000000
+      internalID: 2649803424538920458
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Swamp_Trees_6
+      rect:
+        serializedVersion: 2
+        x: 1084
+        y: 1092
+        width: 383
+        height: 373
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2d7162ec62ca84130800000000000000
+      internalID: 3551277588848973778
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Swamp_Trees_7
+      rect:
+        serializedVersion: 2
+        x: 1221
+        y: 1451
+        width: 11
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6fef111ab7a9ed020800000000000000
+      internalID: 2368500309817425654
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Swamp_Trees_8
+      rect:
+        serializedVersion: 2
+        x: 1591
+        y: 1084
+        width: 407
+        height: 395
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bd3dfea219b395a40800000000000000
+      internalID: 5357378726410572763
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Swamp_Trees_9
+      rect:
+        serializedVersion: 2
+        x: 30
+        y: 1213
+        width: 52
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 095d53967d34604d0800000000000000
+      internalID: -3168770695346399856
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Swamp_Trees_10
+      rect:
+        serializedVersion: 2
+        x: 62
+        y: 567
+        width: 383
+        height: 376
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7cb901738208a6eb0800000000000000
+      internalID: -4725823948761031737
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Swamp_Trees_11
+      rect:
+        serializedVersion: 2
+        x: 583
+        y: 536
+        width: 375
+        height: 411
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bdd8c2859a1b7c020800000000000000
+      internalID: 2362051870466018779
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Swamp_Trees_12
+      rect:
+        serializedVersion: 2
+        x: 1055
+        y: 521
+        width: 460
+        height: 480
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ece63c8818c0659b0800000000000000
+      internalID: -5091868578210943282
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Swamp_Trees_13
+      rect:
+        serializedVersion: 2
+        x: 1650
+        y: 612
+        width: 293
+        height: 292
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c7d4e3708b0954430800000000000000
+      internalID: 3766575783435193724
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Swamp_Trees_14
+      rect:
+        serializedVersion: 2
+        x: 113
+        y: 119
+        width: 279
+        height: 268
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ff9cafddd6c8b2a40800000000000000
+      internalID: 5344519786308749823
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Swamp_Trees_15
+      rect:
+        serializedVersion: 2
+        x: 604
+        y: 100
+        width: 318
+        height: 302
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 64c3ecd068e4d5790800000000000000
+      internalID: -7539783863484138426
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Swamp_Trees_16
+      rect:
+        serializedVersion: 2
+        x: 1171
+        y: 123
+        width: 234
+        height: 229
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5938b23eec48e0900800000000000000
+      internalID: 652605020124709781
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Swamp_Trees_17
+      rect:
+        serializedVersion: 2
+        x: 1657
+        y: 122
+        width: 272
+        height: 250
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 94a4e4add2e68ebc0800000000000000
+      internalID: -3753629146198160823
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Swamp_Trees_18
+      rect:
+        serializedVersion: 2
+        x: 1887
+        y: 63
+        width: 98
+        height: 98
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7363cb56393816240800000000000000
+      internalID: 4783248948334442039
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Swamp_Trees_0: -2812624096096332376
+      Swamp_Trees_1: -3393428056927981070
+      Swamp_Trees_10: -4725823948761031737
+      Swamp_Trees_11: 2362051870466018779
+      Swamp_Trees_12: -5091868578210943282
+      Swamp_Trees_13: 3766575783435193724
+      Swamp_Trees_14: 5344519786308749823
+      Swamp_Trees_15: -7539783863484138426
+      Swamp_Trees_16: 652605020124709781
+      Swamp_Trees_17: -3753629146198160823
+      Swamp_Trees_18: 4783248948334442039
+      Swamp_Trees_2: -2235539883319193934
+      Swamp_Trees_3: -5046542397208420104
+      Swamp_Trees_4: -2109674809303881581
+      Swamp_Trees_5: 2649803424538920458
+      Swamp_Trees_6: 3551277588848973778
+      Swamp_Trees_7: 2368500309817425654
+      Swamp_Trees_8: 5357378726410572763
+      Swamp_Trees_9: -3168770695346399856
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

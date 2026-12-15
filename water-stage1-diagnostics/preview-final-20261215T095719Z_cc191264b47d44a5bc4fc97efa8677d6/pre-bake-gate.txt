@@ -1,0 +1,1 @@
+PASS: active preview, serialized state and output paths verified.

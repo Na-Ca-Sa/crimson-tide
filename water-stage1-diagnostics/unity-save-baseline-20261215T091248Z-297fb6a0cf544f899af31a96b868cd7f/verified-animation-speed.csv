@@ -1,0 +1,56 @@
+tilemap,local_file_id,x,y,z,field_path,before,after,float32_before,float32_after,direction
+TM_LkeWa,132443957,-3,-12,0,$/Tilemap/m_AnimatedTiles[37]/second/m_AnimationSpeed,2.5,2.5000002,0x40200000,0x40200001,increase
+TM_LkeWa,132443957,24,-8,0,$/Tilemap/m_AnimatedTiles[46]/second/m_AnimationSpeed,2.5,2.5000002,0x40200000,0x40200001,increase
+TM_LkeWa,132443957,-4,-7,0,$/Tilemap/m_AnimatedTiles[47]/second/m_AnimationSpeed,2.5,2.5000002,0x40200000,0x40200001,increase
+TM_LkeWa,132443957,-4,-2,0,$/Tilemap/m_AnimatedTiles[57]/second/m_AnimationSpeed,2.5000002,2.5,0x40200001,0x40200000,decrease
+TM_LkeWa,132443957,24,2,0,$/Tilemap/m_AnimatedTiles[66]/second/m_AnimationSpeed,2.5,2.5000002,0x40200000,0x40200001,increase
+TM_LkeWa,132443957,-2,6,0,$/Tilemap/m_AnimatedTiles[77]/second/m_AnimationSpeed,2.5,2.5000002,0x40200000,0x40200001,increase
+TM_Sae (1),1589997759,34,-130,0,$/Tilemap/m_AnimatedTiles[20]/second/m_AnimationSpeed,2.5,2.5000002,0x40200000,0x40200001,increase
+TM_Sae (1),1589997759,52,-130,0,$/Tilemap/m_AnimatedTiles[38]/second/m_AnimationSpeed,2.5,2.5000002,0x40200000,0x40200001,increase
+TM_Sae (1),1589997759,71,-129,0,$/Tilemap/m_AnimatedTiles[60]/second/m_AnimationSpeed,2.5,2.5000002,0x40200000,0x40200001,increase
+TM_Sae (1),1589997759,76,-129,0,$/Tilemap/m_AnimatedTiles[65]/second/m_AnimationSpeed,2.5000002,2.5,0x40200001,0x40200000,decrease
+TM_Sae (1),1589997759,12,-128,0,$/Tilemap/m_AnimatedTiles[98]/second/m_AnimationSpeed,2.5000002,2.5,0x40200001,0x40200000,decrease
+TM_Sae (1),1589997759,119,-128,0,$/Tilemap/m_AnimatedTiles[111]/second/m_AnimationSpeed,2.5000002,2.5,0x40200001,0x40200000,decrease
+TM_Sae (1),1589997759,126,-125,0,$/Tilemap/m_AnimatedTiles[124]/second/m_AnimationSpeed,2.5,2.5000002,0x40200000,0x40200001,increase
+TM_Sae (1),1589997759,11,-120,0,$/Tilemap/m_AnimatedTiles[138]/second/m_AnimationSpeed,2.5000002,2.5,0x40200001,0x40200000,decrease
+TM_Sae (1),1589997759,134,-115,0,$/Tilemap/m_AnimatedTiles[153]/second/m_AnimationSpeed,2.5000002,2.5,0x40200001,0x40200000,decrease
+TM_Sae (1),1589997759,145,-93,0,$/Tilemap/m_AnimatedTiles[210]/second/m_AnimationSpeed,2.5000002,2.5,0x40200001,0x40200000,decrease
+TM_Sae (1),1589997759,28,-89,0,$/Tilemap/m_AnimatedTiles[236]/second/m_AnimationSpeed,2.5,2.5000002,0x40200000,0x40200001,increase
+TM_Sae (1),1589997759,84,-89,0,$/Tilemap/m_AnimatedTiles[248]/second/m_AnimationSpeed,2.5,2.5000002,0x40200000,0x40200001,increase
+TM_Sae (1),1589997759,67,-88,0,$/Tilemap/m_AnimatedTiles[268]/second/m_AnimationSpeed,2.5000002,2.5,0x40200001,0x40200000,decrease
+TM_Sae (1),1589997759,89,-85,0,$/Tilemap/m_AnimatedTiles[309]/second/m_AnimationSpeed,2.5,2.5000002,0x40200000,0x40200001,increase
+TM_Sae (1),1589997759,145,-85,0,$/Tilemap/m_AnimatedTiles[311]/second/m_AnimationSpeed,2.5000002,2.5,0x40200001,0x40200000,decrease
+TM_Sae (1),1589997759,90,-70,0,$/Tilemap/m_AnimatedTiles[342]/second/m_AnimationSpeed,2.5,2.5000002,0x40200000,0x40200001,increase
+TM_Sae (1),1589997759,145,-60,0,$/Tilemap/m_AnimatedTiles[367]/second/m_AnimationSpeed,2.5000002,2.5,0x40200001,0x40200000,decrease
+TM_Sae (1),1589997759,91,-47,0,$/Tilemap/m_AnimatedTiles[394]/second/m_AnimationSpeed,2.5000002,2.5,0x40200001,0x40200000,decrease
+TM_Sae (1),1589997759,143,-42,0,$/Tilemap/m_AnimatedTiles[406]/second/m_AnimationSpeed,2.5,2.5000002,0x40200000,0x40200001,increase
+TM_Sae (1),1589997759,143,-39,0,$/Tilemap/m_AnimatedTiles[413]/second/m_AnimationSpeed,2.5,2.5000002,0x40200000,0x40200001,increase
+TM_Sae (1),1589997759,141,-17,0,$/Tilemap/m_AnimatedTiles[460]/second/m_AnimationSpeed,2.5,2.5000002,0x40200000,0x40200001,increase
+TM_Sae (1),1589997759,91,-16,0,$/Tilemap/m_AnimatedTiles[461]/second/m_AnimationSpeed,2.5,2.5000002,0x40200000,0x40200001,increase
+TM_Sae (1),1589997759,141,-13,0,$/Tilemap/m_AnimatedTiles[468]/second/m_AnimationSpeed,2.5000002,2.5,0x40200001,0x40200000,decrease
+TM_Sae (1),1589997759,139,-3,0,$/Tilemap/m_AnimatedTiles[492]/second/m_AnimationSpeed,2.5000002,2.5,0x40200001,0x40200000,decrease
+TM_Sae (1),1589997759,139,-2,0,$/Tilemap/m_AnimatedTiles[496]/second/m_AnimationSpeed,2.5,2.5000002,0x40200000,0x40200001,increase
+TM_Sae (1),1589997759,91,3,0,$/Tilemap/m_AnimatedTiles[509]/second/m_AnimationSpeed,2.5000002,2.5,0x40200001,0x40200000,decrease
+TM_Sae (1),1589997759,89,7,0,$/Tilemap/m_AnimatedTiles[522]/second/m_AnimationSpeed,2.5000002,2.5,0x40200001,0x40200000,decrease
+TM_Sae (1),1589997759,132,7,0,$/Tilemap/m_AnimatedTiles[524]/second/m_AnimationSpeed,2.5000002,2.5,0x40200001,0x40200000,decrease
+TM_Sae,2136305587,57,-130,0,$/Tilemap/m_AnimatedTiles[43]/second/m_AnimationSpeed,2.5,2.5000002,0x40200000,0x40200001,increase
+TM_Sae,2136305587,78,-129,0,$/Tilemap/m_AnimatedTiles[67]/second/m_AnimationSpeed,2.5000002,2.5,0x40200001,0x40200000,decrease
+TM_Sae,2136305587,96,-129,0,$/Tilemap/m_AnimatedTiles[85]/second/m_AnimationSpeed,2.5000002,2.5,0x40200001,0x40200000,decrease
+TM_Sae,2136305587,119,-128,0,$/Tilemap/m_AnimatedTiles[111]/second/m_AnimationSpeed,2.5000002,2.5,0x40200001,0x40200000,decrease
+TM_Sae,2136305587,119,-127,0,$/Tilemap/m_AnimatedTiles[113]/second/m_AnimationSpeed,2.5,2.5000002,0x40200000,0x40200001,increase
+TM_Sae,2136305587,138,-110,0,$/Tilemap/m_AnimatedTiles[167]/second/m_AnimationSpeed,2.5000002,2.5,0x40200001,0x40200000,decrease
+TM_Sae,2136305587,11,-105,0,$/Tilemap/m_AnimatedTiles[179]/second/m_AnimationSpeed,2.5000002,2.5,0x40200001,0x40200000,decrease
+TM_Sae,2136305587,11,-104,0,$/Tilemap/m_AnimatedTiles[182]/second/m_AnimationSpeed,2.5000002,2.5,0x40200001,0x40200000,decrease
+TM_Sae,2136305587,143,-104,0,$/Tilemap/m_AnimatedTiles[184]/second/m_AnimationSpeed,2.5000002,2.5,0x40200001,0x40200000,decrease
+TM_Sae,2136305587,144,-102,0,$/Tilemap/m_AnimatedTiles[189]/second/m_AnimationSpeed,2.5000002,2.5,0x40200001,0x40200000,decrease
+TM_Sae,2136305587,145,-96,0,$/Tilemap/m_AnimatedTiles[203]/second/m_AnimationSpeed,2.5000002,2.5,0x40200001,0x40200000,decrease
+TM_Sae,2136305587,17,-89,0,$/Tilemap/m_AnimatedTiles[227]/second/m_AnimationSpeed,2.5000002,2.5,0x40200001,0x40200000,decrease
+TM_Sae,2136305587,71,-88,0,$/Tilemap/m_AnimatedTiles[272]/second/m_AnimationSpeed,2.5,2.5000002,0x40200000,0x40200001,increase
+TM_Sae,2136305587,145,-72,0,$/Tilemap/m_AnimatedTiles[339]/second/m_AnimationSpeed,2.5000002,2.5,0x40200001,0x40200000,decrease
+TM_Sae,2136305587,144,-56,0,$/Tilemap/m_AnimatedTiles[376]/second/m_AnimationSpeed,2.5,2.5000002,0x40200000,0x40200001,increase
+TM_Sae,2136305587,90,-7,0,$/Tilemap/m_AnimatedTiles[481]/second/m_AnimationSpeed,2.5000002,2.5,0x40200001,0x40200000,decrease
+TM_Sae,2136305587,134,5,0,$/Tilemap/m_AnimatedTiles[518]/second/m_AnimationSpeed,2.5000002,2.5,0x40200001,0x40200000,decrease
+TM_Sae,2136305587,130,8,0,$/Tilemap/m_AnimatedTiles[526]/second/m_AnimationSpeed,2.5000002,2.5,0x40200001,0x40200000,decrease
+TM_Sae,2136305587,130,10,0,$/Tilemap/m_AnimatedTiles[532]/second/m_AnimationSpeed,2.5000002,2.5,0x40200001,0x40200000,decrease
+TM_Sae,2136305587,95,13,0,$/Tilemap/m_AnimatedTiles[550]/second/m_AnimationSpeed,2.5000002,2.5,0x40200001,0x40200000,decrease
+TM_Sae,2136305587,119,13,0,$/Tilemap/m_AnimatedTiles[574]/second/m_AnimationSpeed,2.5,2.5000002,0x40200000,0x40200001,increase

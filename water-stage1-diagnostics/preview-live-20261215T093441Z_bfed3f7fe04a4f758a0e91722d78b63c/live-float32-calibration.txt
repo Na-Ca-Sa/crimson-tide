@@ -1,0 +1,1 @@
+Exact in-memory matches for the approved bit examples: 0x40200000=True, 0x40200001=False.

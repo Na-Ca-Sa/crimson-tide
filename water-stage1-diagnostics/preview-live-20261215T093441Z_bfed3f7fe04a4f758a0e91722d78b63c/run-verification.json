@@ -1,0 +1,70 @@
+{
+  "result": "stopped at opened-preview-memory",
+  "compiled_tests": 88,
+  "generator_called": false,
+  "preview_exists": false,
+  "protected_count": 21,
+  "old_evidence_count": 5,
+  "mismatches": [],
+  "sha256_editor_before": "67ed1f25e237ec71604e9e148c1b3481afdba3b98980382db65b3a066ae4a42e",
+  "sha256_editor_after": "9ff7ada76e96389c722c08737813328f16b8c095348317d20cc1fd3e7395c4de",
+  "approved_opening_speed_differences": 59,
+  "opening_counts": [
+    [
+      [
+        "Water_Grid/TM_LkeWa",
+        "2.5 (0x40200000)",
+        "2.500000238418579 (0x40200001)"
+      ],
+      4
+    ],
+    [
+      [
+        "Water_Grid/TM_LkeWa",
+        "2.5000002 (0x40200001)",
+        "2.5 (0x40200000)"
+      ],
+      5
+    ],
+    [
+      [
+        "Water_Grid/TM_Sae (1)",
+        "2.5000002 (0x40200001)",
+        "2.5 (0x40200000)"
+      ],
+      13
+    ],
+    [
+      [
+        "Water_Grid/TM_Sae (1)",
+        "2.5 (0x40200000)",
+        "2.500000238418579 (0x40200001)"
+      ],
+      13
+    ],
+    [
+      [
+        "Water_Grid/TM_Sae",
+        "2.5 (0x40200000)",
+        "2.500000238418579 (0x40200001)"
+      ],
+      19
+    ],
+    [
+      [
+        "Water_Grid/TM_Sae",
+        "2.5000002 (0x40200001)",
+        "2.5 (0x40200000)"
+      ],
+      5
+    ]
+  ],
+  "other_field_differences": 80,
+  "verified_null_reference_representation_pairs": 40,
+  "live_speed_bit_histogram": {
+    "40200000": 1224,
+    "40200001": 36
+  },
+  "source_sha256": "febe9e859d46cb3bee29a71299fa43873b9c5a24e6b6f0b586de4a9862b40544",
+  "preview_rollback_sha256": "febe9e859d46cb3bee29a71299fa43873b9c5a24e6b6f0b586de4a9862b40544"
+}

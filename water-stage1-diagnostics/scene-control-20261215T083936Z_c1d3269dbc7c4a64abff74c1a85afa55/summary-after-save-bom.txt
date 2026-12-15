@@ -1,0 +1,50 @@
+{
+  "scene_hashes": {
+    "00-official.unity": "f7ede469f3ac72291c4e2fdaa64639f291ebcbf47deddd945dc3e1b25fa8e670",
+    "01-copy-before-open.unity": "f7ede469f3ac72291c4e2fdaa64639f291ebcbf47deddd945dc3e1b25fa8e670",
+    "02-copy-after-unity-save.unity": "febe9e859d46cb3bee29a71299fa43873b9c5a24e6b6f0b586de4a9862b40544"
+  },
+  "passed": false,
+  "exit_code": 0,
+  "stdout_bom_hex": "efbbbf",
+  "stderr_bom_only": true,
+  "stderr": "",
+  "protected_mismatches": [],
+  "script_sha256_after": "03d7f8c9bbbb39e0130085a3b72e1b5d3b3e074a9930ea0c5344058a68aaa058",
+  "comparisons": [
+    {
+      "name": "copy-before-to-after-unity-save",
+      "begin_count": 1,
+      "end_count": 1,
+      "counts": {},
+      "diff_count": 0,
+      "error_count": 1,
+      "first_differences": [],
+      "errors": [
+        [
+          "System.InvalidOperationException: Unsupported or ambiguous mapping key 'y' (Plain) in Tilemap #132443957 $/Tilemap/m_AnimatedTiles[0]/first",
+          "  at CrimsonTideSeaDepthStageOne.Keys (CrimsonTideSeaDepthStageOne+SceneDocument doc, System.String path, Unity.VisualScripting.YamlDotNet.RepresentationModel.YamlMappingNode mapping) [0x00116] in <50884f8c6ca148bb950d90734f3e6c43>:0 ",
+          "  at CrimsonTideSeaDepthStageOne.CompareNode (CrimsonTideSeaDepthStageOne+Checkpoint result, CrimsonTideSeaDepthStageOne+SceneDocument doc, System.String owner, System.String path, Unity.VisualScripting.YamlDotNet.RepresentationModel.YamlNode a, Unity.VisualScripting.YamlDotNet.RepresentationModel.YamlNode b) [0x00103] in <50884f8c6ca148bb950d90734f3e6c43>:0 ",
+          "  at CrimsonTideSeaDepthStageOne.CompareNode (CrimsonTideSeaDepthStageOne+Checkpoint result, CrimsonTideSeaDepthStageOne+SceneDocument doc, System.String owner, System.String path, Unity.VisualScripting.YamlDotNet.RepresentationModel.YamlNode a, Unity.VisualScripting.YamlDotNet.RepresentationModel.YamlNode b) [0x0018c] in <50884f8c6ca148bb950d90734f3e6c43>:0 "
+        ]
+      ]
+    },
+    {
+      "name": "official-to-copy-after-unity-save",
+      "begin_count": 1,
+      "end_count": 1,
+      "counts": {},
+      "diff_count": 0,
+      "error_count": 1,
+      "first_differences": [],
+      "errors": [
+        [
+          "System.InvalidOperationException: Unsupported or ambiguous mapping key 'y' (Plain) in Tilemap #132443957 $/Tilemap/m_AnimatedTiles[0]/first",
+          "  at CrimsonTideSeaDepthStageOne.Keys (CrimsonTideSeaDepthStageOne+SceneDocument doc, System.String path, Unity.VisualScripting.YamlDotNet.RepresentationModel.YamlMappingNode mapping) [0x00116] in <50884f8c6ca148bb950d90734f3e6c43>:0 ",
+          "  at CrimsonTideSeaDepthStageOne.CompareNode (CrimsonTideSeaDepthStageOne+Checkpoint result, CrimsonTideSeaDepthStageOne+SceneDocument doc, System.String owner, System.String path, Unity.VisualScripting.YamlDotNet.RepresentationModel.YamlNode a, Unity.VisualScripting.YamlDotNet.RepresentationModel.YamlNode b) [0x00103] in <50884f8c6ca148bb950d90734f3e6c43>:0 ",
+          "  at CrimsonTideSeaDepthStageOne.CompareNode (CrimsonTideSeaDepthStageOne+Checkpoint result, CrimsonTideSeaDepthStageOne+SceneDocument doc, System.String owner, System.String path, Unity.VisualScripting.YamlDotNet.RepresentationModel.YamlNode a, Unity.VisualScripting.YamlDotNet.RepresentationModel.YamlNode b) [0x0018c] in <50884f8c6ca148bb950d90734f3e6c43>:0 "
+        ]
+      ]
+    }
+  ]
+}

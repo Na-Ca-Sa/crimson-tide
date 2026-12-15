@@ -1,0 +1,90 @@
+stopped at opened-preview-memory
+Simulation: mapping order keeps the same data: PASS
+Simulation: document order keeps the same data: PASS
+Simulation: sorting order: PASS
+Simulation: tile index: PASS
+Simulation: tile list order: PASS
+Simulation: transform position: PASS
+Simulation: external material reference: PASS
+Simulation: internal object reference: PASS
+Simulation: scalar type change: PASS
+Simulation: component removal: PASS
+Simulation: malformed YAML stops comparison: PASS
+Simulation: verified axes preserve mapping meaning: PASS
+Simulation: verified y value: PASS
+Simulation: quoted y changes key interpretation: PASS
+Simulation: y outside a verified path: PASS
+Simulation: y in a shape with an unknown extra key: PASS
+Simulation: verified y cannot change its value type to quoted text: PASS
+Simulation: renaming y to existing z is a duplicate: PASS
+Simulation: renaming y to a different field remains a data change: PASS
+Simulation: reject ambiguous key 1: PASS
+Simulation: reject ambiguous key 0x10: PASS
+Simulation: reject ambiguous key true: PASS
+Simulation: reject ambiguous key null: PASS
+Simulation: reject ambiguous key ~: PASS
+Simulation: reject ambiguous key n: PASS
+Simulation: reject ambiguous key 2026-12-15: PASS
+Simulation: reject ambiguous key 'true': PASS
+Simulation: duplicate y cannot silently discard a value: PASS
+Simulation: Vector2 key order: PASS
+Simulation: Rect y value: PASS
+Simulation: Quaternion signs stay ordered by field and value: PASS
+Simulation: Grid Vector3 y value: PASS
+Simulation: Bounds center y value: PASS
+Simulation: Light2D shape vector sequence: PASS
+Simulation: unverified MonoBehaviour cannot claim Light2D paths: PASS
+Simulation: identical animated tile mapping: PASS
+Simulation: animated tile mapping key order: PASS
+Simulation: animated tile coordinate x: PASS
+Simulation: animated tile coordinate y: PASS
+Simulation: animated tile coordinate z: PASS
+Simulation: animated tile coordinates accept both Int32 limits: PASS
+Simulation: animated tile missing coordinate: PASS
+Simulation: animated tile duplicate coordinate: PASS
+Simulation: animated tile extra coordinate: PASS
+Simulation: animated tile quoted coordinate: PASS
+Simulation: animated tile decimal coordinate: PASS
+Simulation: animated tile coordinate outside Int32: PASS
+Simulation: animated tile mapping tag: PASS
+Simulation: animated tile mapping anchor: PASS
+Simulation: animated shape outside allowed path: PASS
+Simulation: animated shape outside Tilemap class: PASS
+Simulation: animated Sprite fileID: PASS
+Simulation: animated Sprite guid: PASS
+Simulation: animated Sprite type: PASS
+Simulation: animated Sprite order: PASS
+Simulation: animated tile entry order: PASS
+Simulation: animated Sprite added: PASS
+Simulation: animated Sprite removed: PASS
+Simulation: animated tile added: PASS
+Simulation: animated tile removed: PASS
+Simulation: Float32 animation speed 2.5 to 2.5000002: PASS
+Simulation: Float32 animation speed 2.5000002 to 2.5: PASS
+Simulation: animated time offset: PASS
+Simulation: animated flags: PASS
+Simulation: tilemap animation frame rate: PASS
+Simulation: verified WaterManager implicit false: PASS
+Simulation: verified WaterManager implicit zero corner: PASS
+Simulation: WaterManager true is not its implicit default: PASS
+Simulation: WaterManager nonzero corner is not its implicit default: PASS
+Simulation: WaterManager quoted false is not its implicit default: PASS
+Simulation: WaterManager quoted zero corner is not its implicit default: PASS
+Simulation: different script GUID cannot claim WaterManager defaults: PASS
+Simulation: different component ID cannot claim WaterManager defaults: PASS
+Simulation: different editor class cannot claim WaterManager defaults: PASS
+Simulation: preview baseline SHA-256: PASS
+Simulation: preview rejects the official scene as seed: PASS
+Simulation: preview owns scene, material and texture destinations: PASS
+Simulation: preview rejects shared and escaped paths: PASS
+Simulation: preview rejects official, multiple, dirty and unloaded scenes: PASS
+Simulation: memory reader preserves both Float32 bit patterns: PASS
+Simulation: memory reader preserves cell coordinates and order: PASS
+Simulation: memory guard accepts identical snapshots: PASS
+Simulation: memory guard rejects a one-bit Float32 change: PASS
+baseline-to-byte-copy: equivalent within scope
+approved-source-to-opened-memory: running
+System.IO.InvalidDataException: Unity did not expose the complete m_Tiles cell sequence.
+  at CrimsonTideSeaDepthStageOne.ReadCellSequence (Unity.VisualScripting.YamlDotNet.RepresentationModel.YamlMappingNode map, System.String field) [0x00048] in D:\Download\crimson-tide\Assets\Editor\CrimsonTideSeaDepthStageOne.cs:425 
+  at CrimsonTideSeaDepthStageOne.VerifyLoadedTilemaps (CrimsonTideSeaDepthStageOne+SceneReport report, System.String baselineYaml, System.Collections.Generic.Dictionary`2[TKey,TValue] snapshots) [0x0012d] in D:\Download\crimson-tide\Assets\Editor\CrimsonTideSeaDepthStageOne.cs:477 
+  at CrimsonTideSeaDepthStageOne.BakePreview () [0x00480] in D:\Download\crimson-tide\Assets\Editor\CrimsonTideSeaDepthStageOne.cs:158 

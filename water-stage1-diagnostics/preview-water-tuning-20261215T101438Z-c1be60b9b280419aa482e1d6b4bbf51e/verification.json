@@ -1,0 +1,15 @@
+{
+  "unchanged_file_hashes": 29,
+  "protected_count": 21,
+  "material_before": "912db8ffcd3951dbdaf0e00b31f412931ea55f46cea42c132e1d8e58fed39018",
+  "material_after": "831897af4401d40fea251621fd58a052d4668b5ed8bcecbc4ed67d0b8c4436f1",
+  "unity": {
+    "material": "Assets/Sprites/Water/__SeaDepthFinal_20261215T095719Z_cc191264b47d44a5bc4fc97efa8677d6/SeaWaterMaterial.mat",
+    "shallow": "RGBA(0.400, 0.720, 0.710, 1.000)",
+    "deep": "RGBA(0.157, 0.400, 0.530, 1.000)",
+    "shallowOpacity": 0.2,
+    "deepOpacity": 1,
+    "depthFade": 0.95,
+    "dirty": true
+  }
+}

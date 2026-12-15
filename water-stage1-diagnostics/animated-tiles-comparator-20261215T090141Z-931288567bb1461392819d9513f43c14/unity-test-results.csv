@@ -1,0 +1,75 @@
+group,test,result
+regression,mapping order keeps the same data,PASS
+regression,document order keeps the same data,PASS
+regression,sorting order,PASS
+regression,tile index,PASS
+regression,tile list order,PASS
+regression,transform position,PASS
+regression,external material reference,PASS
+regression,internal object reference,PASS
+regression,scalar type change,PASS
+regression,component removal,PASS
+regression,malformed YAML stops comparison,PASS
+regression,verified axes preserve mapping meaning,PASS
+regression,verified y value,PASS
+regression,quoted y changes key interpretation,PASS
+regression,y outside a verified path,PASS
+regression,y in a shape with an unknown extra key,PASS
+regression,verified y cannot change its value type to quoted text,PASS
+regression,renaming y to existing z is a duplicate,PASS
+regression,renaming y to a different field remains a data change,PASS
+regression,reject ambiguous key 1,PASS
+regression,reject ambiguous key 0x10,PASS
+regression,reject ambiguous key true,PASS
+regression,reject ambiguous key null,PASS
+regression,reject ambiguous key ~,PASS
+regression,reject ambiguous key n,PASS
+regression,reject ambiguous key 2026-12-15,PASS
+regression,reject ambiguous key 'true',PASS
+regression,duplicate y cannot silently discard a value,PASS
+regression,Vector2 key order,PASS
+regression,Rect y value,PASS
+regression,Quaternion signs stay ordered by field and value,PASS
+regression,Grid Vector3 y value,PASS
+regression,Bounds center y value,PASS
+regression,Light2D shape vector sequence,PASS
+regression,unverified MonoBehaviour cannot claim Light2D paths,PASS
+new,identical animated tile mapping,PASS
+new,animated tile mapping key order,PASS
+new,animated tile coordinate x,PASS
+new,animated tile coordinate y,PASS
+new,animated tile coordinate z,PASS
+new,animated tile coordinates accept both Int32 limits,PASS
+new,animated tile missing coordinate,PASS
+new,animated tile duplicate coordinate,PASS
+new,animated tile extra coordinate,PASS
+new,animated tile quoted coordinate,PASS
+new,animated tile decimal coordinate,PASS
+new,animated tile coordinate outside Int32,PASS
+new,animated tile mapping tag,PASS
+new,animated tile mapping anchor,PASS
+new,animated shape outside allowed path,PASS
+new,animated shape outside Tilemap class,PASS
+new,animated Sprite fileID,PASS
+new,animated Sprite guid,PASS
+new,animated Sprite type,PASS
+new,animated Sprite order,PASS
+new,animated tile entry order,PASS
+new,animated Sprite added,PASS
+new,animated Sprite removed,PASS
+new,animated tile added,PASS
+new,animated tile removed,PASS
+new,Float32 animation speed 2.5 to 2.5000002,PASS
+new,Float32 animation speed 2.5000002 to 2.5,PASS
+new,animated time offset,PASS
+new,animated flags,PASS
+new,tilemap animation frame rate,PASS
+new,verified WaterManager implicit false,PASS
+new,verified WaterManager implicit zero corner,PASS
+new,WaterManager true is not its implicit default,PASS
+new,WaterManager nonzero corner is not its implicit default,PASS
+new,WaterManager quoted false is not its implicit default,PASS
+new,WaterManager quoted zero corner is not its implicit default,PASS
+new,different script GUID cannot claim WaterManager defaults,PASS
+new,different component ID cannot claim WaterManager defaults,PASS
+new,different editor class cannot claim WaterManager defaults,PASS

@@ -1,0 +1,291 @@
+using System;
+using System.IO;
+using System.Linq;
+using System.Security.Cryptography;
+using System.Text.RegularExpressions;
+using UnityEditor;
+using UnityEditor.SceneManagement;
+using UnityEngine;
+using UnityEngine.Experimental.Rendering;
+using UnityEngine.SceneManagement;
+using UnityEngine.Tilemaps;
+
+internal static class CrimsonTideSeaDepthStageOne
+{
+    private const string MenuPath = "Tools/Water/Bake Sea Depth Preview";
+    private const string OfficialScene = "Assets/Scenes/Map.unity";
+    private const string BackupScene = "backup-water-stage1-20261215T075419Z-209be078d2b24c3c9ac0ab83495216d3/Assets/Scenes/Map.unity";
+    private const string StageFolder = "Assets/Sprites/Water/__SeaDepthStage1_209be078d2b24c3c9ac0ab83495216d3";
+    private const string PreviewScene = StageFolder + "/Map_Preview.unity";
+    private const string SeaMaterialPath = StageFolder + "/SeaWaterMaterial.mat";
+    private const string SeaHeightPath = StageFolder + "/SeaHeightMap.png";
+    private const string WaterFolder = "Assets/Sprites/Water";
+    private const string LakeMaterialPath = WaterFolder + "/WaterMaterialNew.mat";
+    private const string LakeHeightPath = WaterFolder + "/GeneratedHeightMap.png";
+    private const string HeightProperty = "_HeightMap";
+    private const string OriginProperty = "_CurrentWorldTexturePos";
+    private const string ScaleProperty = "_CurrentWorldTextureScale";
+    private const int TextureSize = 146;
+    private const ulong SeaRendererFileId = 2136305586;
+    private const ulong ManagerFileId = 415143967;
+    private static readonly Vector3Int OriginCell = new Vector3Int(9, -131, 0);
+    private static readonly Vector2Int CoastCorner = new Vector2Int(87, -89);
+    private static readonly Vector3Int[] Samples = {
+        new Vector3Int(91, -30, 0), new Vector3Int(94, -30, 0), new Vector3Int(110, -30, 0),
+        new Vector3Int(145, -70, 0), new Vector3Int(120, 13, 0), new Vector3Int(50, -87, 0),
+        new Vector3Int(50, -130, 0)
+    };
+
+    [MenuItem(MenuPath)]
+    private static void BakePreview()
+    {
+        string stageGuid = null;
+        Material seaMaterial = null;
+        WaterHeightmapGenerator manager = null;
+        TilemapRenderer seaRenderer = null;
+        Material originalManagerMaterial = null;
+        Material originalRendererMaterial = null;
+        string originalFolder = null;
+        string originalFileName = null;
+        bool originalUseSeaCoast = false;
+        Vector2Int originalCorner = default;
+        bool previewOpened = false;
+
+        try
+        {
+            Scene official = SceneManager.GetActiveScene();
+            Require(official.path == OfficialScene && official.isLoaded && !official.isDirty &&
+                    SceneManager.sceneCount == 1 && !EditorApplication.isPlayingOrWillChangePlaymode &&
+                    !EditorApplication.isCompiling && !EditorApplication.isUpdating,
+                "An unchanged Map must be the only loaded scene in Edit mode.");
+            Require(string.Equals(Path.GetFullPath("."), Path.GetDirectoryName(Application.dataPath),
+                        StringComparison.OrdinalIgnoreCase) &&
+                    AssetDatabase.IsValidFolder(WaterFolder) && File.Exists(BackupScene),
+                "The project root or independent backup is missing.");
+            byte[] officialHash = Hash(OfficialScene);
+            Require(officialHash.SequenceEqual(Hash(BackupScene)),
+                "Map has changed since the independent backup.");
+            Require(!Directory.Exists(StageFolder) && !File.Exists(StageFolder) &&
+                    !File.Exists(StageFolder + ".meta") &&
+                    string.IsNullOrEmpty(AssetDatabase.AssetPathToGUID(StageFolder)),
+                "The preview path is already occupied.");
+
+            string[] lakeFiles = { LakeMaterialPath, LakeMaterialPath + ".meta",
+                LakeHeightPath, LakeHeightPath + ".meta" };
+            byte[][] lakeHashes = lakeFiles.Select(Hash).ToArray();
+            Material lakeMaterial = AssetDatabase.LoadAssetAtPath<Material>(LakeMaterialPath);
+            Texture2D lakeHeight = AssetDatabase.LoadAssetAtPath<Texture2D>(LakeHeightPath);
+            Require(lakeMaterial != null && lakeHeight != null && lakeMaterial.shader != null &&
+                    AssetDatabase.GetAssetPath(lakeMaterial.shader) == WaterFolder + "/WaterShader.shadergraph" &&
+                    lakeMaterial.HasProperty(HeightProperty) && lakeMaterial.HasProperty(OriginProperty) &&
+                    lakeMaterial.HasProperty(ScaleProperty) && lakeMaterial.GetTexture(HeightProperty) == lakeHeight &&
+                    lakeHeight.width == 29 && lakeHeight.height == 29 &&
+                    lakeMaterial.GetVector(OriginProperty) == new Vector4(-4, -17, 0, 0) &&
+                    Mathf.Approximately(lakeMaterial.GetFloat(ScaleProperty), 1f / 29f),
+                "The lake material or its depth map does not match the preflight.");
+            int lakeCrc = lakeMaterial.ComputeCRC();
+            ValidateObjects(official, lakeMaterial, out _, out _, out _);
+
+            stageGuid = AssetDatabase.CreateFolder(WaterFolder, Path.GetFileName(StageFolder));
+            Require(!string.IsNullOrEmpty(stageGuid) && AssetDatabase.GUIDToAssetPath(stageGuid) == StageFolder,
+                "Could not create the uniquely owned preview folder.");
+            Require(EditorSceneManager.SaveScene(official, PreviewScene, true),
+                "Unity could not save a copy of Map.");
+            Scene preview = EditorSceneManager.OpenScene(PreviewScene, OpenSceneMode.Single);
+            previewOpened = preview.path == PreviewScene && preview.isLoaded;
+            Require(previewOpened, "Unity could not open Map_Preview.");
+            TilemapRenderer lakeRenderer = ValidateObjects(preview, lakeMaterial, out Tilemap sea,
+                out seaRenderer, out manager);
+
+            originalManagerMaterial = manager.waterMaterial;
+            originalRendererMaterial = seaRenderer.sharedMaterial;
+            originalFolder = manager.saveFolderPath;
+            originalFileName = manager.fileName;
+            originalUseSeaCoast = manager.useSeaCoast;
+            originalCorner = manager.seaCoastCorner;
+
+            seaMaterial = new Material(lakeMaterial) { name = "SeaWaterMaterial" };
+            seaMaterial.SetTexture(HeightProperty, null);
+            AssetDatabase.CreateAsset(seaMaterial, SeaMaterialPath);
+            manager.waterMaterial = seaMaterial;
+            manager.saveFolderPath = StageFolder;
+            manager.fileName = Path.GetFileName(SeaHeightPath);
+            manager.useSeaCoast = true;
+            manager.seaCoastCorner = CoastCorner;
+            manager.BakeHeightmapToPng();
+
+            Vector3 origin = sea.CellToWorld(OriginCell);
+            Texture2D depth = AssetDatabase.LoadAssetAtPath<Texture2D>(SeaHeightPath);
+            TextureImporter importer = AssetImporter.GetAtPath(SeaHeightPath) as TextureImporter;
+            Require(depth != null && importer != null && AssetDatabase.GetAssetPath(seaMaterial) == SeaMaterialPath &&
+                    seaMaterial.GetTexture(HeightProperty) == depth &&
+                    depth.width == TextureSize && depth.height == TextureSize &&
+                    seaMaterial.GetVector(OriginProperty) == new Vector4(origin.x, origin.y, 0, 0) &&
+                    Mathf.Approximately(seaMaterial.GetFloat(ScaleProperty), 1f / TextureSize),
+                "The sea depth asset, dimensions, origin, scale, or material reference is incorrect.");
+            Require(importer.textureType == TextureImporterType.Default && !importer.sRGBTexture &&
+                    !importer.mipmapEnabled && importer.npotScale == TextureImporterNPOTScale.None &&
+                    importer.filterMode == FilterMode.Bilinear &&
+                    importer.wrapModeU == TextureWrapMode.Clamp && importer.wrapModeV == TextureWrapMode.Clamp &&
+                    importer.textureCompression == TextureImporterCompression.Uncompressed &&
+                    !GraphicsFormatUtility.IsCompressedFormat(depth.graphicsFormat),
+                "The sea data texture does not meet the required import settings.");
+
+            VerifyPixels(SeaHeightPath);
+            var expected = new Material(lakeMaterial) { name = seaMaterial.name };
+            try
+            {
+                expected.SetTexture(HeightProperty, depth);
+                expected.SetVector(OriginProperty, new Vector4(origin.x, origin.y, 0, 0));
+                expected.SetFloat(ScaleProperty, 1f / TextureSize);
+                Require(seaMaterial.shader == lakeMaterial.shader && seaMaterial.ComputeCRC() == expected.ComputeCRC(),
+                    "The sea material differs outside the three depth properties.");
+            }
+            finally
+            {
+                UnityEngine.Object.DestroyImmediate(expected);
+            }
+
+            seaRenderer.sharedMaterial = seaMaterial;
+            Require(lakeRenderer.sharedMaterial == lakeMaterial && lakeMaterial.GetTexture(HeightProperty) == lakeHeight &&
+                    lakeMaterial.ComputeCRC() == lakeCrc,
+                "The preview lake no longer points to the original assets.");
+
+            EditorSceneManager.MarkSceneDirty(preview);
+            Require(EditorSceneManager.SaveScene(preview), "Unity could not save the preview scene.");
+            Require(NormalizeScene(File.ReadAllText(OfficialScene)) ==
+                    NormalizeScene(File.ReadAllText(PreviewScene)),
+                "Preview serialization changed scene data outside the two authorized components.");
+            Require(Hash(OfficialScene).SequenceEqual(officialHash) && Hash(BackupScene).SequenceEqual(officialHash) &&
+                    lakeFiles.Select((path, index) => Hash(path).SequenceEqual(lakeHashes[index])).All(same => same),
+                "The official map, its independent backup, or the lake assets changed while baking.");
+
+            Debug.Log("[Sea Depth Preview] PASS. Map_Preview is open. " +
+                      "Sea texture 146x146, origin (9,-131), scale 1/146, linear, bilinear, clamp, uncompressed. " +
+                      "Sample depths, material parity, Scene diff, original Scene and lake hashes verified.");
+        }
+        catch (Exception error)
+        {
+            try
+            {
+                if (manager != null && originalManagerMaterial != null)
+                {
+                    manager.waterMaterial = originalManagerMaterial;
+                    manager.saveFolderPath = originalFolder;
+                    manager.fileName = originalFileName;
+                    manager.useSeaCoast = originalUseSeaCoast;
+                    manager.seaCoastCorner = originalCorner;
+                    seaRenderer.sharedMaterial = originalRendererMaterial;
+                }
+
+                if (previewOpened || SceneManager.GetActiveScene().path == PreviewScene)
+                    EditorSceneManager.OpenScene(OfficialScene, OpenSceneMode.Single);
+
+                if (!string.IsNullOrEmpty(stageGuid) &&
+                    AssetDatabase.AssetPathToGUID(StageFolder) == stageGuid)
+                {
+                    Require(SceneManager.GetActiveScene().path != PreviewScene,
+                        "The preview is still open, so its assets were retained.");
+                    Require(AssetDatabase.DeleteAsset(StageFolder),
+                        "Unity could not clean the owned preview folder.");
+                }
+            }
+            catch (Exception rollbackError)
+            {
+                Debug.LogError("[Sea Depth Preview] Rollback requires review: " + rollbackError);
+            }
+            Debug.LogError("[Sea Depth Preview] FAIL: " + error);
+        }
+    }
+
+    private static TilemapRenderer ValidateObjects(Scene scene, Material lakeMaterial,
+        out Tilemap sea, out TilemapRenderer seaRenderer, out WaterHeightmapGenerator manager)
+    {
+        GameObject grid = scene.GetRootGameObjects().SingleOrDefault(root => root.name == "Water_Grid");
+        Require(grid != null && grid.activeInHierarchy && grid.GetComponent<Grid>() != null,
+            "Water_Grid is missing or inactive.");
+        sea = FindComponent<Tilemap>(grid, "TM_Sae");
+        seaRenderer = FindComponent<TilemapRenderer>(grid, "TM_Sae");
+        TilemapRenderer lakeRenderer = FindComponent<TilemapRenderer>(grid, "TM_LkeWa");
+        manager = FindComponent<WaterHeightmapGenerator>(grid, "WaterManager");
+        Require(seaRenderer.enabled && lakeRenderer.enabled && manager.enabled &&
+                seaRenderer.sharedMaterial == lakeMaterial && lakeRenderer.sharedMaterial == lakeMaterial &&
+                manager.waterTilemap == sea && manager.waterMaterial == lakeMaterial &&
+                manager.maxShoreDistance == 6 && !manager.useSeaCoast &&
+                manager.saveFolderPath == WaterFolder && manager.fileName == Path.GetFileName(LakeHeightPath),
+            "The WaterManager or tilemap configuration has changed.");
+        Require(GlobalObjectId.GetGlobalObjectIdSlow(seaRenderer).targetObjectId == SeaRendererFileId &&
+                GlobalObjectId.GetGlobalObjectIdSlow(manager).targetObjectId == ManagerFileId,
+            "The local file IDs of the intended components have changed.");
+
+        Vector3 origin = sea.CellToWorld(OriginCell);
+        Require(origin == new Vector3(9, -131, 0) &&
+                sea.CellToWorld(OriginCell + Vector3Int.right) - origin == Vector3.right &&
+                sea.CellToWorld(OriginCell + Vector3Int.up) - origin == Vector3.up &&
+                Samples.All(sea.HasTile), "The sea grid or tested shoreline cells have changed.");
+        return lakeRenderer;
+    }
+
+    private static T FindComponent<T>(GameObject root, string childName) where T : Component
+    {
+        Transform child = root.transform.Find(childName);
+        Require(child != null && child.gameObject.activeInHierarchy, "Missing active object: " + childName);
+        T component = child.GetComponent<T>();
+        Require(component != null, "Missing " + typeof(T).Name + " on " + childName);
+        return component;
+    }
+
+    private static void VerifyPixels(string path)
+    {
+        var pixels = new Texture2D(2, 2, TextureFormat.RGBA32, false, true);
+        try
+        {
+            Require(ImageConversion.LoadImage(pixels, File.ReadAllBytes(path)) &&
+                    pixels.width == TextureSize && pixels.height == TextureSize,
+                "The PNG could not be read at the expected dimensions.");
+            Color32[] data = pixels.GetPixels32();
+            Require(data.All(pixel => pixel.r == pixel.g && pixel.g == pixel.b && pixel.a == 255),
+                "Depth should be encoded in grayscale RGB with opaque alpha.");
+            byte[] sampled = Samples.Select(cell =>
+                data[(cell.y - OriginCell.y) * TextureSize + cell.x - OriginCell.x].r).ToArray();
+            Require(sampled.SequenceEqual(new byte[] { 0, 128, 255, 255, 255, 0, 255 }),
+                "The depth direction or open-ocean edges do not match the accepted sample cells.");
+        }
+        finally
+        {
+            UnityEngine.Object.DestroyImmediate(pixels);
+        }
+    }
+
+    private static byte[] Hash(string path)
+    {
+        using (SHA256 algorithm = SHA256.Create())
+        using (FileStream stream = File.OpenRead(path))
+            return algorithm.ComputeHash(stream);
+    }
+
+    private static string NormalizeScene(string yaml)
+    {
+        yaml = yaml.Replace("\r\n", "\n");
+        yaml = NormalizeDocument(yaml, "483693784", SeaRendererFileId,
+            @"(?m)(^  m_Materials:\n  - ).+$", "1<water-material>");
+        return NormalizeDocument(yaml, "114", ManagerFileId,
+            @"(?m)^  (waterMaterial|fileName|saveFolderPath|useSeaCoast|seaCoastCorner):[^\n]*\n", "");
+    }
+
+    private static string NormalizeDocument(
+        string yaml, string type, ulong fileId, string fields, string replacement)
+    {
+        Match doc = Regex.Match(yaml, @"(?ms)^--- !u!" + type + " &" + fileId + @"\n.*?(?=^--- |\z)");
+        Require(doc.Success && Regex.IsMatch(doc.Value, fields),
+            "Could not isolate the expected Scene document: " + fileId);
+        return yaml.Substring(0, doc.Index) + Regex.Replace(doc.Value, fields, replacement) +
+               yaml.Substring(doc.Index + doc.Length);
+    }
+
+    private static void Require(bool condition, string message)
+    {
+        if (!condition)
+            throw new InvalidOperationException(message);
+    }
+}

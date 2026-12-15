@@ -1,0 +1,391 @@
+--- before
++++ after
+@@ -18,8 +18,8 @@
+     private const string MenuPath = "Tools/Water/Bake Sea Depth Preview";
+     private const string OfficialScene = "Assets/Scenes/Map.unity";
+     private const string BackupScene = "backup-water-stage1-20261215T075419Z-209be078d2b24c3c9ac0ab83495216d3/Assets/Scenes/Map.unity";
+-    private const string StageFolder = "Assets/Sprites/Water/__SeaDepthMemory_20261215T092746Z_1c76ecd132fb4432bea9ea3aecd6cea1";
+-    private const string Diagnostics = "water-stage1-diagnostics/preview-memory-20261215T092746Z_1c76ecd132fb4432bea9ea3aecd6cea1";
++    private const string StageFolder = "Assets/Sprites/Water/__SeaDepthLive_20261215T093441Z_bfed3f7fe04a4f758a0e91722d78b63c";
++    private const string Diagnostics = "water-stage1-diagnostics/preview-live-20261215T093441Z_bfed3f7fe04a4f758a0e91722d78b63c";
+     private const string BaselineScene = "water-stage1-diagnostics/scene-control-20261215T083936Z_c1d3269dbc7c4a64abff74c1a85afa55/02-copy-after-unity-save.unity";
+     private const string BaselineSceneSha256 = "febe9e859d46cb3bee29a71299fa43873b9c5a24e6b6f0b586de4a9862b40544";
+     private const string BaselineReport = "water-stage1-diagnostics/unity-save-baseline-20261215T091248Z-297fb6a0cf544f899af31a96b868cd7f/unity-save-baseline.json";
+@@ -156,6 +156,8 @@
+             Require(HasSha256(PreviewScene, BaselineSceneSha256), "Opening Unity changed the unsaved preview file.");
+             var beforeBake = CaptureTilemaps(preview, "02-opened");
+             VerifyLoadedTilemaps(report, baselineYaml, beforeBake);
++            checkpoint = "opened-preview-repeat";
++            VerifySameTilemaps(report, "opened-memory-repeat", beforeBake, CaptureTilemaps(preview, "02-repeat"));
+             checkpoint = "pre-bake-paths";
+             VerifyActivePreview(preview);
+             ValidateObjects(preview, lakeMaterial, out _, out _, out _);
+@@ -194,11 +196,15 @@
+                     Path.Combine(manager.saveFolderPath, manager.fileName).Replace("\\", "/") == SeaHeightPath,
+                 "The manager or generator destination is not confined to the active preview.");
+             RequireFreshPreviewAsset(SeaHeightPath, "SeaHeightMap.png");
++            checkpoint = "pre-generator-memory";
++            var immediatelyBeforeBake = CaptureTilemaps(preview, "02-pre-generator");
++            VerifySameTilemaps(report, "opened-to-pre-generator", beforeBake, immediatelyBeforeBake);
++            checkpoint = "bake";
+             SaveEvidence("bake-attempt.txt", "Exactly one call to the sea heightmap generator on the preview.");
+             manager.BakeHeightmapToPng();
+ 
+             checkpoint = "after-generator-memory";
+-            VerifySameTilemaps(report, "generator-memory-delta", beforeBake, CaptureTilemaps(preview, "03-after-generator"));
++            VerifySameTilemaps(report, "generator-memory-delta", immediatelyBeforeBake, CaptureTilemaps(preview, "03-after-generator"));
+             Vector3 origin = sea.CellToWorld(OriginCell);
+             Texture2D depth = AssetDatabase.LoadAssetAtPath<Texture2D>(SeaHeightPath);
+             TextureImporter importer = AssetImporter.GetAtPath(SeaHeightPath) as TextureImporter;
+@@ -241,7 +247,7 @@
+                 "The preview lake no longer points to the original assets.");
+ 
+             checkpoint = "after-material-memory";
+-            VerifySameTilemaps(report, "assignment-memory-delta", beforeBake, CaptureTilemaps(preview, "04-after-assignment"));
++            VerifySameTilemaps(report, "assignment-memory-delta", immediatelyBeforeBake, CaptureTilemaps(preview, "04-after-assignment"));
+             Require(HasSha256(PreviewScene, BaselineSceneSha256),
+                 "The preview file was saved unexpectedly.");
+             EditorSceneManager.MarkSceneDirty(preview);
+@@ -379,6 +385,18 @@
+         public string name;
+         public string tilemap;
+         public string transform;
++        public string ownerId;
++        public string transformId;
++        public string parentId;
++        public string[] childIds;
++        public int tilemapHideFlags;
++        public int transformHideFlags;
++        public bool prefabInstance;
++    }
++
++    private static string MemoryObjectId(UnityEngine.Object obj)
++    {
++        return obj == null ? "0" : GlobalObjectId.GetGlobalObjectIdSlow(obj).targetObjectId.ToString();
+     }
+ 
+     private static Dictionary<string, MemoryTilemap> CaptureTilemaps(Scene preview, string checkpoint)
+@@ -392,8 +410,13 @@
+         {
+             string id = GlobalObjectId.GetGlobalObjectIdSlow(tilemap).targetObjectId.ToString();
+             Require(id != "0" && tilemap.gameObject.scene == preview, "Unidentified preview Tilemap.");
++            var transform = tilemap.transform;
+             var snap = new MemoryTilemap { name = tilemap.name, tilemap = EditorJsonUtility.ToJson(tilemap),
+-                transform = EditorJsonUtility.ToJson(tilemap.transform) };
++                transform = EditorJsonUtility.ToJson(transform), ownerId = MemoryObjectId(tilemap.gameObject),
++                transformId = MemoryObjectId(transform), parentId = MemoryObjectId(transform.parent),
++                childIds = Enumerable.Range(0, transform.childCount).Select(i => MemoryObjectId(transform.GetChild(i))).ToArray(),
++                tilemapHideFlags = (int)tilemap.hideFlags, transformHideFlags = (int)transform.hideFlags,
++                prefabInstance = PrefabUtility.IsPartOfPrefabInstance(tilemap.gameObject) };
+             Require(!string.IsNullOrEmpty(snap.tilemap) && snap.tilemap != "{}" &&
+                     !string.IsNullOrEmpty(snap.transform) && snap.transform != "{}",
+                 "Unity could not export complete in-memory Tilemap and Transform data for " + tilemap.name);
+@@ -411,7 +434,9 @@
+         using (var reader = new StringReader(json))
+             stream.Load(reader);
+         Require(stream.Documents.Count == 1, "Expected exactly one serialized in-memory Tilemap mapping.");
+-        return Map(stream.Documents[0].RootNode);
++        var root = Map(stream.Documents[0].RootNode);
++        // The older synthetic regression fixtures are unwrapped; Unity's actual export is wrapped.
++        return Get(root, "Tilemap") is YamlMappingNode tilemap ? tilemap : root;
+     }
+ 
+     private static List<YamlNode> ReadCellSequence(YamlMappingNode map, string field)
+@@ -420,7 +445,7 @@
+         if (n is YamlSequenceNode sequence)
+             return sequence.Children.ToList();
+         // Unity YAML writes an empty native map as {}, while its JSON can use [].
+-        if (n is YamlMappingNode empty && empty.Children.Count == 0 && field == "m_AnimatedTiles")
++        if (n is YamlMappingNode empty && empty.Children.Count == 0 && (field == "m_AnimatedTiles" || field == "m_Tiles"))
+             return new List<YamlNode>();
+         throw new InvalidDataException("Unity did not expose the complete " + field + " cell sequence.");
+     }
+@@ -453,11 +478,15 @@
+         return BitConverter.ToUInt32(BitConverter.GetBytes(speed), 0);
+     }
+ 
++    private static bool KnownPreviewSpeedPair(uint before, uint after)
++    {
++        return (before == 0x40200000 && after == 0x40200001) ||
++               (before == 0x40200001 && after == 0x40200000);
++    }
++
+     private static void VerifyLoadedTilemaps(SceneReport report, string baselineYaml,
+         Dictionary<string, MemoryTilemap> snapshots)
+     {
+-        const uint baselineLow = 0x40200000;
+-        const uint baselineHigh = 0x40200001;
+         var seen = new HashSet<uint>();
+         var result = new Checkpoint { name = "approved-source-to-opened-memory" };
+         report.comparisons.Add(result);
+@@ -468,48 +497,173 @@
+ 
+         foreach (SceneDocument doc in tilemapDocs)
+         {
++            MemoryTilemap snap = snapshots[doc.id];
+             string owner = docs.FindPath(doc.owner);
+             var disk = Map(Get(Map(ParseBody(doc)), "Tilemap"));
+-            var live = ReadMemoryTilemap(snapshots[doc.id].tilemap);
+-            foreach (string field in new[] { "m_Tiles", "m_AnimatedTiles" })
+-            {
+-                var a = ReadCellSequence(disk, field);
+-                var b = ReadCellSequence(live, field);
+-                Require(a.Count == b.Count, $"Opening {owner} changed the size of {field}: {a.Count} to {b.Count}.");
+-                for (int i = 0; i < a.Count; i++)
+-                {
+-                    Vector3Int expectedCell = ReadMemoryCell(a[i]);
+-                    Vector3Int liveCell = ReadMemoryCell(b[i]);
+-                    string path = "$/Tilemap/" + field + "[" + i + "]";
+-                    Require(expectedCell == liveCell, $"Opening {owner} changed {path}/first: {expectedCell} to {liveCell}.");
+-                    var diskValue = Map(Get(Map(a[i]), "second"));
+-                    var liveValue = Map(Get(Map(b[i]), "second"));
+-                    if (field == "m_Tiles")
+-                    {
+-                        Require(Text(Get(diskValue, "m_TileIndex")) == Text(Get(liveValue, "m_TileIndex")),
+-                            $"Opening {owner} changed the tile index at {expectedCell}.");
+-                        continue;
+-                    }
+-
+-                    YamlNode diskSpeed = Get(diskValue, "m_AnimationSpeed");
+-                    YamlNode liveSpeed = Get(liveValue, "m_AnimationSpeed");
+-                    uint expectedBits = ReadSpeedBits(diskSpeed);
+-                    uint liveBits = ReadSpeedBits(liveSpeed);
+-                    if (expectedBits == liveBits)
+-                        seen.Add(expectedBits);
+-                    else
+-                        Add(result, doc, owner, $"{path}/second/m_AnimationSpeed, cell {expectedCell}",
+-                            $"{Text(diskSpeed)} (0x{expectedBits:X8})", $"{Text(liveSpeed)} (0x{liveBits:X8})", "data");
+-                }
+-            }
+-        }
+-
+-        bool calibrated = seen.Contains(baselineLow) && seen.Contains(baselineHigh);
++            var live = ReadWrappedMemoryObject(snap.tilemap, "Tilemap");
++            Require(snap.name == docs.names[doc.owner] && snap.ownerId == doc.owner && !snap.prefabInstance,
++                "Unexpected Tilemap owner or prefab state for " + owner);
++            ValidateAndRemoveSceneEnvelope(disk, snap.ownerId, snap.tilemapHideFlags);
++            // Check counts and calibrate the live reader against both exact Float32 values.
++            var a = ReadCellSequence(disk, "m_AnimatedTiles");
++            var b = ReadCellSequence(live, "m_AnimatedTiles");
++            Require(a.Count == b.Count, "Animated cell count changed for " + owner);
++            for (int i = 0; i < a.Count; i++)
++            {
++                Require(ReadMemoryCell(a[i]) == ReadMemoryCell(b[i]), "Animated cell coordinate or order changed for " + owner);
++                uint before = ReadSpeedBits(Get(Map(Get(Map(a[i]), "second")), "m_AnimationSpeed"));
++                uint after = ReadSpeedBits(Get(Map(Get(Map(b[i]), "second")), "m_AnimationSpeed"));
++                if (before == after)
++                    seen.Add(before);
++            }
++            CompareSnapshotFields(result, doc, owner, "$/Tilemap", disk, live);
++
++            Require(docs.objectTransforms.TryGetValue(doc.owner, out string tid) && tid == snap.transformId &&
++                    docs.parents[tid] == snap.parentId, "Tilemap transform identity or parent changed for " + owner);
++            SceneDocument transform = docs.records[tid];
++            var diskTransform = Map(Get(Map(ParseBody(transform)), "Transform"));
++            ValidateAndRemoveSceneEnvelope(diskTransform, snap.ownerId, snap.transformHideFlags);
++            var children = Get(diskTransform, "m_Children") as YamlSequenceNode;
++            Require(children != null && children.Children.Select(node => Text(Get(Map(node), "fileID"))).SequenceEqual(snap.childIds) &&
++                    Text(Get(Map(Get(diskTransform, "m_Father")), "fileID")) == snap.parentId,
++                "Tilemap transform child order or parent changed for " + owner);
++            diskTransform.Children.Remove(new YamlScalarNode("m_Children"));
++            diskTransform.Children.Remove(new YamlScalarNode("m_Father"));
++            CompareSnapshotFields(result, transform, owner, "$/Transform", diskTransform,
++                ReadWrappedMemoryObject(snap.transform, "Transform"));
++        }
++
++        bool calibrated = seen.Contains(0x40200000) && seen.Contains(0x40200001);
+         SaveEvidence("live-float32-calibration.txt", "Exact in-memory matches for the approved bit examples: " +
+-            $"0x40200000={seen.Contains(baselineLow)}, 0x40200001={seen.Contains(baselineHigh)}.\n");
+-        result.result = result.differences.Count == 0 && calibrated ? "equivalent within scope" : "different or unverified";
++            $"0x40200000={seen.Contains(0x40200000)}, 0x40200001={seen.Contains(0x40200001)}.\n");
++        bool eligible = result.differences.All(diff => diff.classification == "preview-opening-speed");
++        result.result = result.differences.Count == 0 ? "strict pass" :
++            eligible ? "strict fail; eligible for unsaved-preview memory checkpoint" : "strict fail; blocked";
+         Require(calibrated, "The in-memory reader did not demonstrate both exact Float32 sample values on live tiles.");
+-        Require(result.differences.Count == 0, "Opening the preview changed authored animation speed before bake.");
++        Require(eligible, "Opening the preview changed data outside the approved Float32 pair.");
++    }
++
++    private static YamlMappingNode ReadWrappedMemoryObject(string json, string type)
++    {
++        var stream = new YamlStream();
++        using (var reader = new StringReader(json))
++            stream.Load(reader);
++        Require(stream.Documents.Count == 1, "Expected one wrapped Unity JSON object.");
++        var root = Map(stream.Documents[0].RootNode);
++        Require(root.Children.Count == 1 && Get(root, type) is YamlMappingNode,
++            "Unexpected Unity JSON wrapper for " + type);
++        return Map(Get(root, type));
++    }
++
++    private static void ValidateAndRemoveSceneEnvelope(YamlMappingNode disk, string ownerId, int hideFlags)
++    {
++        Require(Text(Get(disk, "m_ObjectHideFlags")) == hideFlags.ToString(System.Globalization.CultureInfo.InvariantCulture) &&
++                Text(Get(Map(Get(disk, "m_GameObject")), "fileID")) == ownerId,
++            "Serialized owner or hide flags differ from the live component.");
++        foreach (string key in new[] { "m_CorrespondingSourceObject", "m_PrefabInstance", "m_PrefabAsset" })
++        {
++            var reference = Map(Get(disk, key));
++            Require(reference.Children.Count == 1 && Text(Get(reference, "fileID")) == "0",
++                "Non-empty prefab reference in " + key);
++            disk.Children.Remove(new YamlScalarNode(key));
++        }
++        disk.Children.Remove(new YamlScalarNode("m_GameObject"));
++        disk.Children.Remove(new YamlScalarNode("m_ObjectHideFlags"));
++    }
++
++    private static bool IsSnapshotFloat(string path)
++    {
++        return path == "$/Tilemap/m_AnimationFrameRate" ||
++               System.Text.RegularExpressions.Regex.IsMatch(path,
++                   @"^\$/Tilemap/(?:m_Color/[rgba]|m_TileAnchor/[xyz]|m_TileOrientationMatrix/e[0-3][0-3]|" +
++                   @"m_TileColorArray\[\d+\]/m_Data/[rgba]|m_TileMatrixArray\[\d+\]/m_Data/e[0-3][0-3]|" +
++                   @"m_AnimatedTiles\[\d+\]/second/(?:m_AnimationSpeed|m_AnimationTimeOffset))$") ||
++               System.Text.RegularExpressions.Regex.IsMatch(path,
++                   @"^\$/Transform/m_Local(?:Rotation|Position|Scale|EulerAnglesHint)/[xyzw]$");
++    }
++
++    private static Dictionary<string, YamlNode> SnapshotFields(YamlMappingNode map)
++    {
++        return map.Children.ToDictionary(pair => {
++            Require(pair.Key is YamlScalarNode key && IsPlainNode(key) && !string.IsNullOrEmpty(key.Value),
++                "Unexpected field key in a Tilemap snapshot.");
++            return Text(pair.Key);
++        }, pair => pair.Value, StringComparer.Ordinal);
++    }
++
++    private static void CompareSnapshotFields(Checkpoint result, SceneDocument doc, string owner, string path,
++        YamlNode disk, YamlNode live, string cell = null)
++    {
++        string diagnosticPath = cell == null ? path : $"{path}, cell {cell}";
++        if (disk == null || live == null || !IsPlainNode(disk) || !IsPlainNode(live))
++        {
++            AddNode(result, doc, owner, diagnosticPath, disk, live, "data");
++            return;
++        }
++
++        if (disk is YamlMappingNode dm && live is YamlMappingNode lm)
++        {
++            var d = SnapshotFields(dm);
++            var l = SnapshotFields(lm);
++            foreach (string key in d.Keys.Concat(l.Keys).Distinct(StringComparer.Ordinal))
++            {
++                d.TryGetValue(key, out YamlNode dv);
++                l.TryGetValue(key, out YamlNode lv);
++                CompareSnapshotFields(result, doc, owner, path + "/" + key, dv, lv, cell);
++            }
++            return;
++        }
++
++        if (disk is YamlMappingNode empty && empty.Children.Count == 0 &&
++            live is YamlSequenceNode emptyArray && emptyArray.Children.Count == 0 &&
++            (path == "$/Tilemap/m_AnimatedTiles" || path == "$/Tilemap/m_Tiles"))
++            return;
++
++        if (disk is YamlSequenceNode ds && live is YamlSequenceNode ls)
++        {
++            for (int i = 0; i < Math.Max(ds.Children.Count, ls.Children.Count); i++)
++            {
++                YamlNode a = i < ds.Children.Count ? ds.Children[i] : null;
++                YamlNode b = i < ls.Children.Count ? ls.Children[i] : null;
++                string coordinate = path == "$/Tilemap/m_AnimatedTiles" && a != null
++                    ? ReadMemoryCell(a).ToString() : cell;
++                CompareSnapshotFields(result, doc, owner, path + "[" + i + "]", a, b, coordinate);
++            }
++            return;
++        }
++
++        if (disk is YamlScalarNode dscalar && live is YamlScalarNode lscalar)
++        {
++            if (path == "$/Tilemap/m_Enabled" || path == "$/Transform/m_ConstrainProportionsScale")
++            {
++                if (dscalar.Style == ScalarStyle.Plain && lscalar.Style == ScalarStyle.Plain &&
++                    ((dscalar.Value == "1" && lscalar.Value == "true") ||
++                     (dscalar.Value == "0" && lscalar.Value == "false")))
++                    return;
++            }
++            else if (path.EndsWith("/serializedVersion", StringComparison.Ordinal) &&
++                     dscalar.Style == ScalarStyle.Plain && lscalar.Style == ScalarStyle.DoubleQuoted &&
++                     dscalar.Value == lscalar.Value && int.TryParse(dscalar.Value, out _))
++                return;
++            else if (path.EndsWith("/guid", StringComparison.Ordinal) && dscalar.Value == lscalar.Value &&
++                     dscalar.Style == ScalarStyle.Plain && lscalar.Style == ScalarStyle.DoubleQuoted &&
++                     System.Text.RegularExpressions.Regex.IsMatch(dscalar.Value, "^[0-9a-f]{32}$"))
++                return;
++            else if (dscalar.Style == lscalar.Style && dscalar.Value == lscalar.Value)
++                return;
++            else if (IsSnapshotFloat(path))
++            {
++                uint before = ReadSpeedBits(dscalar), after = ReadSpeedBits(lscalar);
++                if (before == after)
++                    return;
++                bool approved = path.EndsWith("/second/m_AnimationSpeed", StringComparison.Ordinal) &&
++                    KnownPreviewSpeedPair(before, after);
++                Add(result, doc, owner, diagnosticPath, $"{Text(dscalar)} (0x{before:X8})",
++                    $"{Text(lscalar)} (0x{after:X8})", approved ? "preview-opening-speed" : "data");
++                return;
++            }
++        }
++        AddNode(result, doc, owner, diagnosticPath, disk, live, "data");
+     }
+ 
+     private static void VerifySameTilemaps(SceneReport report, string name,
+@@ -521,7 +675,11 @@
+         {
+             before.TryGetValue(id, out MemoryTilemap a);
+             after.TryGetValue(id, out MemoryTilemap b);
+-            if (a != null && b != null && a.name == b.name && a.tilemap == b.tilemap && a.transform == b.transform)
++            if (a != null && b != null && a.name == b.name && a.tilemap == b.tilemap && a.transform == b.transform &&
++                a.ownerId == b.ownerId && a.transformId == b.transformId && a.parentId == b.parentId &&
++                a.tilemapHideFlags == b.tilemapHideFlags && a.transformHideFlags == b.transformHideFlags &&
++                a.prefabInstance == b.prefabInstance &&
++                (a.childIds ?? Array.Empty<string>()).SequenceEqual(b.childIds ?? Array.Empty<string>()))
+                 continue;
+ 
+             var doc = new SceneDocument { id = id, classId = "1839735485", component = "Tilemap" };
+@@ -598,6 +756,45 @@
+         }
+         Require(rejected, "Simulation failed: a single Float32 bit was not diagnosed.");
+         report.simulations.Add("memory guard rejects a one-bit Float32 change: PASS");
++
++        string wrapped = "{\"Tilemap\":" + json + "}";
++        var live = ReadWrappedMemoryObject(wrapped, "Tilemap");
++        var liveRows = ReadCellSequence(live, "m_AnimatedTiles");
++        Require(liveRows.Count == 2 && ReadMemoryCell(liveRows[0]) == new Vector3Int(2, -3, 0) &&
++                ReadSpeedBits(Get(Map(Get(Map(liveRows[1]), "second")), "m_AnimationSpeed")) == 0x40200001,
++            "Simulation failed: real Unity Tilemap wrapper.");
++        report.simulations.Add("live Unity Tilemap JSON wrapper preserves cells and Float32 bits: PASS");
++
++        var doc = new SceneDocument { id = "91", classId = "1839735485", component = "Tilemap" };
++        var delta = new Checkpoint();
++        CompareSnapshotFields(delta, doc, "Test", "$/Tilemap", live,
++            ReadWrappedMemoryObject(wrapped.Replace(":2.5000002", ":2.5"), "Tilemap"));
++        Require(delta.differences.Count == 1 && delta.differences[0].classification == "preview-opening-speed" &&
++                delta.differences[0].before.EndsWith("(0x40200001)") && delta.differences[0].after.EndsWith("(0x40200000)"),
++            "Simulation failed: authorized opening speed must be reported as a bit difference.");
++        report.simulations.Add("approved opening Float32 change remains an explicit strict difference: PASS");
++
++        var blocked = new Checkpoint();
++        CompareSnapshotFields(blocked, doc, "Test", "$/Tilemap", live,
++            ReadWrappedMemoryObject(wrapped.Replace(":2.5000002", ":3.0").Replace("\"x\":2", "\"x\":4"), "Tilemap"));
++        Require(blocked.differences.Count == 2 && blocked.differences.All(d => d.classification == "data"),
++            "Simulation failed: unapproved opening speed or coordinate change was accepted.");
++        report.simulations.Add("unapproved opening Float32 and coordinate changes block bake: PASS");
++
++        var stable = new Dictionary<string, MemoryTilemap> {
++            { "91", new MemoryTilemap { name = "Test", tilemap = wrapped, transform = "{}" } }
++        };
++        VerifySameTilemaps(new SceneReport(), "simulation-stable-wrapped-memory", stable, stable);
++        report.simulations.Add("consecutive matching wrapped snapshots pass the stability gate: PASS");
++
++        var emptyYaml = ReadWrappedMemoryObject("{\"Tilemap\":{\"m_Tiles\":{},\"m_AnimatedTiles\":{}}}", "Tilemap");
++        var emptyJson = ReadWrappedMemoryObject("{\"Tilemap\":{\"m_Tiles\":[],\"m_AnimatedTiles\":[]}}", "Tilemap");
++        var emptyResult = new Checkpoint();
++        CompareSnapshotFields(emptyResult, doc, "Test", "$/Tilemap", emptyYaml, emptyJson);
++        Require(emptyResult.differences.Count == 0 &&
++                ReadCellSequence(emptyYaml, "m_Tiles").Count == 0 && ReadCellSequence(emptyYaml, "m_AnimatedTiles").Count == 0,
++            "Simulation failed: known empty Tilemap container representations.");
++        report.simulations.Add("empty tile and animation maps match Unity empty arrays: PASS");
+     }
+ 
+     private static TilemapRenderer ValidateObjects(Scene scene, Material lakeMaterial,

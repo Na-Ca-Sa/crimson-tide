@@ -1,0 +1,233 @@
+stopped at opened-preview-memory
+Simulation: mapping order keeps the same data: PASS
+Simulation: document order keeps the same data: PASS
+Simulation: sorting order: PASS
+Simulation: tile index: PASS
+Simulation: tile list order: PASS
+Simulation: transform position: PASS
+Simulation: external material reference: PASS
+Simulation: internal object reference: PASS
+Simulation: scalar type change: PASS
+Simulation: component removal: PASS
+Simulation: malformed YAML stops comparison: PASS
+Simulation: verified axes preserve mapping meaning: PASS
+Simulation: verified y value: PASS
+Simulation: quoted y changes key interpretation: PASS
+Simulation: y outside a verified path: PASS
+Simulation: y in a shape with an unknown extra key: PASS
+Simulation: verified y cannot change its value type to quoted text: PASS
+Simulation: renaming y to existing z is a duplicate: PASS
+Simulation: renaming y to a different field remains a data change: PASS
+Simulation: reject ambiguous key 1: PASS
+Simulation: reject ambiguous key 0x10: PASS
+Simulation: reject ambiguous key true: PASS
+Simulation: reject ambiguous key null: PASS
+Simulation: reject ambiguous key ~: PASS
+Simulation: reject ambiguous key n: PASS
+Simulation: reject ambiguous key 2026-12-15: PASS
+Simulation: reject ambiguous key 'true': PASS
+Simulation: duplicate y cannot silently discard a value: PASS
+Simulation: Vector2 key order: PASS
+Simulation: Rect y value: PASS
+Simulation: Quaternion signs stay ordered by field and value: PASS
+Simulation: Grid Vector3 y value: PASS
+Simulation: Bounds center y value: PASS
+Simulation: Light2D shape vector sequence: PASS
+Simulation: unverified MonoBehaviour cannot claim Light2D paths: PASS
+Simulation: identical animated tile mapping: PASS
+Simulation: animated tile mapping key order: PASS
+Simulation: animated tile coordinate x: PASS
+Simulation: animated tile coordinate y: PASS
+Simulation: animated tile coordinate z: PASS
+Simulation: animated tile coordinates accept both Int32 limits: PASS
+Simulation: animated tile missing coordinate: PASS
+Simulation: animated tile duplicate coordinate: PASS
+Simulation: animated tile extra coordinate: PASS
+Simulation: animated tile quoted coordinate: PASS
+Simulation: animated tile decimal coordinate: PASS
+Simulation: animated tile coordinate outside Int32: PASS
+Simulation: animated tile mapping tag: PASS
+Simulation: animated tile mapping anchor: PASS
+Simulation: animated shape outside allowed path: PASS
+Simulation: animated shape outside Tilemap class: PASS
+Simulation: animated Sprite fileID: PASS
+Simulation: animated Sprite guid: PASS
+Simulation: animated Sprite type: PASS
+Simulation: animated Sprite order: PASS
+Simulation: animated tile entry order: PASS
+Simulation: animated Sprite added: PASS
+Simulation: animated Sprite removed: PASS
+Simulation: animated tile added: PASS
+Simulation: animated tile removed: PASS
+Simulation: Float32 animation speed 2.5 to 2.5000002: PASS
+Simulation: Float32 animation speed 2.5000002 to 2.5: PASS
+Simulation: animated time offset: PASS
+Simulation: animated flags: PASS
+Simulation: tilemap animation frame rate: PASS
+Simulation: verified WaterManager implicit false: PASS
+Simulation: verified WaterManager implicit zero corner: PASS
+Simulation: WaterManager true is not its implicit default: PASS
+Simulation: WaterManager nonzero corner is not its implicit default: PASS
+Simulation: WaterManager quoted false is not its implicit default: PASS
+Simulation: WaterManager quoted zero corner is not its implicit default: PASS
+Simulation: different script GUID cannot claim WaterManager defaults: PASS
+Simulation: different component ID cannot claim WaterManager defaults: PASS
+Simulation: different editor class cannot claim WaterManager defaults: PASS
+Simulation: preview baseline SHA-256: PASS
+Simulation: preview rejects the official scene as seed: PASS
+Simulation: preview owns scene, material and texture destinations: PASS
+Simulation: preview rejects shared and escaped paths: PASS
+Simulation: preview rejects official, multiple, dirty and unloaded scenes: PASS
+Simulation: memory reader preserves both Float32 bit patterns: PASS
+Simulation: memory reader preserves cell coordinates and order: PASS
+Simulation: memory guard accepts identical snapshots: PASS
+Simulation: memory guard rejects a one-bit Float32 change: PASS
+Simulation: live Unity Tilemap JSON wrapper preserves cells and Float32 bits: PASS
+Simulation: approved opening Float32 change remains an explicit strict difference: PASS
+Simulation: unapproved opening Float32 and coordinate changes block bake: PASS
+Simulation: consecutive matching wrapped snapshots pass the stability gate: PASS
+Simulation: empty tile and animation maps match Unity empty arrays: PASS
+baseline-to-byte-copy: equivalent within scope
+approved-source-to-opened-memory: strict fail; blocked
+preview-opening-speed: Water_Grid/TM_LkeWa | Tilemap [1839735485/132443957] $/Tilemap/m_AnimatedTiles[20]/second/m_AnimationSpeed, cell (22, -17, 0):  2.5 (0x40200000) ->  2.500000238418579 (0x40200001)
+preview-opening-speed: Water_Grid/TM_LkeWa | Tilemap [1839735485/132443957] $/Tilemap/m_AnimatedTiles[37]/second/m_AnimationSpeed, cell (-3, -12, 0):  2.5000002 (0x40200001) ->  2.5 (0x40200000)
+preview-opening-speed: Water_Grid/TM_LkeWa | Tilemap [1839735485/132443957] $/Tilemap/m_AnimatedTiles[39]/second/m_AnimationSpeed, cell (-4, -11, 0):  2.5 (0x40200000) ->  2.500000238418579 (0x40200001)
+preview-opening-speed: Water_Grid/TM_LkeWa | Tilemap [1839735485/132443957] $/Tilemap/m_AnimatedTiles[46]/second/m_AnimationSpeed, cell (24, -8, 0):  2.5000002 (0x40200001) ->  2.5 (0x40200000)
+preview-opening-speed: Water_Grid/TM_LkeWa | Tilemap [1839735485/132443957] $/Tilemap/m_AnimatedTiles[47]/second/m_AnimationSpeed, cell (-4, -7, 0):  2.5000002 (0x40200001) ->  2.5 (0x40200000)
+preview-opening-speed: Water_Grid/TM_LkeWa | Tilemap [1839735485/132443957] $/Tilemap/m_AnimatedTiles[66]/second/m_AnimationSpeed, cell (24, 2, 0):  2.5000002 (0x40200001) ->  2.5 (0x40200000)
+preview-opening-speed: Water_Grid/TM_LkeWa | Tilemap [1839735485/132443957] $/Tilemap/m_AnimatedTiles[67]/second/m_AnimationSpeed, cell (-4, 3, 0):  2.5 (0x40200000) ->  2.500000238418579 (0x40200001)
+preview-opening-speed: Water_Grid/TM_LkeWa | Tilemap [1839735485/132443957] $/Tilemap/m_AnimatedTiles[77]/second/m_AnimationSpeed, cell (-2, 6, 0):  2.5000002 (0x40200001) ->  2.5 (0x40200000)
+preview-opening-speed: Water_Grid/TM_LkeWa | Tilemap [1839735485/132443957] $/Tilemap/m_AnimatedTiles[90]/second/m_AnimationSpeed, cell (8, 7, 0):  2.5 (0x40200000) ->  2.500000238418579 (0x40200001)
+data: Ground_Grid/TM_Roads | Tilemap [1839735485/1225492452] $/Tilemap/m_TileAssetArray[0]/m_Data/fileID: integer 0 -> missing (missing)
+data: Ground_Grid/TM_Roads | Tilemap [1839735485/1225492452] $/Tilemap/m_TileAssetArray[0]/m_Data/instanceID: missing (missing) -> integer 0
+data: Ground_Grid/TM_Roads | Tilemap [1839735485/1225492452] $/Tilemap/m_TileAssetArray[1]/m_Data/fileID: integer 0 -> missing (missing)
+data: Ground_Grid/TM_Roads | Tilemap [1839735485/1225492452] $/Tilemap/m_TileAssetArray[1]/m_Data/instanceID: missing (missing) -> integer 0
+data: Ground_Grid/TM_Roads | Tilemap [1839735485/1225492452] $/Tilemap/m_TileAssetArray[2]/m_Data/fileID: integer 0 -> missing (missing)
+data: Ground_Grid/TM_Roads | Tilemap [1839735485/1225492452] $/Tilemap/m_TileAssetArray[2]/m_Data/instanceID: missing (missing) -> integer 0
+data: Ground_Grid/TM_Roads | Tilemap [1839735485/1225492452] $/Tilemap/m_TileAssetArray[3]/m_Data/fileID: integer 0 -> missing (missing)
+data: Ground_Grid/TM_Roads | Tilemap [1839735485/1225492452] $/Tilemap/m_TileAssetArray[3]/m_Data/instanceID: missing (missing) -> integer 0
+data: Ground_Grid/TM_Roads | Tilemap [1839735485/1225492452] $/Tilemap/m_TileAssetArray[4]/m_Data/fileID: integer 0 -> missing (missing)
+data: Ground_Grid/TM_Roads | Tilemap [1839735485/1225492452] $/Tilemap/m_TileAssetArray[4]/m_Data/instanceID: missing (missing) -> integer 0
+data: Ground_Grid/TM_Roads | Tilemap [1839735485/1225492452] $/Tilemap/m_TileAssetArray[5]/m_Data/fileID: integer 0 -> missing (missing)
+data: Ground_Grid/TM_Roads | Tilemap [1839735485/1225492452] $/Tilemap/m_TileAssetArray[5]/m_Data/instanceID: missing (missing) -> integer 0
+data: Ground_Grid/TM_Roads | Tilemap [1839735485/1225492452] $/Tilemap/m_TileAssetArray[6]/m_Data/fileID: integer 0 -> missing (missing)
+data: Ground_Grid/TM_Roads | Tilemap [1839735485/1225492452] $/Tilemap/m_TileAssetArray[6]/m_Data/instanceID: missing (missing) -> integer 0
+data: Ground_Grid/TM_Roads | Tilemap [1839735485/1225492452] $/Tilemap/m_TileAssetArray[7]/m_Data/fileID: integer 0 -> missing (missing)
+data: Ground_Grid/TM_Roads | Tilemap [1839735485/1225492452] $/Tilemap/m_TileAssetArray[7]/m_Data/instanceID: missing (missing) -> integer 0
+data: Ground_Grid/TM_Roads | Tilemap [1839735485/1225492452] $/Tilemap/m_TileAssetArray[8]/m_Data/fileID: integer 0 -> missing (missing)
+data: Ground_Grid/TM_Roads | Tilemap [1839735485/1225492452] $/Tilemap/m_TileAssetArray[8]/m_Data/instanceID: missing (missing) -> integer 0
+data: Ground_Grid/TM_Roads | Tilemap [1839735485/1225492452] $/Tilemap/m_TileAssetArray[9]/m_Data/fileID: integer 0 -> missing (missing)
+data: Ground_Grid/TM_Roads | Tilemap [1839735485/1225492452] $/Tilemap/m_TileAssetArray[9]/m_Data/instanceID: missing (missing) -> integer 0
+data: Ground_Grid/TM_Roads | Tilemap [1839735485/1225492452] $/Tilemap/m_TileAssetArray[10]/m_Data/fileID: integer 0 -> missing (missing)
+data: Ground_Grid/TM_Roads | Tilemap [1839735485/1225492452] $/Tilemap/m_TileAssetArray[10]/m_Data/instanceID: missing (missing) -> integer 0
+data: Ground_Grid/TM_Roads | Tilemap [1839735485/1225492452] $/Tilemap/m_TileAssetArray[11]/m_Data/fileID: integer 0 -> missing (missing)
+data: Ground_Grid/TM_Roads | Tilemap [1839735485/1225492452] $/Tilemap/m_TileAssetArray[11]/m_Data/instanceID: missing (missing) -> integer 0
+data: Ground_Grid/TM_Roads | Tilemap [1839735485/1225492452] $/Tilemap/m_TileAssetArray[12]/m_Data/fileID: integer 0 -> missing (missing)
+data: Ground_Grid/TM_Roads | Tilemap [1839735485/1225492452] $/Tilemap/m_TileAssetArray[12]/m_Data/instanceID: missing (missing) -> integer 0
+data: Ground_Grid/TM_Roads | Tilemap [1839735485/1225492452] $/Tilemap/m_TileAssetArray[13]/m_Data/fileID: integer 0 -> missing (missing)
+data: Ground_Grid/TM_Roads | Tilemap [1839735485/1225492452] $/Tilemap/m_TileAssetArray[13]/m_Data/instanceID: missing (missing) -> integer 0
+data: Ground_Grid/TM_Roads | Tilemap [1839735485/1225492452] $/Tilemap/m_TileAssetArray[14]/m_Data/fileID: integer 0 -> missing (missing)
+data: Ground_Grid/TM_Roads | Tilemap [1839735485/1225492452] $/Tilemap/m_TileAssetArray[14]/m_Data/instanceID: missing (missing) -> integer 0
+data: Ground_Grid/TM_Roads | Tilemap [1839735485/1225492452] $/Tilemap/m_TileAssetArray[15]/m_Data/fileID: integer 0 -> missing (missing)
+data: Ground_Grid/TM_Roads | Tilemap [1839735485/1225492452] $/Tilemap/m_TileAssetArray[15]/m_Data/instanceID: missing (missing) -> integer 0
+data: Ground_Grid/TM_Roads | Tilemap [1839735485/1225492452] $/Tilemap/m_TileAssetArray[16]/m_Data/fileID: integer 0 -> missing (missing)
+data: Ground_Grid/TM_Roads | Tilemap [1839735485/1225492452] $/Tilemap/m_TileAssetArray[16]/m_Data/instanceID: missing (missing) -> integer 0
+data: Ground_Grid/TM_Roads | Tilemap [1839735485/1225492452] $/Tilemap/m_TileAssetArray[17]/m_Data/fileID: integer 0 -> missing (missing)
+data: Ground_Grid/TM_Roads | Tilemap [1839735485/1225492452] $/Tilemap/m_TileAssetArray[17]/m_Data/instanceID: missing (missing) -> integer 0
+data: Ground_Grid/TM_Roads | Tilemap [1839735485/1225492452] $/Tilemap/m_TileSpriteArray[0]/m_Data/fileID: integer 0 -> missing (missing)
+data: Ground_Grid/TM_Roads | Tilemap [1839735485/1225492452] $/Tilemap/m_TileSpriteArray[0]/m_Data/instanceID: missing (missing) -> integer 0
+data: Ground_Grid/TM_Roads | Tilemap [1839735485/1225492452] $/Tilemap/m_TileSpriteArray[1]/m_Data/fileID: integer 0 -> missing (missing)
+data: Ground_Grid/TM_Roads | Tilemap [1839735485/1225492452] $/Tilemap/m_TileSpriteArray[1]/m_Data/instanceID: missing (missing) -> integer 0
+data: Ground_Grid/TM_Roads | Tilemap [1839735485/1225492452] $/Tilemap/m_TileSpriteArray[2]/m_Data/fileID: integer 0 -> missing (missing)
+data: Ground_Grid/TM_Roads | Tilemap [1839735485/1225492452] $/Tilemap/m_TileSpriteArray[2]/m_Data/instanceID: missing (missing) -> integer 0
+data: Ground_Grid/TM_Roads | Tilemap [1839735485/1225492452] $/Tilemap/m_TileSpriteArray[3]/m_Data/fileID: integer 0 -> missing (missing)
+data: Ground_Grid/TM_Roads | Tilemap [1839735485/1225492452] $/Tilemap/m_TileSpriteArray[3]/m_Data/instanceID: missing (missing) -> integer 0
+data: Ground_Grid/TM_Roads | Tilemap [1839735485/1225492452] $/Tilemap/m_TileSpriteArray[4]/m_Data/fileID: integer 0 -> missing (missing)
+data: Ground_Grid/TM_Roads | Tilemap [1839735485/1225492452] $/Tilemap/m_TileSpriteArray[4]/m_Data/instanceID: missing (missing) -> integer 0
+data: Ground_Grid/TM_Roads | Tilemap [1839735485/1225492452] $/Tilemap/m_TileSpriteArray[5]/m_Data/fileID: integer 0 -> missing (missing)
+data: Ground_Grid/TM_Roads | Tilemap [1839735485/1225492452] $/Tilemap/m_TileSpriteArray[5]/m_Data/instanceID: missing (missing) -> integer 0
+data: Ground_Grid/TM_Roads | Tilemap [1839735485/1225492452] $/Tilemap/m_TileSpriteArray[6]/m_Data/fileID: integer 0 -> missing (missing)
+data: Ground_Grid/TM_Roads | Tilemap [1839735485/1225492452] $/Tilemap/m_TileSpriteArray[6]/m_Data/instanceID: missing (missing) -> integer 0
+data: Ground_Grid/TM_Roads | Tilemap [1839735485/1225492452] $/Tilemap/m_TileSpriteArray[7]/m_Data/fileID: integer 0 -> missing (missing)
+data: Ground_Grid/TM_Roads | Tilemap [1839735485/1225492452] $/Tilemap/m_TileSpriteArray[7]/m_Data/instanceID: missing (missing) -> integer 0
+data: Ground_Grid/TM_Roads | Tilemap [1839735485/1225492452] $/Tilemap/m_TileSpriteArray[8]/m_Data/fileID: integer 0 -> missing (missing)
+data: Ground_Grid/TM_Roads | Tilemap [1839735485/1225492452] $/Tilemap/m_TileSpriteArray[8]/m_Data/instanceID: missing (missing) -> integer 0
+data: Ground_Grid/TM_Roads | Tilemap [1839735485/1225492452] $/Tilemap/m_TileSpriteArray[9]/m_Data/fileID: integer 0 -> missing (missing)
+data: Ground_Grid/TM_Roads | Tilemap [1839735485/1225492452] $/Tilemap/m_TileSpriteArray[9]/m_Data/instanceID: missing (missing) -> integer 0
+data: Ground_Grid/TM_Roads | Tilemap [1839735485/1225492452] $/Tilemap/m_TileSpriteArray[10]/m_Data/fileID: integer 0 -> missing (missing)
+data: Ground_Grid/TM_Roads | Tilemap [1839735485/1225492452] $/Tilemap/m_TileSpriteArray[10]/m_Data/instanceID: missing (missing) -> integer 0
+data: Ground_Grid/TM_Roads | Tilemap [1839735485/1225492452] $/Tilemap/m_TileSpriteArray[11]/m_Data/fileID: integer 0 -> missing (missing)
+data: Ground_Grid/TM_Roads | Tilemap [1839735485/1225492452] $/Tilemap/m_TileSpriteArray[11]/m_Data/instanceID: missing (missing) -> integer 0
+data: Ground_Grid/TM_Roads | Tilemap [1839735485/1225492452] $/Tilemap/m_TileSpriteArray[12]/m_Data/fileID: integer 0 -> missing (missing)
+data: Ground_Grid/TM_Roads | Tilemap [1839735485/1225492452] $/Tilemap/m_TileSpriteArray[12]/m_Data/instanceID: missing (missing) -> integer 0
+data: Ground_Grid/TM_Roads | Tilemap [1839735485/1225492452] $/Tilemap/m_TileSpriteArray[13]/m_Data/fileID: integer 0 -> missing (missing)
+data: Ground_Grid/TM_Roads | Tilemap [1839735485/1225492452] $/Tilemap/m_TileSpriteArray[13]/m_Data/instanceID: missing (missing) -> integer 0
+data: Ground_Grid/TM_Roads | Tilemap [1839735485/1225492452] $/Tilemap/m_TileSpriteArray[14]/m_Data/fileID: integer 0 -> missing (missing)
+data: Ground_Grid/TM_Roads | Tilemap [1839735485/1225492452] $/Tilemap/m_TileSpriteArray[14]/m_Data/instanceID: missing (missing) -> integer 0
+data: Ground_Grid/TM_Roads | Tilemap [1839735485/1225492452] $/Tilemap/m_TileSpriteArray[15]/m_Data/fileID: integer 0 -> missing (missing)
+data: Ground_Grid/TM_Roads | Tilemap [1839735485/1225492452] $/Tilemap/m_TileSpriteArray[15]/m_Data/instanceID: missing (missing) -> integer 0
+data: Ground_Grid/TM_Roads | Tilemap [1839735485/1225492452] $/Tilemap/m_TileSpriteArray[16]/m_Data/fileID: integer 0 -> missing (missing)
+data: Ground_Grid/TM_Roads | Tilemap [1839735485/1225492452] $/Tilemap/m_TileSpriteArray[16]/m_Data/instanceID: missing (missing) -> integer 0
+data: Ground_Grid/TM_Roads | Tilemap [1839735485/1225492452] $/Tilemap/m_TileSpriteArray[17]/m_Data/fileID: integer 0 -> missing (missing)
+data: Ground_Grid/TM_Roads | Tilemap [1839735485/1225492452] $/Tilemap/m_TileSpriteArray[17]/m_Data/instanceID: missing (missing) -> integer 0
+preview-opening-speed: Water_Grid/TM_Sae (1) | Tilemap [1839735485/1589997759] $/Tilemap/m_AnimatedTiles[20]/second/m_AnimationSpeed, cell (34, -130, 0):  2.5000002 (0x40200001) ->  2.5 (0x40200000)
+preview-opening-speed: Water_Grid/TM_Sae (1) | Tilemap [1839735485/1589997759] $/Tilemap/m_AnimatedTiles[21]/second/m_AnimationSpeed, cell (35, -130, 0):  2.5 (0x40200000) ->  2.500000238418579 (0x40200001)
+preview-opening-speed: Water_Grid/TM_Sae (1) | Tilemap [1839735485/1589997759] $/Tilemap/m_AnimatedTiles[38]/second/m_AnimationSpeed, cell (52, -130, 0):  2.5000002 (0x40200001) ->  2.5 (0x40200000)
+preview-opening-speed: Water_Grid/TM_Sae (1) | Tilemap [1839735485/1589997759] $/Tilemap/m_AnimatedTiles[47]/second/m_AnimationSpeed, cell (61, -130, 0):  2.5 (0x40200000) ->  2.500000238418579 (0x40200001)
+preview-opening-speed: Water_Grid/TM_Sae (1) | Tilemap [1839735485/1589997759] $/Tilemap/m_AnimatedTiles[60]/second/m_AnimationSpeed, cell (71, -129, 0):  2.5000002 (0x40200001) ->  2.5 (0x40200000)
+preview-opening-speed: Water_Grid/TM_Sae (1) | Tilemap [1839735485/1589997759] $/Tilemap/m_AnimatedTiles[77]/second/m_AnimationSpeed, cell (88, -129, 0):  2.5 (0x40200000) ->  2.500000238418579 (0x40200001)
+preview-opening-speed: Water_Grid/TM_Sae (1) | Tilemap [1839735485/1589997759] $/Tilemap/m_AnimatedTiles[95]/second/m_AnimationSpeed, cell (106, -129, 0):  2.5 (0x40200000) ->  2.500000238418579 (0x40200001)
+preview-opening-speed: Water_Grid/TM_Sae (1) | Tilemap [1839735485/1589997759] $/Tilemap/m_AnimatedTiles[124]/second/m_AnimationSpeed, cell (126, -125, 0):  2.5000002 (0x40200001) ->  2.5 (0x40200000)
+preview-opening-speed: Water_Grid/TM_Sae (1) | Tilemap [1839735485/1589997759] $/Tilemap/m_AnimatedTiles[130]/second/m_AnimationSpeed, cell (127, -123, 0):  2.5 (0x40200000) ->  2.500000238418579 (0x40200001)
+preview-opening-speed: Water_Grid/TM_Sae (1) | Tilemap [1839735485/1589997759] $/Tilemap/m_AnimatedTiles[154]/second/m_AnimationSpeed, cell (11, -114, 0):  2.5 (0x40200000) ->  2.500000238418579 (0x40200001)
+preview-opening-speed: Water_Grid/TM_Sae (1) | Tilemap [1839735485/1589997759] $/Tilemap/m_AnimatedTiles[163]/second/m_AnimationSpeed, cell (11, -111, 0):  2.5 (0x40200000) ->  2.500000238418579 (0x40200001)
+preview-opening-speed: Water_Grid/TM_Sae (1) | Tilemap [1839735485/1589997759] $/Tilemap/m_AnimatedTiles[185]/second/m_AnimationSpeed, cell (11, -103, 0):  2.5 (0x40200000) ->  2.500000238418579 (0x40200001)
+preview-opening-speed: Water_Grid/TM_Sae (1) | Tilemap [1839735485/1589997759] $/Tilemap/m_AnimatedTiles[236]/second/m_AnimationSpeed, cell (28, -89, 0):  2.5000002 (0x40200001) ->  2.5 (0x40200000)
+preview-opening-speed: Water_Grid/TM_Sae (1) | Tilemap [1839735485/1589997759] $/Tilemap/m_AnimatedTiles[248]/second/m_AnimationSpeed, cell (84, -89, 0):  2.5000002 (0x40200001) ->  2.5 (0x40200000)
+preview-opening-speed: Water_Grid/TM_Sae (1) | Tilemap [1839735485/1589997759] $/Tilemap/m_AnimatedTiles[288]/second/m_AnimationSpeed, cell (42, -87, 0):  2.5 (0x40200000) ->  2.500000238418579 (0x40200001)
+preview-opening-speed: Water_Grid/TM_Sae (1) | Tilemap [1839735485/1589997759] $/Tilemap/m_AnimatedTiles[307]/second/m_AnimationSpeed, cell (89, -86, 0):  2.5 (0x40200000) ->  2.500000238418579 (0x40200001)
+preview-opening-speed: Water_Grid/TM_Sae (1) | Tilemap [1839735485/1589997759] $/Tilemap/m_AnimatedTiles[309]/second/m_AnimationSpeed, cell (89, -85, 0):  2.5000002 (0x40200001) ->  2.5 (0x40200000)
+preview-opening-speed: Water_Grid/TM_Sae (1) | Tilemap [1839735485/1589997759] $/Tilemap/m_AnimatedTiles[320]/second/m_AnimationSpeed, cell (145, -81, 0):  2.5 (0x40200000) ->  2.500000238418579 (0x40200001)
+preview-opening-speed: Water_Grid/TM_Sae (1) | Tilemap [1839735485/1589997759] $/Tilemap/m_AnimatedTiles[342]/second/m_AnimationSpeed, cell (90, -70, 0):  2.5000002 (0x40200001) ->  2.5 (0x40200000)
+preview-opening-speed: Water_Grid/TM_Sae (1) | Tilemap [1839735485/1589997759] $/Tilemap/m_AnimatedTiles[359]/second/m_AnimationSpeed, cell (89, -63, 0):  2.5 (0x40200000) ->  2.500000238418579 (0x40200001)
+preview-opening-speed: Water_Grid/TM_Sae (1) | Tilemap [1839735485/1589997759] $/Tilemap/m_AnimatedTiles[406]/second/m_AnimationSpeed, cell (143, -42, 0):  2.5000002 (0x40200001) ->  2.5 (0x40200000)
+preview-opening-speed: Water_Grid/TM_Sae (1) | Tilemap [1839735485/1589997759] $/Tilemap/m_AnimatedTiles[413]/second/m_AnimationSpeed, cell (143, -39, 0):  2.5000002 (0x40200001) ->  2.5 (0x40200000)
+preview-opening-speed: Water_Grid/TM_Sae (1) | Tilemap [1839735485/1589997759] $/Tilemap/m_AnimatedTiles[430]/second/m_AnimationSpeed, cell (91, -31, 0):  2.5 (0x40200000) ->  2.500000238418579 (0x40200001)
+preview-opening-speed: Water_Grid/TM_Sae (1) | Tilemap [1839735485/1589997759] $/Tilemap/m_AnimatedTiles[460]/second/m_AnimationSpeed, cell (141, -17, 0):  2.5000002 (0x40200001) ->  2.5 (0x40200000)
+preview-opening-speed: Water_Grid/TM_Sae (1) | Tilemap [1839735485/1589997759] $/Tilemap/m_AnimatedTiles[461]/second/m_AnimationSpeed, cell (91, -16, 0):  2.5000002 (0x40200001) ->  2.5 (0x40200000)
+preview-opening-speed: Water_Grid/TM_Sae (1) | Tilemap [1839735485/1589997759] $/Tilemap/m_AnimatedTiles[496]/second/m_AnimationSpeed, cell (139, -2, 0):  2.5000002 (0x40200001) ->  2.5 (0x40200000)
+data: Ground_Grid/TM_Walls | Tilemap [1839735485/1935044748] $/Tilemap/m_TileAssetArray[5]/m_Data/fileID: integer 0 -> missing (missing)
+data: Ground_Grid/TM_Walls | Tilemap [1839735485/1935044748] $/Tilemap/m_TileAssetArray[5]/m_Data/instanceID: missing (missing) -> integer 0
+data: Ground_Grid/TM_Walls | Tilemap [1839735485/1935044748] $/Tilemap/m_TileAssetArray[6]/m_Data/fileID: integer 0 -> missing (missing)
+data: Ground_Grid/TM_Walls | Tilemap [1839735485/1935044748] $/Tilemap/m_TileAssetArray[6]/m_Data/instanceID: missing (missing) -> integer 0
+data: Ground_Grid/TM_Walls | Tilemap [1839735485/1935044748] $/Tilemap/m_TileSpriteArray[5]/m_Data/fileID: integer 0 -> missing (missing)
+data: Ground_Grid/TM_Walls | Tilemap [1839735485/1935044748] $/Tilemap/m_TileSpriteArray[5]/m_Data/instanceID: missing (missing) -> integer 0
+data: Ground_Grid/TM_Walls | Tilemap [1839735485/1935044748] $/Tilemap/m_TileSpriteArray[6]/m_Data/fileID: integer 0 -> missing (missing)
+data: Ground_Grid/TM_Walls | Tilemap [1839735485/1935044748] $/Tilemap/m_TileSpriteArray[6]/m_Data/instanceID: missing (missing) -> integer 0
+preview-opening-speed: Water_Grid/TM_Sae | Tilemap [1839735485/2136305587] $/Tilemap/m_AnimatedTiles[8]/second/m_AnimationSpeed, cell (22, -130, 0):  2.5 (0x40200000) ->  2.500000238418579 (0x40200001)
+preview-opening-speed: Water_Grid/TM_Sae | Tilemap [1839735485/2136305587] $/Tilemap/m_AnimatedTiles[19]/second/m_AnimationSpeed, cell (33, -130, 0):  2.5 (0x40200000) ->  2.500000238418579 (0x40200001)
+preview-opening-speed: Water_Grid/TM_Sae | Tilemap [1839735485/2136305587] $/Tilemap/m_AnimatedTiles[33]/second/m_AnimationSpeed, cell (47, -130, 0):  2.5 (0x40200000) ->  2.500000238418579 (0x40200001)
+preview-opening-speed: Water_Grid/TM_Sae | Tilemap [1839735485/2136305587] $/Tilemap/m_AnimatedTiles[41]/second/m_AnimationSpeed, cell (55, -130, 0):  2.5 (0x40200000) ->  2.500000238418579 (0x40200001)
+preview-opening-speed: Water_Grid/TM_Sae | Tilemap [1839735485/2136305587] $/Tilemap/m_AnimatedTiles[43]/second/m_AnimationSpeed, cell (57, -130, 0):  2.5000002 (0x40200001) ->  2.5 (0x40200000)
+preview-opening-speed: Water_Grid/TM_Sae | Tilemap [1839735485/2136305587] $/Tilemap/m_AnimatedTiles[54]/second/m_AnimationSpeed, cell (68, -130, 0):  2.5 (0x40200000) ->  2.500000238418579 (0x40200001)
+preview-opening-speed: Water_Grid/TM_Sae | Tilemap [1839735485/2136305587] $/Tilemap/m_AnimatedTiles[79]/second/m_AnimationSpeed, cell (90, -129, 0):  2.5 (0x40200000) ->  2.500000238418579 (0x40200001)
+preview-opening-speed: Water_Grid/TM_Sae | Tilemap [1839735485/2136305587] $/Tilemap/m_AnimatedTiles[113]/second/m_AnimationSpeed, cell (119, -127, 0):  2.5000002 (0x40200001) ->  2.5 (0x40200000)
+preview-opening-speed: Water_Grid/TM_Sae | Tilemap [1839735485/2136305587] $/Tilemap/m_AnimatedTiles[138]/second/m_AnimationSpeed, cell (11, -120, 0):  2.5 (0x40200000) ->  2.500000238418579 (0x40200001)
+preview-opening-speed: Water_Grid/TM_Sae | Tilemap [1839735485/2136305587] $/Tilemap/m_AnimatedTiles[175]/second/m_AnimationSpeed, cell (140, -107, 0):  2.5 (0x40200000) ->  2.500000238418579 (0x40200001)
+preview-opening-speed: Water_Grid/TM_Sae | Tilemap [1839735485/2136305587] $/Tilemap/m_AnimatedTiles[180]/second/m_AnimationSpeed, cell (141, -105, 0):  2.5 (0x40200000) ->  2.500000238418579 (0x40200001)
+preview-opening-speed: Water_Grid/TM_Sae | Tilemap [1839735485/2136305587] $/Tilemap/m_AnimatedTiles[189]/second/m_AnimationSpeed, cell (144, -102, 0):  2.5 (0x40200000) ->  2.500000238418579 (0x40200001)
+preview-opening-speed: Water_Grid/TM_Sae | Tilemap [1839735485/2136305587] $/Tilemap/m_AnimatedTiles[229]/second/m_AnimationSpeed, cell (21, -89, 0):  2.5 (0x40200000) ->  2.500000238418579 (0x40200001)
+preview-opening-speed: Water_Grid/TM_Sae | Tilemap [1839735485/2136305587] $/Tilemap/m_AnimatedTiles[267]/second/m_AnimationSpeed, cell (66, -88, 0):  2.5 (0x40200000) ->  2.500000238418579 (0x40200001)
+preview-opening-speed: Water_Grid/TM_Sae | Tilemap [1839735485/2136305587] $/Tilemap/m_AnimatedTiles[272]/second/m_AnimationSpeed, cell (71, -88, 0):  2.5000002 (0x40200001) ->  2.5 (0x40200000)
+preview-opening-speed: Water_Grid/TM_Sae | Tilemap [1839735485/2136305587] $/Tilemap/m_AnimatedTiles[304]/second/m_AnimationSpeed, cell (88, -87, 0):  2.5 (0x40200000) ->  2.500000238418579 (0x40200001)
+preview-opening-speed: Water_Grid/TM_Sae | Tilemap [1839735485/2136305587] $/Tilemap/m_AnimatedTiles[342]/second/m_AnimationSpeed, cell (90, -70, 0):  2.5 (0x40200000) ->  2.500000238418579 (0x40200001)
+preview-opening-speed: Water_Grid/TM_Sae | Tilemap [1839735485/2136305587] $/Tilemap/m_AnimatedTiles[376]/second/m_AnimationSpeed, cell (144, -56, 0):  2.5000002 (0x40200001) ->  2.5 (0x40200000)
+preview-opening-speed: Water_Grid/TM_Sae | Tilemap [1839735485/2136305587] $/Tilemap/m_AnimatedTiles[418]/second/m_AnimationSpeed, cell (90, -36, 0):  2.5 (0x40200000) ->  2.500000238418579 (0x40200001)
+preview-opening-speed: Water_Grid/TM_Sae | Tilemap [1839735485/2136305587] $/Tilemap/m_AnimatedTiles[425]/second/m_AnimationSpeed, cell (90, -33, 0):  2.5 (0x40200000) ->  2.500000238418579 (0x40200001)
+preview-opening-speed: Water_Grid/TM_Sae | Tilemap [1839735485/2136305587] $/Tilemap/m_AnimatedTiles[430]/second/m_AnimationSpeed, cell (91, -31, 0):  2.5 (0x40200000) ->  2.500000238418579 (0x40200001)
+preview-opening-speed: Water_Grid/TM_Sae | Tilemap [1839735485/2136305587] $/Tilemap/m_AnimatedTiles[444]/second/m_AnimationSpeed, cell (141, -25, 0):  2.5 (0x40200000) ->  2.500000238418579 (0x40200001)
+preview-opening-speed: Water_Grid/TM_Sae | Tilemap [1839735485/2136305587] $/Tilemap/m_AnimatedTiles[559]/second/m_AnimationSpeed, cell (104, 13, 0):  2.5 (0x40200000) ->  2.500000238418579 (0x40200001)
+preview-opening-speed: Water_Grid/TM_Sae | Tilemap [1839735485/2136305587] $/Tilemap/m_AnimatedTiles[574]/second/m_AnimationSpeed, cell (119, 13, 0):  2.5000002 (0x40200001) ->  2.5 (0x40200000)
+System.InvalidOperationException: The in-memory reader did not demonstrate both exact Float32 sample values on live tiles.
+  at CrimsonTideSeaDepthStageOne.VerifyLoadedTilemaps (CrimsonTideSeaDepthStageOne+SceneReport report, System.String baselineYaml, System.Collections.Generic.Dictionary`2[TKey,TValue] snapshots) [0x004c1] in D:\Download\crimson-tide\Assets\Editor\CrimsonTideSeaDepthStageOne.cs:544 
+  at CrimsonTideSeaDepthStageOne.BakePreview () [0x00480] in D:\Download\crimson-tide\Assets\Editor\CrimsonTideSeaDepthStageOne.cs:158 

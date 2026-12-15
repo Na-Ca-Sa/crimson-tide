@@ -1,0 +1,401 @@
+{
+  "scene": "Assets/Sprites/Water/__SeaDepthFinal_20261215T095719Z_cc191264b47d44a5bc4fc97efa8677d6/Map_Preview.unity",
+  "sceneDirty": true,
+  "sceneViewPivot": "(45.86, 0.42, -0.87)",
+  "shaderPath": "Assets/Sprites/Water/__SeaDepthFinal_20261215T095719Z_cc191264b47d44a5bc4fc97efa8677d6/SeaDepthPreview.shadergraph",
+  "shaderName": "Shader Graphs/SeaDepthPreview",
+  "materialPath": "Assets/Sprites/Water/__SeaDepthFinal_20261215T095719Z_cc191264b47d44a5bc4fc97efa8677d6/SeaWaterMaterial.mat",
+  "materialDirty": false,
+  "texturePath": "Assets/Sprites/Water/__SeaDepthFinal_20261215T095719Z_cc191264b47d44a5bc4fc97efa8677d6/SeaHeightMap.png",
+  "textureWidth": 146,
+  "textureHeight": 146,
+  "textureImporter": {
+    "srgb": false,
+    "filter": "Bilinear",
+    "wrapU": "Clamp",
+    "wrapV": "Clamp",
+    "compression": "Uncompressed",
+    "mipmap": false,
+    "type": "Default"
+  },
+  "waterManager": {
+    "gameObject": "WaterManager",
+    "tilemap": "TM_Sae",
+    "material": "Assets/Sprites/Water/__SeaDepthFinal_20261215T095719Z_cc191264b47d44a5bc4fc97efa8677d6/SeaWaterMaterial.mat",
+    "maxShoreDistance": 6,
+    "useSeaCoast": true,
+    "seaCoastCorner": {
+      "x": 87,
+      "y": -89
+    },
+    "saveFolderPath": "Assets/Sprites/Water/__SeaDepthFinal_20261215T095719Z_cc191264b47d44a5bc4fc97efa8677d6",
+    "fileName": "SeaHeightMap.png"
+  },
+  "renderSettings": {
+    "renderQueue": 3000,
+    "keywords": [],
+    "instancing": false,
+    "doubleSidedGI": false,
+    "globalIllumination": "EmissiveIsBlack"
+  },
+  "tilemapRenderer": {
+    "sortingLayer": "Default",
+    "sortingOrder": 2
+  },
+  "properties": [
+    {
+      "name": "_MainTex",
+      "type": "Texture",
+      "label": "_MainTex",
+      "value": {
+        "name": "Water_Tiles 2 copy",
+        "path": "Assets/Sprites/Water/Water_Tiles 2 copy.png",
+        "scale": [
+          1,
+          1
+        ],
+        "offset": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "name": "_HeightMap",
+      "type": "Texture",
+      "label": "HeightMap",
+      "value": {
+        "name": "SeaHeightMap",
+        "path": "Assets/Sprites/Water/__SeaDepthFinal_20261215T095719Z_cc191264b47d44a5bc4fc97efa8677d6/SeaHeightMap.png",
+        "scale": [
+          1,
+          1
+        ],
+        "offset": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "name": "_CurrentWorldTexturePos",
+      "type": "Vector",
+      "label": "CurrentWorldTexturePos",
+      "value": {
+        "x": 9,
+        "y": -131,
+        "z": 0,
+        "w": 0
+      }
+    },
+    {
+      "name": "_CurrentWorldTextureScale",
+      "type": "Float",
+      "label": "CurrentWorldTextureScale",
+      "value": 0.006849315
+    },
+    {
+      "name": "_Pixelization",
+      "type": "Float",
+      "label": "Pixelization",
+      "value": 16
+    },
+    {
+      "name": "_MainColour",
+      "type": "Color",
+      "label": "MainColour",
+      "value": {
+        "r": 0.242519885,
+        "g": 0.5171281,
+        "b": 0.644999862,
+        "a": 0.8745098
+      }
+    },
+    {
+      "name": "_CausticColour",
+      "type": "Color",
+      "label": "CausticColour",
+      "value": {
+        "r": 0.454901934,
+        "g": 0.772549033,
+        "b": 0.7647059,
+        "a": 0.121568628
+      }
+    },
+    {
+      "name": "_CausticHighlightColour",
+      "type": "Color",
+      "label": "CausticHighlightColour",
+      "value": {
+        "r": 1,
+        "g": 1,
+        "b": 1,
+        "a": 0.368627459
+      }
+    },
+    {
+      "name": "_SpecularColour",
+      "type": "Color",
+      "label": "SpecularColour",
+      "value": {
+        "r": 1,
+        "g": 1,
+        "b": 1,
+        "a": 0.870588243
+      }
+    },
+    {
+      "name": "_FoamColour",
+      "type": "Color",
+      "label": "FoamColour",
+      "value": {
+        "r": 1,
+        "g": 1,
+        "b": 1,
+        "a": 1
+      }
+    },
+    {
+      "name": "_FoamTexelSize",
+      "type": "Vector",
+      "label": "FoamTexelSize",
+      "value": {
+        "x": 0.005,
+        "y": 0.005,
+        "z": 0,
+        "w": 0
+      }
+    },
+    {
+      "name": "_FoamBlurAmount",
+      "type": "Float",
+      "label": "FoamBlurAmount",
+      "value": 5
+    },
+    {
+      "name": "_CausticTexture",
+      "type": "Texture",
+      "label": "CausticTexture",
+      "value": {
+        "name": "CausticTexture",
+        "path": "Assets/Sprites/Water/CausticTexture.png",
+        "scale": [
+          1,
+          1
+        ],
+        "offset": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "name": "_CausticHighlightTexture",
+      "type": "Texture",
+      "label": "CausticHighlightTexture",
+      "value": {
+        "name": "CausticTextureHighlights",
+        "path": "Assets/Sprites/Water/CausticTextureHighlights.png",
+        "scale": [
+          1,
+          1
+        ],
+        "offset": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "name": "_CausticScale",
+      "type": "Float",
+      "label": "CausticScale",
+      "value": 0.08
+    },
+    {
+      "name": "_CausticMovementScale",
+      "type": "Float",
+      "label": "CausticMovementScale",
+      "value": 1.63
+    },
+    {
+      "name": "_CausticMovementAmount",
+      "type": "Float",
+      "label": "CausticMovementAmount",
+      "value": 0.018
+    },
+    {
+      "name": "_CausticSpeed",
+      "type": "Float",
+      "label": "CausticSpeed",
+      "value": 0.8
+    },
+    {
+      "name": "_CausticSquashAmount",
+      "type": "Float",
+      "label": "CausticSquashAmount",
+      "value": 1.3
+    },
+    {
+      "name": "_CausticFaderMultiplier",
+      "type": "Float",
+      "label": "CausticFaderMultiplier",
+      "value": 0.05
+    },
+    {
+      "name": "_CausticFaderScale",
+      "type": "Float",
+      "label": "CausticFaderScale",
+      "value": 0.17
+    },
+    {
+      "name": "_SpecularThreshold",
+      "type": "Float",
+      "label": "SpecularThreshold",
+      "value": -0.84
+    },
+    {
+      "name": "_SpecularSpeed",
+      "type": "Float",
+      "label": "SpecularSpeed",
+      "value": 0.3
+    },
+    {
+      "name": "_SpecularScale",
+      "type": "Float",
+      "label": "SpecularScale",
+      "value": 0.83
+    },
+    {
+      "name": "_SpecularScale2",
+      "type": "Float",
+      "label": "SpecularScale2",
+      "value": 3.68
+    },
+    {
+      "name": "_FoamTexture",
+      "type": "Texture",
+      "label": "FoamTexture",
+      "value": {
+        "name": "CausticTexture",
+        "path": "Assets/Sprites/Water/CausticTexture.png",
+        "scale": [
+          1,
+          1
+        ],
+        "offset": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "name": "_FoamScale",
+      "type": "Float",
+      "label": "FoamScale",
+      "value": 0.16
+    },
+    {
+      "name": "_ShallowWaterColor",
+      "type": "Color",
+      "label": "Shallow Water Color",
+      "value": {
+        "r": 0.2862745,
+        "g": 0.7882353,
+        "b": 0.737255,
+        "a": 1
+      }
+    },
+    {
+      "name": "_DeepWaterColor",
+      "type": "Color",
+      "label": "Deep Water Color",
+      "value": {
+        "r": 0.156999975,
+        "g": 0.399999976,
+        "b": 0.53,
+        "a": 1
+      }
+    },
+    {
+      "name": "_ShallowOpacity",
+      "type": "Range",
+      "label": "Shallow Opacity",
+      "value": 0.35
+    },
+    {
+      "name": "_DeepOpacity",
+      "type": "Range",
+      "label": "Deep Opacity",
+      "value": 1
+    },
+    {
+      "name": "_DepthFade",
+      "type": "Range",
+      "label": "Depth Fade",
+      "value": 1
+    },
+    {
+      "name": "White",
+      "type": "Color",
+      "label": "Color",
+      "value": {
+        "r": 1,
+        "g": 1,
+        "b": 1,
+        "a": 1
+      }
+    },
+    {
+      "name": "unity_Lightmaps",
+      "type": "Texture",
+      "label": "unity_Lightmaps",
+      "value": {
+        "name": null,
+        "path": null,
+        "scale": [
+          1,
+          1
+        ],
+        "offset": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "name": "unity_LightmapsInd",
+      "type": "Texture",
+      "label": "unity_LightmapsInd",
+      "value": {
+        "name": null,
+        "path": null,
+        "scale": [
+          1,
+          1
+        ],
+        "offset": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "name": "unity_ShadowMasks",
+      "type": "Texture",
+      "label": "unity_ShadowMasks",
+      "value": {
+        "name": null,
+        "path": null,
+        "scale": [
+          1,
+          1
+        ],
+        "offset": [
+          0,
+          0
+        ]
+      }
+    }
+  ]
+}

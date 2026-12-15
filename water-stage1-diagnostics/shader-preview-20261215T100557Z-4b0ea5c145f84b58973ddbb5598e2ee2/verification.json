@@ -1,0 +1,32 @@
+{
+  "protected_sha256_verified": 21,
+  "preview_bake_inputs_and_scene_bytes_unchanged": true,
+  "material_only_shader_reference_changed": true,
+  "red_samples_at_world_cells": {
+    "(91, -30)": 0,
+    "(94, -30)": 128,
+    "(110, -30)": 255,
+    "(145, -70)": 255,
+    "(50, -87)": 0
+  },
+  "editor": {
+    "preview": "Assets/Sprites/Water/__SeaDepthFinal_20261215T095719Z_cc191264b47d44a5bc4fc97efa8677d6/Map_Preview.unity",
+    "dirty": true,
+    "sea": "Assets/Sprites/Water/__SeaDepthFinal_20261215T095719Z_cc191264b47d44a5bc4fc97efa8677d6/SeaWaterMaterial.mat",
+    "shader": "Shader Graphs/SeaDepthPreview",
+    "lake": "Assets/Sprites/Water/WaterMaterialNew.mat",
+    "other": "Packages/com.unity.render-pipelines.universal/Runtime/Materials/Sprite-Lit-Default.mat",
+    "height": "Assets/Sprites/Water/__SeaDepthFinal_20261215T095719Z_cc191264b47d44a5bc4fc97efa8677d6/SeaHeightMap.png",
+    "position": "(9.00, -131.00, 0.00, 0.00)",
+    "scale": 0.006849315,
+    "positionSceneView": "(97.00, -7.00, 0.00)",
+    "shaderMessages": 0
+  },
+  "files": {
+    "Assets/Sprites/Water/__SeaDepthFinal_20261215T095719Z_cc191264b47d44a5bc4fc97efa8677d6/SeaDepthPreview.shadergraph": "144f2eb7ee81df4b60856daf676e453a2818699aafe7a9929cc5815ebc9aef0b",
+    "Assets/Sprites/Water/__SeaDepthFinal_20261215T095719Z_cc191264b47d44a5bc4fc97efa8677d6/SeaDepthPreview.shadergraph.meta": "405732b1172aba779707de45d249e1040ef6f68ef0875afe6404e08b74027ad4",
+    "Assets/Sprites/Water/__SeaDepthFinal_20261215T095719Z_cc191264b47d44a5bc4fc97efa8677d6/SeaWaterMaterial.mat": "912db8ffcd3951dbdaf0e00b31f412931ea55f46cea42c132e1d8e58fed39018",
+    "Assets/Sprites/Water/__SeaDepthFinal_20261215T095719Z_cc191264b47d44a5bc4fc97efa8677d6/SeaHeightMap.png": "2d3e493edf72315f868b2bdcf5826768d09d1949c127763a3b33351d2386d584",
+    "water-stage1-diagnostics/shader-preview-20261215T100557Z-4b0ea5c145f84b58973ddbb5598e2ee2/shore-preview.png": "a48dd82fbded2b9486de9cd237254f7f9bd735bce636267a908b8af032d55d7c"
+  }
+}

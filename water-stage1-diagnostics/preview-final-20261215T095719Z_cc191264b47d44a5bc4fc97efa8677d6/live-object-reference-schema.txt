@@ -1,0 +1,2 @@
+m_TileAssetArray UnityEngine.Tilemaps.TileBase: 4f93113cf65957d4dbf784f8dd2dca49/11400000 (Assets/Sprites/Sand/BeachSandTexture.asset)
+m_TileSpriteArray UnityEngine.Sprite: 3cc445b6ab2c044cd8ba261b81fd7a3e/21300000 (Assets/Sprites/Sand/BeachSandTexture.png)
