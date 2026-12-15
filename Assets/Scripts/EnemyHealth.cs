@@ -4,6 +4,7 @@ using static UnityEditor.PlayerSettings;
 
 public class EnemyHealth : MonoBehaviour
 {
+    public static EnemyHealth Instance;
     [SerializeField] public int maxHealth = 200;
     public int currentHealth;
     public int health;
@@ -24,6 +25,8 @@ public class EnemyHealth : MonoBehaviour
     // Update is called once per frame
     void Awake()
     {
+        Instance = this;
+
         sr = GetComponent<SpriteRenderer>();
         c = sr.color;
     }
@@ -60,3 +63,8 @@ public class EnemyHealth : MonoBehaviour
     }
 }
 
+    public void TakeDamage(int damage)
+    {
+        currentHealth -= damage;
+    }
+}

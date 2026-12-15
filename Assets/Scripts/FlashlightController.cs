@@ -4,9 +4,6 @@ using UnityEngine.Rendering.Universal;
 
 public sealed class FlashlightController : MonoBehaviour
 {
-    [SerializeField] private Camera aimCamera;
-    [SerializeField] private float angleOffset = 90f;
-
     [SerializeField] private SpriteMask flashlightMask;
     [SerializeField] private Light2D flashlight;
 

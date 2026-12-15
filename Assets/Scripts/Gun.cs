@@ -8,9 +8,7 @@ public class Gun : MonoBehaviour
     [SerializeField] private Transform firePos;
     [SerializeField] private GameObject bulletPrefabs;
     [SerializeField] private float timeBtwShots = 0.2f;
-    [SerializeField] private float timeBtwAttacks = 0.5f;
     private float nextShot;
-    private float nextAttack;
     [SerializeField] private int maxAmmo = 24;
 
     [SerializeField] private Animator anim;
@@ -41,11 +39,16 @@ public class Gun : MonoBehaviour
     // Update is called once per frame
     void LateUpdate()
     {
+        // Đang cầm vũ khí cận chiến thì cất súng.
+        if (MeleeCombat.IsHoldingMelee)
+        {
+            IsHoldingGun = false;
+            return;
+        }
+
         Shoot();
         useGun();
         reload();
-        useAxe();
-        Attack();
     }
     void Shoot()
     {
@@ -67,7 +70,6 @@ public class Gun : MonoBehaviour
             anim.SetTrigger("EquipGun");
             anim.SetInteger("WeaponType", 1);
             IsHoldingGun = true;
-            IsHoldingAxe = false;
             Debug.Log("EQUIP: " + anim.GetInteger("WeaponType"));
 
 

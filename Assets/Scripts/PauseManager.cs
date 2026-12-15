@@ -1,3 +1,5 @@
+using UnityEngine.UI;
+
 
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -19,6 +21,16 @@ public class PauseMenu : MonoBehaviour
     private Vector2 savedMousePosition;
     private bool hasSavedMousePosition = false;
 
+    [SerializeField] RectTransform card;
+    [SerializeField] CanvasGroup overlay;
+    [SerializeField] Button resumeButton;
+    void FitPanel()
+    {
+        var size = ((RectTransform)pauseContainer.transform).rect.size;
+        float scale = Mathf.Min(size.x/510f,size.y/570f);
+        card.localScale = Vector3.one * scale * Mathf.Lerp(.96f,1f,overlay.alpha);
+    }
+
     private void Awake()
     {
         if (pauseContainer == null)
@@ -35,6 +47,11 @@ public class PauseMenu : MonoBehaviour
 
     private void Update()
     {
+        if (isPaused && overlay)
+        {
+            overlay.alpha = Mathf.MoveTowards(overlay.alpha,1f,Time.unscaledDeltaTime*7);
+            FitPanel();
+        }
         if (Keyboard.current != null &&
             Keyboard.current.escapeKey.wasPressedThisFrame)
         {
@@ -69,7 +86,14 @@ public class PauseMenu : MonoBehaviour
         Time.timeScale = 0f;
 
         inventoryContainer.SetActive(false);
+        transform.SetAsLastSibling();
         pauseContainer.SetActive(true);
+        if (overlay)
+        {
+            overlay.alpha = 0;
+            FitPanel();
+            resumeButton.Select();
+        }
     }
 
     public void Resume()

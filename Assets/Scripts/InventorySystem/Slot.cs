@@ -9,6 +9,7 @@ public class Slot : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
 
     private ItemSO heldItem;
     private int itemAmount;
+    private int durability = -1;
 
     private Image iconImage;
     private TextMeshProUGUI amountText;
@@ -29,10 +30,21 @@ public class Slot : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
         return itemAmount;
     }
 
-    public void SetItem(ItemSO item, int amount = 1)
+    public int GetDurability()
+    {
+        return durability;
+    }
+
+    public void SetItem(ItemSO item, int amount = 1, int newDurability = -1)
     {
         heldItem = item;
         itemAmount = amount;
+
+        // Vũ khí: giữ độ bền cũ, hoặc lấy đầy nếu là đồ mới.
+        if (item is WeaponSO weapon)
+            durability = newDurability >= 0 ? newDurability : weapon.maxDurability;
+        else
+            durability = -1;
 
         UpdateSlot();
     }
@@ -49,7 +61,12 @@ public class Slot : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
             iconImage.enabled = true;
             iconImage.sprite = heldItem.icon;
             iconImage.preserveAspect = true; // keep the aspect ratio of the icon image
-            amountText.text = itemAmount.ToString();
+
+            // Vũ khí hiện % độ bền thay cho số lượng.
+            if (heldItem is WeaponSO weapon && weapon.maxDurability > 0)
+                amountText.text = Mathf.CeilToInt(100f * durability / weapon.maxDurability) + "%";
+            else
+                amountText.text = itemAmount.ToString();
         }
         else
         { 
@@ -84,7 +101,19 @@ public class Slot : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
     {
         heldItem = null;
         itemAmount = 0;
+        durability = -1;
         UpdateSlot();
+    }
+
+    public void ReduceDurability(int amount)
+    {
+        if (!(heldItem is WeaponSO weapon) || weapon.maxDurability <= 0) return;
+
+        durability -= amount;
+        if (durability <= 0)
+            ClearSlot(); // vũ khí hỏng
+        else
+            UpdateSlot();
     }
 
     public bool HasItem()
@@ -94,6 +123,7 @@ public class Slot : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
 
     public void OnPointerEnter(PointerEventData eventData)
     {
+        if (!Inventory.Instance.container.activeInHierarchy) return;
         hovering = true;
     }
 

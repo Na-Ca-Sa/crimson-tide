@@ -7,6 +7,10 @@ public class ConsumeItem : MonoBehaviour
 
     public int chaiNuocThirstIncrease = 10;
 
+    public int MiLyHungerIncrease = 20;
+
+    public int MedkitHealthIncrease = 50;
+
     // Update is called once per frame
     void Update()
     {
@@ -26,6 +30,16 @@ public class ConsumeItem : MonoBehaviour
             if (equippedItem.itemName == "ChaiNuoc")
             {
                 UseChaiNuoc();
+            }
+
+            if (equippedItem.itemName == "MiLy")
+            {
+                UseMiLy();
+            }
+
+            if (equippedItem.itemName == "Medkit")
+            {
+                UseMedkit();
             }
         }
     }
@@ -56,6 +70,35 @@ public class ConsumeItem : MonoBehaviour
         else
         {
             Debug.Log("Player is already at max thirst!");
+        }
+    }
+
+    private void UseMiLy()
+    {
+        if (StatsManager.Instance.currentHunger < StatsManager.Instance.maxHunger)
+        {
+            Inventory.Instance.ConsumeEquippedItem(1);
+            StatsManager.Instance.currentThirst = Mathf.Min(StatsManager.Instance.currentHunger + MiLyHungerIncrease, StatsManager.Instance.maxHunger);
+            Debug.Log("Player hunger increased by " + MiLyHungerIncrease + ". Current hunger: " + StatsManager.Instance.currentHunger);
+        }
+        else
+        {
+            Debug.Log("Player is already at max hunger!");
+        }
+    }
+
+    private void UseMedkit()
+    {
+        if (StatsManager.Instance.currentHealth < StatsManager.Instance.maxHealth)
+        {
+            Inventory.Instance.ConsumeEquippedItem(1);
+            StatsManager.Instance.currentHealth = Mathf.Min(StatsManager.Instance.currentHealth + MedkitHealthIncrease, StatsManager.Instance.maxHealth);
+            Debug.Log("Player health increased by " + MedkitHealthIncrease + ". Current health: " + StatsManager.Instance.currentHealth);
+        }
+        else
+        {
+            Debug.Log("Player is already at max health!");
+            // display a message to the player that they are already at max health
         }
     }
 }

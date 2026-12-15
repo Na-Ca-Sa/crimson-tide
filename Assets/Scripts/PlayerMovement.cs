@@ -14,15 +14,22 @@ public sealed class Player : MonoBehaviour
     public bool IsRun;
     public bool IsWalk;
 
+    // Footstep Sound
+    [SerializeField] private float walkStepInterval = 0.4f;
+    [SerializeField] private float runStepInterval = 0.25f;
+    private float stepTimer = 0f;
+
     private void Awake()
     {
         rb = GetComponent<Rigidbody2D>();
+        anim = GetComponent<Animator>();
+
         Instance = this;
     }
 
     private void Start()
     {
-    
+
     }
     // Read input every rendered frame so short key presses are not missed.
     private void Update()
@@ -31,6 +38,10 @@ public sealed class Player : MonoBehaviour
         if (keyboard == null)
         {
             moveInput = Vector2.zero;
+
+            // Reset footstep timer when no keyboard is detected
+            UpdateFootstepSound();
+
             return;
         }
 
@@ -56,6 +67,30 @@ public sealed class Player : MonoBehaviour
 
         }
         IsRun = keyboard.leftShiftKey.isPressed && moveInput != Vector2.zero;
+
+        // Play Footstep Sound
+        UpdateFootstepSound();
+    }
+
+    // Footstep Sound Timer
+    private void UpdateFootstepSound()
+    {
+        if (moveInput != Vector2.zero)
+        {
+            stepTimer += Time.deltaTime;
+
+            float currentInterval = IsRun ? runStepInterval : walkStepInterval;
+
+            if (stepTimer >= currentInterval)
+            {
+                SfxManager.Play("Footstep");
+                stepTimer = 0f;
+            }
+        }
+        else
+        {
+            stepTimer = 0f;
+        }
     }
 
     // Apply Rigidbody2D movement on the physics timestep.
@@ -77,5 +112,7 @@ public sealed class Player : MonoBehaviour
     {
         if (rb != null)
             rb.linearVelocity = Vector2.zero;
+
+        stepTimer = 0f;
     }
 }
