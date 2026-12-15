@@ -7803,6 +7803,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 73ea8400218e63644895f4abcbef170b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DayNightCycle
+  clockCanvas: {fileID: 2097619157}
+  clockFont: {fileID: 11400000, guid: 56f47fc9eaa7de242b0b4008c412ed35, type: 2}
+  dayTheme: {fileID: 8300000, guid: c01482a64159ca645823b65989b6f5a6, type: 3}
+  nightTheme: {fileID: 8300000, guid: a109d01223083164fa572cf66e719bbd, type: 3}
+  treeAmbience: {fileID: 8300000, guid: af87482fc994fb94baf9dcc615ecff4e, type: 3}
+  creepyAmbience: {fileID: 8300000, guid: 073d6a4f55b44de498695894846916aa, type: 3}
+  themeVolume: 0.8
+  treeVolume: 0.35
+  creepyVolume: 0.25
+  creepyNightVolume: 0.5
   globalLight: {fileID: 619394801}
   lightCol:
     serializedVersion: 2
@@ -7834,7 +7844,7 @@ MonoBehaviour:
     m_ColorSpace: 0
     m_NumColorKeys: 3
     m_NumAlphaKeys: 2
-  DayTime: 20
+  DayTime: 180
   globalIntensity:
     serializedVersion: 2
     m_Curve:
@@ -7850,8 +7860,8 @@ MonoBehaviour:
     - serializedVersion: 3
       time: 0.5
       value: 0.067
-      inSlope: 0.00041354538
-      outSlope: 0.00041354538
+      inSlope: -1.064
+      outSlope: 1.064
       tangentMode: 0
       weightedMode: 0
       inWeight: 0.33333334
