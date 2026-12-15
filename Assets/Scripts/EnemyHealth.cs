@@ -1,20 +1,24 @@
 using UnityEngine;
 using UnityEngine.Rendering.Universal;
+using static UnityEditor.PlayerSettings;
 
 public class EnemyHealth : MonoBehaviour
 {
-    [SerializeField]int maxHealth = 200;
-    int currentHealth;
+    [SerializeField] public int maxHealth = 200;
+    public int currentHealth;
+    public int health;
     [SerializeField] private Animator anim;
-    [SerializeField] LOS los;
     SpriteRenderer sr;
     Color c;
+    private bool dead;
+    [SerializeField] public float deadTime = 1f;
 
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         currentHealth = maxHealth;
+        health = maxHealth;
     }
 
     // Update is called once per frame
@@ -26,15 +30,22 @@ public class EnemyHealth : MonoBehaviour
 
     void Update()
     {
-        currentHealth -= 1;
-        Debug.Log("Enemy Health: " + currentHealth);
-        if (currentHealth <= 0)
+        if (currentHealth <= 0 && !dead)
         {
-            anim.SetBool("Dead", true);
-            los.enabled = false;
-            GetComponent<Rigidbody2D>().simulated = false;
-            Destroy(gameObject, 0.67f);
-            
+            dead = true;
+
+            Rigidbody2D rb = GetComponent<Rigidbody2D>();
+            rb.linearVelocity = Vector2.zero;
+            rb.angularVelocity = 0f;
+
+            Destroy(rb);
+
+            foreach (Collider2D col in GetComponentsInChildren<Collider2D>())
+            {
+                Destroy(col);
+            }
+
+            Destroy(gameObject, deadTime);
         }
     }
 }

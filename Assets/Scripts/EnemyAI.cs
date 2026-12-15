@@ -1,4 +1,5 @@
-using System.Runtime.CompilerServices;
+
+using System.Collections;
 using UnityEngine;
 
 public class EnemyAI : MonoBehaviour
@@ -7,17 +8,34 @@ public class EnemyAI : MonoBehaviour
     [SerializeField] private Animator anim;
     [SerializeField] private LOS detection;
     [SerializeField] private AttackRange attackRange;
-    Rigidbody2D rb;
-    Vector2 direction;
- 
+    [SerializeField] private EnemyHealth enemyHealth;
+    [SerializeField] private float attackCooldown = 1.5f;
+    [SerializeField] private float attackDuration = 0.5f;
+
+    private Rigidbody2D rb;
+    private Vector2 direction;
+    private float nextAttackTime;
+    private bool isAttacking;
+
     void Awake()
     {
         rb = GetComponent<Rigidbody2D>();
     }
 
-    // Update is called once per frame
     void Update()
     {
+        if (enemyHealth.currentHealth < enemyHealth.health)
+        {
+            anim.SetTrigger("IsDamaged");
+            enemyHealth.health = enemyHealth.currentHealth;
+            Debug.Log("Enemy Damaged! Current Health: " + enemyHealth.currentHealth);
+        }
+        if (isAttacking)
+        {
+            direction = Vector2.zero;
+            return;
+        }
+
         direction = Vector2.zero;
 
         if (detection.detected && detection.player != null)
@@ -25,39 +43,67 @@ public class EnemyAI : MonoBehaviour
             Vector2 dir = (detection.player.transform.position - transform.position).normalized;
             float distance = Vector2.Distance(transform.position, detection.player.position);
             RaycastHit2D ray = Physics2D.Raycast(transform.position, dir, distance);
-            
+
             if (ray.collider != null && ray.collider.CompareTag("Player"))
             {
                 float angle = Mathf.Atan2(dir.y, dir.x) * Mathf.Rad2Deg;
                 transform.rotation = Quaternion.Euler(0f, 0f, angle - 90f);
+
                 if (!attackRange.Attack)
                 {
                     anim.SetBool("IsRun", true);
-                    anim.SetBool("IsAttack", false);
                     direction = dir;
-            
                 }
                 else
                 {
                     anim.SetBool("IsRun", false);
-                    anim.SetBool("IsAttack", true);
+
+                    if (!isAttacking && Time.time >= nextAttackTime)
+                    {
+                        anim.SetBool("IsRun", false);
+                        StartCoroutine(Attack());
+                    }
+
+                
                 }
             }
             else
             {
                 anim.SetBool("IsRun", false);
-                anim.SetBool("IsAttack", false);
             }
         }
         else
         {
             anim.SetBool("IsRun", false);
-            anim.SetBool("IsAttack", false);
         }
     }
+
+    IEnumerator Attack()
+    {
+        Debug.Log(gameObject.name + " PLAY ATTACK");
+
+        isAttacking = true;
+        nextAttackTime = Time.time + attackCooldown;
+        
+        anim.SetBool("IsRun", false);
+        anim.Play("Attack");
+
+        yield return new WaitForSeconds(attackDuration);
+
+        anim.Play("Idle");
+
+        isAttacking = false;
+    }
+
     void FixedUpdate()
     {
-        rb.MovePosition(rb.position + direction * moveSpeed * Time.fixedDeltaTime);
+        if (enemyHealth.currentHealth <= 0)
+        {
+            anim.SetTrigger("IsDead");
+            enabled = false;
+            return;
+        }
 
+        rb.MovePosition(rb.position + direction * moveSpeed * Time.fixedDeltaTime);
     }
 }

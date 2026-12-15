@@ -5,8 +5,7 @@ using UnityEngine;
 public class LOS : MonoBehaviour
 {
     public Transform player;
-    public bool detected;
-    
+    public bool detected;    
     private void OnTriggerEnter2D(Collider2D collision)
     {
         if (collision.CompareTag("Player"))
