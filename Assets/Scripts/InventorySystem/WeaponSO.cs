@@ -8,6 +8,12 @@ public class WeaponSO : ItemSO
     [Header("Animator")]
     public int animatorWeaponType = 2;          // giá trị WeaponType trong Animator (rìu = 2)
     public string attackStateName = "Axe_attack";
+    public string animatorStateMachine = "Axe";
+    public string swingSound = "MeleeSwing";
+    public string hitSound = "BladeHit";
+
+    public string StatePath(string stateName) => $"Base Layer.{animatorStateMachine}.{stateName}";
+    public string PosePath(string pose) => StatePath(animatorStateMachine + "_" + pose);
 
     [Header("Đòn đánh")]
     public int damage = 40;

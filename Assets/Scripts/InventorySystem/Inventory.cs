@@ -222,7 +222,9 @@ public class Inventory : MonoBehaviour
     private bool IsFixedHotbarSlot(Slot slot)
     {
         int index = hotbarSlots.IndexOf(slot);
-        return index >= 0 && index < fixedHotbarItems.Length && fixedHotbarItems[index] != null;
+        // A starting melee weapon behaves like any other item after it is granted.
+        return index >= 0 && index < fixedHotbarItems.Length
+            && fixedHotbarItems[index] != null && !(fixedHotbarItems[index] is WeaponSO);
     }
 
     public int AddItem(ItemSO itemToAdd, int amount, bool hotbarFirst = false, int durability = -1)
