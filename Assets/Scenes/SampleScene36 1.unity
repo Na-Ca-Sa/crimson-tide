@@ -10217,7 +10217,7 @@ MonoBehaviour:
   playerLightMask: {fileID: 1591813393}
   flashLight: {fileID: 1231415187}
   clockCanvas: {fileID: 0}
-  clockFont: {fileID: 0}
+  clockFont: {fileID: 11400000, guid: 56f47fc9eaa7de242b0b4008c412ed35, type: 2}
   dayTheme: {fileID: 8300000, guid: c01482a64159ca645823b65989b6f5a6, type: 3}
   nightTheme: {fileID: 8300000, guid: a109d01223083164fa572cf66e719bbd, type: 3}
   treeAmbience: {fileID: 8300000, guid: af87482fc994fb94baf9dcc615ecff4e, type: 3}

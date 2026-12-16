@@ -13,13 +13,30 @@ public class Inventory : MonoBehaviour
     private const int GunHotbarIndex = 1;
 
     public GameObject hotbarObj;
-    [SerializeField] private ItemSO[] fixedHotbarItems = System.Array.Empty<ItemSO>();
+
+    [SerializeField]
+    private ItemSO[] fixedHotbarItems = System.Array.Empty<ItemSO>();
     public GameObject inventorySlotParent;
     public GameObject container;
 
+    [SerializeField]
+    private RectTransform chestUI;
+
+    [SerializeField]
+    private GameObject inventoryBackground;
+
+    [SerializeField]
+    private TMP_FontAsset chestNameFont;
+    private TMP_FontAsset itemNameFont;
+    private TMP_FontAsset descriptionFont;
+    private Vector2 descriptionPosition;
+    internal StorageChest ActiveChest { get; private set; }
+
     public GameObject inventoryPanel;
     public GameObject craftingPanel;
-    [SerializeField] private bool animateUI;
+
+    [SerializeField]
+    private bool animateUI;
 
     private CanvasGroup containerFade;
     private CanvasGroup inventoryFade;
@@ -45,6 +62,8 @@ public class Inventory : MonoBehaviour
     public float pickupRange = 2f;
 
     private Item hoveredItem;
+    private bool hoveringChest;
+    private readonly List<Collider2D> hoverHits = new List<Collider2D>();
     private SpriteRenderer hoveredSpriteRenderer;
     private Color originalSpriteColor;
     private SpriteRenderer currentSprite;
@@ -61,8 +80,12 @@ public class Inventory : MonoBehaviour
     public TextMeshProUGUI itemDescriptionText;
 
     public TextMeshProUGUI itemName;
-    [SerializeField] private ItemSO ammoItem;
-    [SerializeField] private GameObject bulletCountPanel;
+
+    [SerializeField]
+    private ItemSO ammoItem;
+
+    [SerializeField]
+    private GameObject bulletCountPanel;
     public TextMeshProUGUI bulletCount;
     private (int magazine, int reserve)? displayedBulletCount;
     private Color bulletCountColor;
@@ -78,6 +101,8 @@ public class Inventory : MonoBehaviour
     private List<Slot> inventorySlots = new List<Slot>();
     private List<Slot> hotbarSlots = new List<Slot>();
     private List<Slot> allSlots = new List<Slot>();
+    private Slot[] chestSlots = System.Array.Empty<Slot>();
+
     private readonly Dictionary<Recipe, Button> craftingButtons = new Dictionary<Recipe, Button>();
     private CraftingSlotHover hoveredCraftingSlot;
 
@@ -88,12 +113,15 @@ public class Inventory : MonoBehaviour
     // Cho MeleeCombat biết khi nào chuột đang được dùng cho việc khác.
     public bool IsOpen => container.activeSelf;
     internal bool AnimatesUI => animateUI;
-    internal bool HasFixedGunSlot => hotbarSlots.Count > GunHotbarIndex
+    internal bool HasFixedGunSlot =>
+        hotbarSlots.Count > GunHotbarIndex
         && fixedHotbarItems.Length > GunHotbarIndex
         && fixedHotbarItems[GunHotbarIndex] != null
         && fixedHotbarItems[GunHotbarIndex].itemName == "Sung";
     internal bool IsGunSlotSelected => equippedHotbarIndex == GunHotbarIndex;
-    public bool IsUsingMouseOnItem => isDragging || hoveredItem != null || lastPickupFrame == Time.frameCount;
+    public bool IsUsingMouseOnItem =>
+        isDragging || hoveredItem != null || lastPickupFrame == Time.frameCount;
+
     private void Awake()
     {
         Instance = this;
@@ -102,10 +130,24 @@ public class Inventory : MonoBehaviour
 
         inventorySlots.AddRange(inventorySlotParent.GetComponentsInChildren<Slot>());
         hotbarSlots.AddRange(hotbarObj.GetComponentsInChildren<Slot>());
+        if (chestUI != null)
+        {
+            chestSlots = chestUI.GetComponentsInChildren<Slot>(true);
+            chestUI.gameObject.SetActive(false);
+            descriptionPosition = ((RectTransform)itemDescriptionParent.transform).anchoredPosition;
+            descriptionFont = itemDescriptionText.font;
+        }
+        if (itemName != null)
+            itemNameFont = itemName.font;
+
         allSlots.AddRange(inventorySlots);
         allSlots.AddRange(hotbarSlots);
 
-        Debug.Assert(fixedHotbarItems.Length <= hotbarSlots.Count, "Fixed items must fit in the hotbar.", this);
+        Debug.Assert(
+            fixedHotbarItems.Length <= hotbarSlots.Count,
+            "Fixed items must fit in the hotbar.",
+            this
+        );
         for (int i = 0; i < Mathf.Min(fixedHotbarItems.Length, hotbarSlots.Count); i++)
         {
             ItemSO item = fixedHotbarItems[i];
@@ -116,6 +158,7 @@ public class Inventory : MonoBehaviour
         PopulateCraftingGrid();
         HideCraftingIngredients();
     }
+
     void Start()
     {
         if (animateUI)
@@ -137,30 +180,10 @@ public class Inventory : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        if (Time.timeScale <= 0f)
+            return;
         if (Keyboard.current != null && Keyboard.current.iKey.wasPressedThisFrame)
-        {
-            SfxManager.Play("OpenInventory");
-            container.SetActive(!container.activeInHierarchy);
-
-            if (animateUI && IsOpen)
-            {
-                containerFade.alpha = 0f;
-                if (activeTabFade != null)
-                    activeTabFade.alpha = 1f;
-            }
-
-            if (!container.activeInHierarchy)
-                HideCraftingIngredients();
-            else if (craftingPanel != null && craftingPanel.activeInHierarchy)
-                RefreshCraftingButtons();
-
-            dragContainer.SetActive(false);
-
-            draggedSlot = null;
-            isDragging = false;
-
-        }
-        // Debug.Log(container.activeInHierarchy);
+            ToggleInventory();
 
         DetectHoveredItem();
         PickupHoveredItem();
@@ -182,6 +205,138 @@ public class Inventory : MonoBehaviour
         GetHoverItemName();
     }
 
+    public void ToggleInventory()
+    {
+        if (IsOpen)
+            CloseInventory();
+        else
+            OpenInventory();
+    }
+
+    internal void OpenChest(StorageChest chest)
+    {
+        if (chestUI == null || ActiveChest != null)
+            return;
+        if (chest.chestSize != chestSlots.Length)
+        {
+            Debug.LogError("Chest size must match the number of ChestSlots.", chest);
+            return;
+        }
+
+        ActiveChest = chest;
+        SetChestLayout(true);
+        chest.LoadInto(chestSlots);
+        OpenInventory();
+        Debug.Assert(
+            inventoryBackground.activeInHierarchy
+                && chestUI.gameObject.activeInHierarchy
+                && inventorySlotParent.activeInHierarchy
+                && !inventoryPanel.activeSelf
+                && !craftingPanel.activeSelf,
+            "Invalid chest layout.",
+            this
+        );
+    }
+
+    private void OpenInventory()
+    {
+        ResetInteraction();
+        SfxManager.Play("OpenInventory");
+        container.SetActive(true);
+        if (animateUI)
+        {
+            containerFade.alpha = 0f;
+            if (activeTabFade != null)
+                activeTabFade.alpha = 1f;
+        }
+        if (craftingPanel != null && craftingPanel.activeInHierarchy)
+            RefreshCraftingButtons();
+    }
+
+    internal void CloseInventory()
+    {
+        if (!IsOpen)
+            return;
+        SfxManager.Play("OpenInventory");
+        ResetInteraction();
+        container.SetActive(false);
+        if (ActiveChest == null)
+            return;
+
+        ActiveChest.SaveFrom(chestSlots);
+        ActiveChest = null;
+        SetChestLayout(false);
+    }
+
+    private void SetChestLayout(bool chest)
+    {
+        if (container.TryGetComponent(out Image backdrop))
+            backdrop.enabled = !chest;
+        inventoryTabBTN.gameObject.SetActive(!chest);
+        craftingTabBTN.gameObject.SetActive(!chest);
+        chestUI.gameObject.SetActive(chest);
+
+        itemDescriptionText.font = chest && chestNameFont != null ? chestNameFont : descriptionFont;
+
+        if (chest)
+        {
+            inventoryPanel.SetActive(false);
+            craftingPanel.SetActive(false);
+            FitChestLayout();
+        }
+        else
+        {
+            RectTransform description = (RectTransform)itemDescriptionParent.transform;
+            description.localScale = Vector3.one;
+            description.anchoredPosition = descriptionPosition;
+            container.transform.localScale = Vector3.one;
+            ((RectTransform)container.transform).anchoredPosition = Vector2.zero;
+            ShowInventoryTab();
+        }
+    }
+
+    private void OnRectTransformDimensionsChange()
+    {
+        if (ActiveChest != null)
+            FitChestLayout();
+    }
+
+    private void FitChestLayout()
+    {
+        // Fit the background and its contents together above the unscaled hotbar.
+        RectTransform window = (RectTransform)container.transform;
+        RectTransform background = (RectTransform)inventoryBackground.transform;
+        RectTransform hotbar = (RectTransform)hotbarObj.transform;
+        float hotbarTop = hotbar.anchoredPosition.y + hotbar.rect.yMax;
+        const float margin = 20f;
+        Vector2 available = window.rect.size - new Vector2(2 * margin, hotbarTop + 2 * margin);
+        float scale = Mathf.Clamp01(
+            Mathf.Min(available.x / background.rect.width, available.y / background.rect.height)
+        );
+        window.localScale = new Vector3(scale, scale, 1f);
+        window.anchoredPosition = new Vector2(
+            0f,
+            hotbarTop * 0.5f - background.anchoredPosition.y * scale
+        );
+    }
+
+    private void ResetInteraction()
+    {
+        HideCraftingIngredients();
+        itemDescriptionParent.SetActive(false);
+        dragContainer.SetActive(false);
+        draggedSlot = null;
+        isDragging = false;
+        foreach (Slot slot in allSlots)
+            slot.hovering = false;
+        foreach (Slot slot in chestSlots)
+            slot.hovering = false;
+        hoveredItem = null;
+        hoveringChest = false;
+        RestoreGlow();
+        GetHoverItemName();
+    }
+
     internal void UpdateBulletCount(bool visible, int magazine, int reserve)
     {
         if (bulletCountPanel == null || bulletCount == null)
@@ -199,7 +354,9 @@ public class Inventory : MonoBehaviour
             }
 
             bool flashRed = isEmpty && Mathf.Repeat(Time.unscaledTime - emptyAmmoSince, 1f) < 0.5f;
-            Color countColor = flashRed ? new Color(1f, 0f, 0f, bulletCountColor.a) : bulletCountColor;
+            Color countColor = flashRed
+                ? new Color(1f, 0f, 0f, bulletCountColor.a)
+                : bulletCountColor;
             if (bulletCount.color != countColor)
                 bulletCount.color = countColor;
         }
@@ -210,7 +367,9 @@ public class Inventory : MonoBehaviour
 
     private static CanvasGroup GetCanvasGroup(GameObject panel)
     {
-        return panel.TryGetComponent(out CanvasGroup group) ? group : panel.AddComponent<CanvasGroup>();
+        return panel.TryGetComponent(out CanvasGroup group)
+            ? group
+            : panel.AddComponent<CanvasGroup>();
     }
 
     private static void AdvanceFade(CanvasGroup group, float duration)
@@ -223,8 +382,10 @@ public class Inventory : MonoBehaviour
     {
         int index = hotbarSlots.IndexOf(slot);
         // A starting melee weapon behaves like any other item after it is granted.
-        return index >= 0 && index < fixedHotbarItems.Length
-            && fixedHotbarItems[index] != null && !(fixedHotbarItems[index] is WeaponSO);
+        return index >= 0
+            && index < fixedHotbarItems.Length
+            && fixedHotbarItems[index] != null
+            && !(fixedHotbarItems[index] is WeaponSO);
     }
 
     public int AddItem(ItemSO itemToAdd, int amount, bool hotbarFirst = false, int durability = -1)
@@ -239,8 +400,6 @@ public class Inventory : MonoBehaviour
             return 0;
         }
 
-        int remaining = amount;
-
         List<Slot> targetSlots = new List<Slot>();
 
         if (hotbarFirst)
@@ -254,61 +413,83 @@ public class Inventory : MonoBehaviour
         }
 
         targetSlots.RemoveAll(IsFixedHotbarSlot);
-
-        foreach (Slot slot in targetSlots) // loop through all slots in the inventory and hotbar
-        {
-            if (slot.HasItem() && slot.GetItem() == itemToAdd) // stack item
-            {
-                int currentAmount = slot.GetAmount();
-                int maxStackSize = itemToAdd.maxStackSize;
-
-                if (currentAmount < maxStackSize)
-                {
-                    int spaceLeft = maxStackSize - currentAmount;
-                    int amountToAdd = Mathf.Min(spaceLeft, remaining);
-
-                    slot.SetItem(itemToAdd, currentAmount + amountToAdd);
-                    remaining -= amountToAdd;
-                    
-                    if (remaining <= 0)
-                        break;
-                }
-            }
-        }
-
-        foreach (Slot slot in targetSlots)
-        {
-            if (remaining <= 0)
-                break;
-
-            if (!slot.HasItem()) // place item in empty slot
-            {
-                int amountToPlace = Mathf.Min(itemToAdd.maxStackSize, remaining);
-
-                slot.SetItem(itemToAdd, amountToPlace, durability);
-                remaining -= amountToPlace;
-
-            }
-        }
-
+        int remaining = AddToSlots(targetSlots, itemToAdd, amount, durability);
         if (remaining > 0)
-        {
             Debug.Log("Not enough space in inventory for " + remaining + " " + itemToAdd.itemName);
-        }
 
         RefreshCraftingButtons();
         return remaining;
     }
 
+    private static int AddToSlots(
+        IReadOnlyList<Slot> slots,
+        ItemSO item,
+        int remaining,
+        int durability
+    )
+    {
+        for (int i = 0; i < slots.Count && remaining > 0; i++)
+        {
+            Slot slot = slots[i];
+            if (slot.GetItem() != item)
+                continue;
+            if (item is WeaponSO && slot.GetDurability() != durability)
+                continue;
+
+            int count = Mathf.Min(item.maxStackSize - slot.GetAmount(), remaining);
+            if (count <= 0)
+                continue;
+            slot.AddAmount(count);
+            remaining -= count;
+        }
+
+        for (int i = 0; i < slots.Count && remaining > 0; i++)
+        {
+            Slot slot = slots[i];
+            if (slot.HasItem())
+                continue;
+
+            int count = Mathf.Min(item.maxStackSize, remaining);
+            slot.SetItem(item, count, durability);
+            remaining -= count;
+        }
+        return remaining;
+    }
+
+    private void QuickTransfer(Slot source)
+    {
+        IReadOnlyList<Slot> destination = inventorySlots.Contains(source)
+            ? chestSlots
+            : inventorySlots;
+        int amount = source.GetAmount();
+        int remaining = AddToSlots(destination, source.GetItem(), amount, source.GetDurability());
+        if (remaining == amount)
+            return;
+
+        source.RemoveAmount(amount - remaining);
+        RefreshCraftingButtons();
+    }
+
     private void StartDrag()
     {
-        if (!container.activeInHierarchy) return;
+        if (!container.activeInHierarchy)
+            return;
         if (Mouse.current != null && Mouse.current.leftButton.wasPressedThisFrame)
         {
             Slot hovered = GetHoveredSlot();
 
             if (hovered != null && hovered.HasItem() && !IsFixedHotbarSlot(hovered))
             {
+                if (
+                    ActiveChest != null
+                    && Keyboard.current?.shiftKey.isPressed == true
+                    && !hotbarSlots.Contains(hovered)
+                )
+                {
+                    QuickTransfer(hovered);
+                    return;
+                }
+
                 draggedSlot = hovered;
                 isDragging = true;
 
@@ -336,9 +517,7 @@ public class Inventory : MonoBehaviour
 
             Slot hovered = GetHoveredSlot();
 
-            Debug.Log(hovered != null
-            ? "Dropped on: " + hovered.name
-            : "No slot detected!");
+            Debug.Log(hovered != null ? "Dropped on: " + hovered.name : "No slot detected!");
 
             HandleDrop(draggedSlot, hovered);
 
@@ -358,6 +537,17 @@ public class Inventory : MonoBehaviour
                 return slot;
             }
         }
+
+        if (ActiveChest == null)
+            return null;
+        foreach (Slot slot in chestSlots)
+        {
+            if (slot.hovering && (!animateUI || slot.isActiveAndEnabled))
+            {
+                return slot;
+            }
+        }
+
         return null;
     }
 
@@ -365,7 +555,7 @@ public class Inventory : MonoBehaviour
     {
         if (from == to || to == null || IsFixedHotbarSlot(from) || IsFixedHotbarSlot(to))
         {
-            return; 
+            return;
         }
 
         // Stack items if same item
@@ -373,7 +563,7 @@ public class Inventory : MonoBehaviour
         {
             int max = to.GetItem().maxStackSize;
             int space = max - to.GetAmount();
-            
+
             if (space > 0)
             {
                 int moveAmount = Mathf.Min(space, from.GetAmount());
@@ -418,51 +608,53 @@ public class Inventory : MonoBehaviour
     {
         RestoreGlow();
         hoveredItem = null;
+        hoveringChest = false;
 
-        // check camera and mouse
-        if (Camera.main == null || Mouse.current == null)
+        if (IsOpen || Mouse.current == null)
             return;
 
-        // prevent interact with world objects through UI elements.
-        if (EventSystem.current != null && EventSystem.current.IsPointerOverGameObject())
+        Camera camera = Camera.main;
+        if (
+            camera == null
+            || (EventSystem.current != null && EventSystem.current.IsPointerOverGameObject())
+        )
+            return;
+
+        Vector3 screenPosition = Mouse.current.position.ReadValue();
+        screenPosition.z = Mathf.Abs(camera.transform.position.z);
+        Vector3 mouseWorldPosition = camera.ScreenToWorldPoint(screenPosition);
+
+        // A player or terrain collider can overlap the chest's trigger.
+        Physics2D.OverlapPoint(mouseWorldPosition, ContactFilter2D.noFilter, hoverHits);
+        foreach (Collider2D hit in hoverHits)
         {
-            // Debug.Log("Pointer is over a UI game object.");
-            return;
+            StorageChest chest = hit.GetComponentInParent<StorageChest>();
+            if (chest != null && chest.isActiveAndEnabled)
+            {
+                hoveringChest = true;
+                hoveredItem = null;
+                return;
+            }
+            if (hoveredItem == null)
+                hoveredItem = hit.GetComponentInParent<Item>();
         }
 
-        // get mouse position
-        Vector2 mouseScreenPosition = Mouse.current.position.ReadValue();
-        float distanceFromCameraToItemPlane = Mathf.Abs(Camera.main.transform.position.z);
-        Vector3 screenPosition = new Vector3(
-            mouseScreenPosition.x,
-            mouseScreenPosition.y,
-            distanceFromCameraToItemPlane
-        );
-        Vector3 mouseWorldPosition = Camera.main.ScreenToWorldPoint(screenPosition);
-
-        // 2D items need a Collider2D (for example, BoxCollider2D or CircleCollider2D).
-        Collider2D hitCollider = Physics2D.OverlapPoint(mouseWorldPosition, Physics2D.AllLayers);
-        if (hitCollider == null)
+        if (hoveredItem == null)
             return;
-
-        // GetComponentInParent also supports a collider placed on a child object.
-        Item item = hitCollider.GetComponentInParent<Item>();
-        if (item == null)
-            return;
-
-        hoveredItem = item;
-        hoveredSpriteRenderer = item.GetComponentInChildren<SpriteRenderer>();
+        hoveredSpriteRenderer = hoveredItem.GetComponentInChildren<SpriteRenderer>();
 
         SetGlow(hoveredSpriteRenderer);
     }
 
     private void SetGlow(SpriteRenderer target)
     {
-        if (target == currentSprite) return;
+        if (target == currentSprite)
+            return;
 
         RestoreGlow();
 
-        if (target == null) return;
+        if (target == null)
+            return;
 
         currentSprite = target;
 
@@ -488,7 +680,11 @@ public class Inventory : MonoBehaviour
 
     private void PickupHoveredItem()
     {
-        if (hoveredItem == null || Mouse.current == null || !Mouse.current.leftButton.wasPressedThisFrame)
+        if (
+            hoveredItem == null
+            || Mouse.current == null
+            || !Mouse.current.leftButton.wasPressedThisFrame
+        )
             return;
 
         if (playerPosition == null)
@@ -496,7 +692,10 @@ public class Inventory : MonoBehaviour
             return;
         }
 
-        float distanceToItem = Vector2.Distance(playerPosition.position, hoveredItem.transform.position);
+        float distanceToItem = Vector2.Distance(
+            playerPosition.position,
+            hoveredItem.transform.position
+        );
 
         if (distanceToItem > pickupRange)
             return;
@@ -525,8 +724,16 @@ public class Inventory : MonoBehaviour
 
     private void UpdateSlotVisuals()
     {
-        foreach (Slot slot in allSlots)
+        UpdateSlotVisuals(allSlots);
+        if (ActiveChest != null)
+            UpdateSlotVisuals(chestSlots);
+    }
+
+    private void UpdateSlotVisuals(IReadOnlyList<Slot> slots)
+    {
+        for (int i = 0; i < slots.Count; i++)
         {
+            Slot slot = slots[i];
             Image slotImage = slot.GetComponent<Image>();
 
             if (slotImage == null)
@@ -557,7 +764,7 @@ public class Inventory : MonoBehaviour
                 return;
 
             Key targetKey = Key.Digit1 + i;
-            
+
             if (Keyboard.current[targetKey].wasPressedThisFrame)
             {
                 equippedHotbarIndex = i;
@@ -567,17 +774,21 @@ public class Inventory : MonoBehaviour
 
     private void HandleDropEquippedItem()
     {
-        if (Keyboard.current == null) return;
-        if (!Keyboard.current.qKey.wasPressedThisFrame) return;
-        
+        if (Keyboard.current == null)
+            return;
+        if (!Keyboard.current.qKey.wasPressedThisFrame)
+            return;
+
         Slot equippedSlot = hotbarSlots[equippedHotbarIndex];
 
-        if (!equippedSlot.HasItem() || IsFixedHotbarSlot(equippedSlot)) return;
+        if (!equippedSlot.HasItem() || IsFixedHotbarSlot(equippedSlot))
+            return;
 
         ItemSO itemSO = equippedSlot.GetItem();
         GameObject prefab = itemSO.itemPrefab;
 
-        if (prefab == null) return;
+        if (prefab == null)
+            return;
 
         GameObject dropped = Instantiate(prefab, playerPosition.position, Quaternion.identity);
 
@@ -593,6 +804,9 @@ public class Inventory : MonoBehaviour
     private void UpdateItemDescription()
     {
         Slot hoveredSlot = !animateUI || container.activeInHierarchy ? GetHoveredSlot() : null;
+        if (ActiveChest != null && (isDragging || hotbarSlots.Contains(hoveredSlot)))
+            hoveredSlot = null;
+
         ItemSO item = hoveredSlot != null ? hoveredSlot.GetItem() : null;
         if (item == null)
         {
@@ -600,7 +814,21 @@ public class Inventory : MonoBehaviour
             return;
         }
 
-        if (itemDescriptionImage != null && itemDescriptionImage != dragIcon)
+        if (ActiveChest != null)
+        {
+            // The grid's RectTransform can extend below its last row.
+            RectTransform grid = (RectTransform)hoveredSlot.transform.parent;
+            RectTransform lastSlot = (RectTransform)grid.GetChild(grid.childCount - 1);
+            RectTransform background = (RectTransform)inventoryBackground.transform;
+            RectTransform description = (RectTransform)itemDescriptionParent.transform;
+            const float gap = 16f;
+            float top = grid.localPosition.y + lastSlot.localPosition.y + lastSlot.rect.yMin - gap;
+            float bottom = background.localPosition.y + background.rect.yMin + gap;
+            description.localPosition = new Vector3(grid.localPosition.x, top, 0f);
+            description.localScale =
+                Vector3.one * Mathf.Clamp01((top - bottom) / description.rect.height);
+        }
+        else if (itemDescriptionImage != null && itemDescriptionImage != dragIcon)
         {
             itemDescriptionImage.sprite = item.icon;
             itemDescriptionImage.preserveAspect = true;
@@ -614,8 +842,9 @@ public class Inventory : MonoBehaviour
     {
         Slot equippedSlot = hotbarSlots[equippedHotbarIndex];
 
-        if (!equippedSlot.HasItem() || IsFixedHotbarSlot(equippedSlot)) return;
-        
+        if (!equippedSlot.HasItem() || IsFixedHotbarSlot(equippedSlot))
+            return;
+
         int newAmount = equippedSlot.GetAmount() - amount;
 
         if (newAmount <= 0)
@@ -632,7 +861,8 @@ public class Inventory : MonoBehaviour
     public void DamageEquippedWeapon(int amount)
     {
         Slot equippedSlot = hotbarSlots[equippedHotbarIndex];
-        if (IsFixedHotbarSlot(equippedSlot)) return;
+        if (IsFixedHotbarSlot(equippedSlot))
+            return;
 
         bool hadItem = equippedSlot.HasItem();
         equippedSlot.ReduceDurability(amount);
@@ -643,7 +873,8 @@ public class Inventory : MonoBehaviour
     public ItemSO GetEquippedItem()
     {
         Slot equippedSlot = hotbarSlots[equippedHotbarIndex];
-        if (!equippedSlot.HasItem()) return null;
+        if (!equippedSlot.HasItem())
+            return null;
         ItemSO equippedItem = equippedSlot.GetItem();
         return equippedItem;
     }
@@ -682,10 +913,14 @@ public class Inventory : MonoBehaviour
 
     internal void ShowCraftingIngredients(CraftingSlotHover slot, Recipe recipe)
     {
-        if (itemNeededPanel == null || itemNeededGrid == null || itemNeededUIPrefab == null ||
-            !container.activeInHierarchy ||
-            (craftingPanel != null && !craftingPanel.activeInHierarchy) ||
-            !TryGetRequirements(recipe, out var requirements))
+        if (
+            itemNeededPanel == null
+            || itemNeededGrid == null
+            || itemNeededUIPrefab == null
+            || !container.activeInHierarchy
+            || (craftingPanel != null && !craftingPanel.activeInHierarchy)
+            || !TryGetRequirements(recipe, out var requirements)
+        )
         {
             return;
         }
@@ -705,7 +940,8 @@ public class Inventory : MonoBehaviour
             icon.sprite = requirement.Key.icon;
             icon.enabled = icon.sprite != null;
             icon.preserveAspect = true;
-            row.transform.GetChild(1).GetComponent<TextMeshProUGUI>().text = $"x{requirement.Value}";
+            row.transform.GetChild(1).GetComponent<TextMeshProUGUI>().text =
+                $"x{requirement.Value}";
         }
 
         itemNeededPanel.SetActive(true);
@@ -727,8 +963,13 @@ public class Inventory : MonoBehaviour
     private static bool TryGetRequirements(Recipe recipe, out Dictionary<ItemSO, int> requirements)
     {
         requirements = null;
-        if (recipe == null || recipe.result == null || recipe.resultAmount <= 0 ||
-            recipe.ingredients == null || recipe.ingredients.Count == 0)
+        if (
+            recipe == null
+            || recipe.result == null
+            || recipe.resultAmount <= 0
+            || recipe.ingredients == null
+            || recipe.ingredients.Count == 0
+        )
         {
             return false;
         }
@@ -836,22 +1077,24 @@ public class Inventory : MonoBehaviour
 
     private void GetHoverItemName()
     {
-        if (hoveredItem == null || Mouse.current == null)
+        if (itemName == null)
+            return;
+        TMP_FontAsset font = hoveringChest && chestNameFont != null ? chestNameFont : itemNameFont;
+        if (itemName.font != font)
+            itemName.font = font;
+
+        if (hoveringChest)
         {
-            itemName.text = "";
+            itemName.text = "Rương";
             return;
         }
 
-        if (playerPosition == null) return;
-
-        float distanceToItem = Vector2.Distance(playerPosition.position, hoveredItem.transform.position);
-
-        if (distanceToItem > pickupRange + 2f) return;
-
-        itemName.text = hoveredItem.item.itemName.ToString();
-
+        itemName.text =
+            hoveredItem != null
+            && playerPosition != null
+            && Vector2.Distance(playerPosition.position, hoveredItem.transform.position)
+                <= pickupRange + 2f
+                ? hoveredItem.item.itemName
+                : "";
     }
 }
-
-
-
