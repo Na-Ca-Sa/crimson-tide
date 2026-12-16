@@ -24,8 +24,11 @@ public class Bullets : MonoBehaviour
 
     private void OnTriggerEnter2D(Collider2D collision)
     {
+        // Enemy sight and attack sensors are triggers, not body hits.
+        if (hasHit || collision.isTrigger) return;
+
         EnemyHealth enemy = collision.GetComponentInParent<EnemyHealth>();
-        if (enemy != null && !hasHit)
+        if (enemy != null)
         {
             hasHit = true;
             enemy.TakeDamage(damage, -transform.up);

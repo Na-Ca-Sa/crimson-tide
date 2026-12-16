@@ -362,6 +362,23 @@ MonoBehaviour:
     audioClips:
     - {fileID: 8300000, guid: f16945e60bff79a419064072618092ff, type: 3}
     - {fileID: 8300000, guid: 0fb825a4951bd9d46aaaca9c3f138fbe, type: 3}
+  - name: FootstepWater
+    audioClips:
+    - {fileID: 8300000, guid: c7c4a44de43a460438a1e96713335141, type: 3}
+    - {fileID: 8300000, guid: 15ee82f450a73b447a3f8104d5d3fbb3, type: 3}
+    - {fileID: 8300000, guid: 8611de3665b49424a89be9584d7a8b5f, type: 3}
+  - name: FootstepSand
+    audioClips:
+    - {fileID: 8300000, guid: 873f032945498c14bad89b29454d0465, type: 3}
+    - {fileID: 8300000, guid: 98884584a5424734c872ff53325498e7, type: 3}
+    - {fileID: 8300000, guid: afa1046a7501673479b7604250409e97, type: 3}
+    - {fileID: 8300000, guid: fee7e755252c380439875d46df01fefb, type: 3}
+    - {fileID: 8300000, guid: d159d77cbeed00042b50f474af364fc6, type: 3}
+  - name: FootstepConcrete
+    audioClips:
+    - {fileID: 8300000, guid: 378c14a80c7e01e47bed172e9c0e8256, type: 3}
+    - {fileID: 8300000, guid: 81a96abbb30109a49af25eac9cb83f7b, type: 3}
+    - {fileID: 8300000, guid: 0c6cbf40638d5fd45a6706bc6ed233b0, type: 3}
   - name: Footstep
     audioClips:
     - {fileID: 8300000, guid: d7d2ddf6a7c4074429f33c1e8ce05333, type: 3}
@@ -1590,6 +1607,17 @@ MonoBehaviour:
   IsWalk: 0
   walkStepInterval: 0.4
   runStepInterval: 0.25
+  indoorFloor: {fileID: 2276774522562033966}
+  waterSurfaces:
+  - {fileID: 1083846997625003363}
+  - {fileID: 3191324770039912462}
+  - {fileID: 491185449043385638}
+  sandSurfaces:
+  - {fileID: 4053729594662728805}
+  - {fileID: 1746183757773471554}
+  paintedBeaches:
+  - {fileID: 1084003022857949620}
+  - {fileID: 5480084808532261726}
 --- !u!114 &257982142
 MonoBehaviour:
   m_ObjectHideFlags: 0
