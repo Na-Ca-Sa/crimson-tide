@@ -9,11 +9,22 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: bd2bec453adaac846b5d8c8117b0da27, type: 3}
+  m_Script: {fileID: 11500000, guid: 818c25a66b33e18488aeed8b1bb2cee7, type: 3}
   m_Name: Bue
-  m_EditorClassIdentifier: Assembly-CSharp::ItemSO
+  m_EditorClassIdentifier: Assembly-CSharp::WeaponSO
   itemName: Bua
   description: Su dung de tan cong
   icon: {fileID: 1897690075328951225, guid: e8be6e00dbd32c043a28c9389d634e03, type: 3}
-  itemPrefab: {fileID: 0}
-  maxStackSize: 5
+  itemPrefab: {fileID: 4079326039312104738, guid: fa4b47a9c9bcdaa45945ebb4b79ab426, type: 3}
+  maxStackSize: 1
+  animatorWeaponType: 4
+  attackStateName: Hammer_attack
+  animatorStateMachine: Hammer
+  swingSound: MeleeSwing
+  hitSound: BodyThud
+  damage: 55
+  range: 1.65
+  arcAngle: 115
+  cooldown: 0.8
+  hitDelay: 0.2
+  maxDurability: 35

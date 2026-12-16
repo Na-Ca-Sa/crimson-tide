@@ -6,6 +6,7 @@ public class SfxManager : MonoBehaviour
     private static SfxManager Instance;
 
     private static AudioSource audioSource;
+    public static float Volume => audioSource != null ? audioSource.volume : 1f;
     private static SfxLibrary sfxLibrary;
     [SerializeField] private Slider sfxslider;
     private void Awake()

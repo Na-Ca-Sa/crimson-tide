@@ -1546,6 +1546,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5e1a08eba9ab31b42b8d83c6ffbea141, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerHealth
+  heartbeat: {fileID: 8300000, guid: acb5238d2ff405b42bbe50219878ba87, type: 3}
+  panting: {fileID: 8300000, guid: d47d8657968d5634eb0ab29246c23c3a, type: 3}
 --- !u!114 &257982146
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -8893,7 +8895,7 @@ MonoBehaviour:
   playerLightMask: {fileID: 1591813393}
   flashLight: {fileID: 1231415187}
   clockCanvas: {fileID: 0}
-  clockFont: {fileID: 0}
+  clockFont: {fileID: 11400000, guid: 56f47fc9eaa7de242b0b4008c412ed35, type: 2}
   dayTheme: {fileID: 8300000, guid: c01482a64159ca645823b65989b6f5a6, type: 3}
   nightTheme: {fileID: 8300000, guid: a109d01223083164fa572cf66e719bbd, type: 3}
   treeAmbience: {fileID: 8300000, guid: af87482fc994fb94baf9dcc615ecff4e, type: 3}

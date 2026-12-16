@@ -591,8 +591,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: This is the description of the item
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 56f47fc9eaa7de242b0b4008c412ed35, type: 2}
+  m_sharedMaterial: {fileID: -9213462198991311410, guid: 56f47fc9eaa7de242b0b4008c412ed35, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -1466,6 +1466,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5e1a08eba9ab31b42b8d83c6ffbea141, type: 3}
   m_Name:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerHealth
+  heartbeat: {fileID: 8300000, guid: acb5238d2ff405b42bbe50219878ba87, type: 3}
+  panting: {fileID: 8300000, guid: d47d8657968d5634eb0ab29246c23c3a, type: 3}
 --- !u!114 &257982146
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4138,8 +4140,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: ItemName
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 56f47fc9eaa7de242b0b4008c412ed35, type: 2}
+  m_sharedMaterial: {fileID: -9213462198991311410, guid: 56f47fc9eaa7de242b0b4008c412ed35, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -8063,8 +8065,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: Crafting
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 56f47fc9eaa7de242b0b4008c412ed35, type: 2}
+  m_sharedMaterial: {fileID: -9213462198991311410, guid: 56f47fc9eaa7de242b0b4008c412ed35, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
