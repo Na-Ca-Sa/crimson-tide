@@ -26,7 +26,7 @@ public class Interactor : MonoBehaviour
     }
 
     void DetechInteractable()
-    { 
-        Ray ray = new Ray()
+    {
+        Ray ray = new Ray();
     }
 }
