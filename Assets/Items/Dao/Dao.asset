@@ -9,11 +9,22 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: bd2bec453adaac846b5d8c8117b0da27, type: 3}
+  m_Script: {fileID: 11500000, guid: 818c25a66b33e18488aeed8b1bb2cee7, type: 3}
   m_Name: Dao
-  m_EditorClassIdentifier: Assembly-CSharp::ItemSO
+  m_EditorClassIdentifier: Assembly-CSharp::WeaponSO
   itemName: Dao
   description: Su dung de tan cong
   icon: {fileID: -591033187657118004, guid: d750ec65bb86c29448587d91ce975bcd, type: 3}
   itemPrefab: {fileID: 2290943038962487203, guid: e40232c423fbe0c42a7a47d53a54ff13, type: 3}
-  maxStackSize: 5
+  maxStackSize: 1
+  animatorWeaponType: 3
+  attackStateName: Knife_attack
+  animatorStateMachine: Knife
+  swingSound: MeleeSwing
+  hitSound: BladeHit
+  damage: 25
+  range: 1.4
+  arcAngle: 95
+  cooldown: 0.6
+  hitDelay: 0.2
+  maxDurability: 25
