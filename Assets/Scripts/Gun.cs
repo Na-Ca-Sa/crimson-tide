@@ -27,6 +27,7 @@ public class Gun : MonoBehaviour
 
     [SerializeField] private AxeAttack axeDamage;
     private bool usesHotbarSelection;
+    private int gunEquipFrame = -1;
     private Texture2D hotbarCombatCursor;
 
     void Awake()
@@ -61,9 +62,13 @@ public class Gun : MonoBehaviour
         if (shouldHoldGun == IsHoldingGun) return;
 
         IsHoldingGun = shouldHoldGun;
-        if (IsHoldingGun) SfxManager.Play("PistolEquip");
         anim.SetInteger("WeaponType", IsHoldingGun ? 1 : 0);
-        if (!IsHoldingGun)
+        if (IsHoldingGun)
+        {
+            gunEquipFrame = Time.frameCount;
+            SfxManager.Play("PistolEquip");
+        }
+        else
             EndReload();
 
         // Play before MeleeCombat.Update so an attack from the newly selected slot can take over.
@@ -84,7 +89,8 @@ public class Gun : MonoBehaviour
         {
             Debug.Assert(!IsHoldingGun || !MeleeCombat.IsHoldingMelee, "Gun and melee cannot both be equipped.", this);
             Inventory inventory = Inventory.Instance;
-            if (IsHoldingGun && Time.timeScale > 0f)
+            if (IsHoldingGun && Time.timeScale > 0f && Time.frameCount != gunEquipFrame &&
+                !anim.GetCurrentAnimatorStateInfo(0).IsName("Base Layer.Gun.equip_gun"))
             {
                 if (inventory != null && !inventory.IsOpen && !inventory.IsUsingMouseOnItem)
                     Shoot();
@@ -165,9 +171,9 @@ public class Gun : MonoBehaviour
             return;
 
         IsReloading = true;
-        SfxManager.Play("PistolReloadEmpty");
         reloadCompleteTime = Time.time + 2f;
         anim.SetBool("IsReload", true);
+        SfxManager.Play("PistolReloadEmpty");
     }
 
     private void EndReload()
@@ -209,7 +215,6 @@ public class Gun : MonoBehaviour
     {
         if (Keyboard.current.digit1Key.wasPressedThisFrame && IsHoldingAxe == false)
         {
-            anim.SetTrigger("EquipAxe");
             anim.SetInteger("WeaponType", 2);
             IsHoldingAxe = true;
             IsHoldingGun = false;
@@ -219,7 +224,6 @@ public class Gun : MonoBehaviour
         }
         else if (Keyboard.current.digit1Key.wasPressedThisFrame && IsHoldingAxe == true)
         {
-            anim.SetTrigger("UnequipAxe");
             anim.SetInteger("WeaponType", 0);
             IsHoldingAxe = false;
             Debug.Log("UNEQUIP: " + anim.GetInteger("WeaponType"));

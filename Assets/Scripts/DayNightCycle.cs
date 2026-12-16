@@ -32,7 +32,7 @@ public class DayNightCycle : MonoBehaviour
     [SerializeField, Range(0f, 1f)] float creepyDayVolume = 0.15f;
     [SerializeField, Range(0f, 1f)] float creepyNightVolume = 0.5f;
     AudioSource treeSource, creepySource, themeSource;
-    bool wasNight = true; // The clock starts at 05:58.
+    bool? wasNight;
 
     TextMeshProUGUI clock;
     static readonly string[] MorningLabels = {
@@ -44,8 +44,6 @@ public class DayNightCycle : MonoBehaviour
 
     void Start()
     {
-        if (!clockCanvas) return;
-
         if (treeAmbience) treeSource = StartLoop(treeAmbience, 0.35f);
         if (creepyAmbience) creepySource = StartLoop(creepyAmbience, creepyNightVolume);
         if (dayTheme || nightTheme)
@@ -55,6 +53,9 @@ public class DayNightCycle : MonoBehaviour
             themeSource.volume = 0.7f;
         }
 
+        if (!clockCanvas) return;
+
+        wasNight = true; // The clock starts at 05:58.
         clock = new GameObject("Day and night clock", typeof(RectTransform))
             .AddComponent<TextMeshProUGUI>();
         var rect = clock.rectTransform;
@@ -94,13 +95,13 @@ public class DayNightCycle : MonoBehaviour
                 : 0.75 + 0.5 * (minutes - Dawn) / (Dusk - Dawn);
             t = (float)(lightPhase % 1.0);
             UpdateClock(morning, (float)shownFor);
-            UpdateAmbience();
         }
         else
         {
             t = (float)(elapsed % DayTime / DayTime);
             isNight = globalIntensity.Evaluate(t) < 0.6f;
         }
+        UpdateAmbience();
         globalLight.color = lightCol.Evaluate(t);
         float g = globalIntensity.Evaluate(t);
         // Existing scene curves run from 0.067 at night to 1 at midday.

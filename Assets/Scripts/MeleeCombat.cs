@@ -8,43 +8,65 @@ using UnityEngine.InputSystem;
 [DefaultExecutionOrder(10)] // Read the slot selected by Inventory.Update this frame.
 public class MeleeCombat : MonoBehaviour
 {
+    private const int AxeWeaponType = 2;
+    private const string AxeStatePath = "Base Layer.Axe.";
+
     // Gun.cs đọc biến này để không bắn khi đang cầm vũ khí cận chiến.
     public static bool IsHoldingMelee { get; private set; }
 
     [SerializeField] private Animator anim;
 
     private WeaponSO currentWeapon;
+    private int equippedSlot = -1;
     private float nextAttackTime;
 
     private void Update()
     {
-        if (Inventory.Instance == null) return;
+        Inventory inventory = Inventory.Instance;
+        if (inventory == null || (Player.Instance != null && !Player.Instance.isActiveAndEnabled)) return;
 
-        RefreshEquippedWeapon();
+        RefreshEquippedWeapon(inventory);
+        if (!CanAttack()) return;
 
-        if (CanAttack())
-        {
-            nextAttackTime = Time.time + currentWeapon.cooldown;
-            StartCoroutine(Attack(currentWeapon));
-        }
+        string attackState = currentWeapon.attackStateName;
+        if (currentWeapon.animatorWeaponType == AxeWeaponType && attackState == "Axe_attack")
+            attackState = AxeStatePath + attackState;
+
+        nextAttackTime = Time.time + currentWeapon.cooldown;
+        anim.Play(attackState, 0, 0f);
+        if (currentWeapon.animatorWeaponType == AxeWeaponType)
+            SfxManager.Play("MeleeSwing");
+        StartCoroutine(Attack(currentWeapon));
     }
 
     // Cầm vũ khí theo ô hotbar đang chọn.
-    private void RefreshEquippedWeapon()
+    private void RefreshEquippedWeapon(Inventory inventory)
     {
-        WeaponSO weapon = Inventory.Instance.GetEquippedItem() as WeaponSO;
+        int selectedSlot = inventory.EquippedHotbarIndex;
+        bool fixedGunSelected = inventory.HasFixedGunSlot && inventory.IsGunSlotSelected;
         // Key 2 is also the gun shortcut. Yield the selected slot to the gun.
-        if (Gun.Instance != null && Inventory.Instance.EquippedHotbarIndex == 1 &&
-            (Gun.Instance.IsHoldingGun || Keyboard.current?.digit2Key.wasPressedThisFrame == true))
-            weapon = null;
+        bool legacyGunSelected = !inventory.HasFixedGunSlot && Gun.Instance != null && inventory.IsGunSlotSelected &&
+            (Gun.Instance.IsHoldingGun || Keyboard.current?.digit2Key.wasPressedThisFrame == true);
+        WeaponSO weapon = fixedGunSelected || legacyGunSelected ? null : inventory.GetEquippedItem() as WeaponSO;
+
+        if (weapon != currentWeapon || equippedSlot != selectedSlot)
+            StopAllCoroutines();
+
+        equippedSlot = selectedSlot;
         if (weapon == currentWeapon) return;
 
+        bool wasHoldingAxe = currentWeapon != null && currentWeapon.animatorWeaponType == AxeWeaponType;
         currentWeapon = weapon;
         IsHoldingMelee = weapon != null;
 
-        // Gun.Update owns WeaponType while the fixed gun slot is selected.
-        if (!Inventory.Instance.HasFixedGunSlot || !Inventory.Instance.IsGunSlotSelected)
-            anim.SetInteger("WeaponType", weapon != null ? weapon.animatorWeaponType : 0);
+        if (fixedGunSelected || legacyGunSelected) return;
+
+        int weaponType = weapon != null ? weapon.animatorWeaponType : 0;
+        anim.SetInteger("WeaponType", weaponType);
+        if (weaponType == AxeWeaponType)
+            anim.Play(AxeStatePath + "Axe_equip", 0, 0f);
+        else if (wasHoldingAxe && weapon == null)
+            anim.Play(AxeStatePath + "Axe_unequip", 0, 0f);
     }
 
     private bool CanAttack()
@@ -57,25 +79,28 @@ public class MeleeCombat : MonoBehaviour
         if (Inventory.Instance.IsOpen || Inventory.Instance.IsUsingMouseOnItem) return false;
         if (EventSystem.current != null && EventSystem.current.IsPointerOverGameObject()) return false;
 
-        return true;
+        if (currentWeapon.animatorWeaponType != AxeWeaponType) return true;
+
+        AnimatorStateInfo state = anim.GetCurrentAnimatorStateInfo(0);
+        return state.IsName(AxeStatePath + "Axe_holdin") || state.IsName(AxeStatePath + "Axe_walk");
     }
 
     private IEnumerator Attack(WeaponSO weapon)
     {
-        anim.Play(weapon.attackStateName, 0, 0f);
-        bool isAxe = weapon.animatorWeaponType == 2;
-        if (isAxe) SfxManager.Play("MeleeSwing");
-
         yield return new WaitForSeconds(weapon.hitDelay);
 
-        // Đổi sang món khác giữa chừng thì hủy đòn.
-        if (currentWeapon != weapon || Inventory.Instance.GetEquippedItem() != weapon) yield break;
+        Inventory inventory = Inventory.Instance;
+        if (inventory == null || inventory.EquippedHotbarIndex != equippedSlot || inventory.GetEquippedItem() != weapon)
+            yield break;
+        if (Player.Instance != null && !Player.Instance.isActiveAndEnabled) yield break;
 
         if (HitEnemies(weapon))
         {
-            if (isAxe) SfxManager.Play("BladeHit");
+            if (weapon.animatorWeaponType == AxeWeaponType)
+                SfxManager.Play("BladeHit");
+
             // Chỉ mòn khi đánh trúng.
-            Inventory.Instance.DamageEquippedWeapon(1);
+            inventory.DamageEquippedWeapon(1);
         }
     }
 
@@ -106,6 +131,7 @@ public class MeleeCombat : MonoBehaviour
 
     private void OnDisable()
     {
+        StopAllCoroutines();
         IsHoldingMelee = false;
         currentWeapon = null;
     }
