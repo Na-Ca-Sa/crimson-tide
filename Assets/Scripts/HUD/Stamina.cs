@@ -20,11 +20,11 @@ public class Stamina : MonoBehaviour
         if (animateChanges)
         {
             motion ??= new StatBarMotion(targetImage, BackgroundImage, true);
-            motion.Refresh(stats.currentStamina, stats.maxStamina);
+            motion.Refresh(stats.currentStamina, stats.maxStamina, continuous: true);
             return;
         }
 
-        float ratio = Mathf.Clamp01((float)stats.currentStamina / stats.maxStamina);
+        float ratio = stats.maxStamina > 0 ? Mathf.Clamp01(stats.currentStamina / stats.maxStamina) : 0f;
         targetImage.transform.localScale = new Vector3(ratio, 1f, 1f);
         BackgroundImage.transform.localScale = new Vector3(1f - ratio, 1f, 1f);
     }
