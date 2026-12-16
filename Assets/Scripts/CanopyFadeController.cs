@@ -39,7 +39,7 @@ namespace CrimsonTide
 
         private const float BucketSize = 8f;
         private const float Diagonal = .70710678f;
-        private readonly Dictionary<Vector2Int, List<Entry>> grid = new Dictionary<Vector2Int, List<Entry>>();
+        private Dictionary<Vector2Int, List<Entry>> grid;
         private readonly List<Entry> covering = new List<Entry>();
         private readonly List<Entry> active = new List<Entry>();
         private uint frame;
@@ -57,9 +57,8 @@ namespace CrimsonTide
 
         private void OnEnable()
         {
-            grid.Clear();
             frame = 0;
-            BuildIndex();
+            if (target && target.gameObject.activeInHierarchy) BuildIndex();
         }
 
         private void OnDisable()
@@ -67,7 +66,7 @@ namespace CrimsonTide
             foreach (var entry in active) entry.Restore();
             active.Clear();
             covering.Clear();
-            grid.Clear();
+            grid = null;
         }
 
         private void LateUpdate()
@@ -77,6 +76,8 @@ namespace CrimsonTide
             covering.Clear();
             if (target && target.gameObject.activeInHierarchy)
             {
+                // Maps without a player need no spatial index until a target appears.
+                if (grid == null) BuildIndex();
                 Vector2 point = target.position;
                 if (grid.TryGetValue(Bucket(point), out var candidates))
                 {
@@ -117,6 +118,7 @@ namespace CrimsonTide
 
         private void BuildIndex()
         {
+            grid = new Dictionary<Vector2Int, List<Entry>>(crowns.Length);
             float padding = Mathf.Max(entryPadding, exitPadding);
             foreach (var crown in crowns)
             {
@@ -127,7 +129,10 @@ namespace CrimsonTide
                 if (crown.Renderer)
                 {
                     var r = crown.Renderer;
-                    localToWorld = r.localToWorldMatrix * Matrix4x4.Scale(new Vector3(r.flipX ? -1 : 1, r.flipY ? -1 : 1, 1));
+                    localToWorld = r.localToWorldMatrix;
+                    bool flipX = r.flipX, flipY = r.flipY;
+                    if (flipX || flipY)
+                        localToWorld *= Matrix4x4.Scale(new Vector3(flipX ? -1 : 1, flipY ? -1 : 1, 1));
                 }
                 else if (crown.Tilemap)
                 {
