@@ -15,7 +15,7 @@ TagManager:
   - UI
   - GroundItem
   - roof
-  - 
+  - Fence
   - 
   - 
   - 
@@ -45,6 +45,9 @@ TagManager:
     locked: 0
   - name: Default
     uniqueID: 0
+    locked: 0
+  - name: Roof
+    uniqueID: 1380929350
     locked: 0
   - name: Foreground
     uniqueID: 1879342013
