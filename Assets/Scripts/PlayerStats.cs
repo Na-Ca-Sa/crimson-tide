@@ -26,13 +26,17 @@ public class PlayerStats : MonoBehaviour
             SfxManager.Play("PlayerHit");
         if (StatsManager.Instance.currentHealth <= 0)
         {
-            Destroy(gameObject, 2f);
+            Destroy(gameObject, 1.8f);
 
             if (TryGetComponent(out Player movement))
                 movement.enabled = false;
 
             if (TryGetComponent(out Animator anim))
                 anim.SetTrigger("IsDead");
+          
+            if (TryGetComponent(out RotateTowardMouse rotate))
+                rotate.enabled = false;
+
         }
     }
 
