@@ -37,7 +37,6 @@ public class EnemyPop : MonoBehaviour
 
     void Update()
     {
-        if (enemyHealth.currentHealth <= 0) PlayExplosionOnce();
         if (isAttacking)
         {
             direction = Vector2.zero;
