@@ -8,9 +8,6 @@ using UnityEngine.InputSystem;
 [DefaultExecutionOrder(10)] // Read the slot selected by Inventory.Update this frame.
 public class MeleeCombat : MonoBehaviour
 {
-    private const int AxeWeaponType = 2;
-    private const string AxeStatePath = "Base Layer.Axe.";
-
     // Gun.cs đọc biến này để không bắn khi đang cầm vũ khí cận chiến.
     public static bool IsHoldingMelee { get; private set; }
 
@@ -28,14 +25,10 @@ public class MeleeCombat : MonoBehaviour
         RefreshEquippedWeapon(inventory);
         if (!CanAttack()) return;
 
-        string attackState = currentWeapon.attackStateName;
-        if (currentWeapon.animatorWeaponType == AxeWeaponType && attackState == "Axe_attack")
-            attackState = AxeStatePath + attackState;
-
         nextAttackTime = Time.time + currentWeapon.cooldown;
-        anim.Play(attackState, 0, 0f);
-        if (currentWeapon.animatorWeaponType == AxeWeaponType)
-            SfxManager.Play("MeleeSwing");
+        anim.Play(currentWeapon.StatePath(currentWeapon.attackStateName), 0, 0f);
+        if (!string.IsNullOrEmpty(currentWeapon.swingSound))
+            SfxManager.Play(currentWeapon.swingSound);
         StartCoroutine(Attack(currentWeapon));
     }
 
@@ -55,7 +48,7 @@ public class MeleeCombat : MonoBehaviour
         equippedSlot = selectedSlot;
         if (weapon == currentWeapon) return;
 
-        bool wasHoldingAxe = currentWeapon != null && currentWeapon.animatorWeaponType == AxeWeaponType;
+        WeaponSO previousWeapon = currentWeapon;
         currentWeapon = weapon;
         IsHoldingMelee = weapon != null;
 
@@ -63,10 +56,10 @@ public class MeleeCombat : MonoBehaviour
 
         int weaponType = weapon != null ? weapon.animatorWeaponType : 0;
         anim.SetInteger("WeaponType", weaponType);
-        if (weaponType == AxeWeaponType)
-            anim.Play(AxeStatePath + "Axe_equip", 0, 0f);
-        else if (wasHoldingAxe && weapon == null)
-            anim.Play(AxeStatePath + "Axe_unequip", 0, 0f);
+        if (weapon != null)
+            anim.Play(weapon.PosePath("equip"), 0, 0f);
+        else if (previousWeapon != null)
+            anim.Play(previousWeapon.PosePath("unequip"), 0, 0f);
     }
 
     private bool CanAttack()
@@ -79,10 +72,8 @@ public class MeleeCombat : MonoBehaviour
         if (Inventory.Instance.IsOpen || Inventory.Instance.IsUsingMouseOnItem) return false;
         if (EventSystem.current != null && EventSystem.current.IsPointerOverGameObject()) return false;
 
-        if (currentWeapon.animatorWeaponType != AxeWeaponType) return true;
-
         AnimatorStateInfo state = anim.GetCurrentAnimatorStateInfo(0);
-        return state.IsName(AxeStatePath + "Axe_holdin") || state.IsName(AxeStatePath + "Axe_walk");
+        return state.IsName(currentWeapon.PosePath("holdin")) || state.IsName(currentWeapon.PosePath("walk"));
     }
 
     private IEnumerator Attack(WeaponSO weapon)
@@ -96,8 +87,8 @@ public class MeleeCombat : MonoBehaviour
 
         if (HitEnemies(weapon))
         {
-            if (weapon.animatorWeaponType == AxeWeaponType)
-                SfxManager.Play("BladeHit");
+            if (!string.IsNullOrEmpty(weapon.hitSound))
+                SfxManager.Play(weapon.hitSound);
 
             // Chỉ mòn khi đánh trúng.
             inventory.DamageEquippedWeapon(1);
