@@ -110,14 +110,14 @@ Material:
     - _SpecularThreshold: -0.84
     m_Colors:
     - White: {r: 1, g: 1, b: 1, a: 1}
-    - _CausticColour: {r: 0.45490196, g: 0.77254903, b: 0.7647059, a: 0.12156863}
-    - _CausticHighlightColour: {r: 1, g: 1, b: 1, a: 0.36862746}
+    - _CausticColour: {r: 0.72156864, g: 0.35686275, b: 0.3137255, a: 0.12156863}
+    - _CausticHighlightColour: {r: 0.8509804, g: 0.60784316, b: 0.5372549, a: 0.36862746}
     - _CurrentWorldTexturePos: {r: -110, g: -140, b: 0, a: 0}
-    - _DeepWaterColor: {r: 0.157, g: 0.4, b: 0.53, a: 1}
-    - _FoamColour: {r: 1, g: 1, b: 1, a: 1}
+    - _DeepWaterColor: {r: 0.4392157, g: 0.13725491, b: 0.1764706, a: 1}
+    - _FoamColour: {r: 0.84705883, g: 0.7607843, b: 0.72156864, a: 1}
     - _FoamTexelSize: {r: 0.005, g: 0.005, b: 0, a: 0}
-    - _MainColour: {r: 0.24251992, g: 0.51712817, b: 0.64499986, a: 0.8745098}
-    - _ShallowWaterColor: {r: 0.28627452, g: 0.7882353, b: 0.7372549, a: 1}
-    - _SpecularColour: {r: 1, g: 1, b: 1, a: 0.87058824}
+    - _MainColour: {r: 0.6431373, g: 0.23137255, b: 0.2509804, a: 0.8745098}
+    - _ShallowWaterColor: {r: 0.72156864, g: 0.35686275, b: 0.3137255, a: 1}
+    - _SpecularColour: {r: 0.7764706, g: 0.63529414, b: 0.6039216, a: 0.87058824}
   m_BuildTextureStacks: []
   m_AllowLocking: 1
