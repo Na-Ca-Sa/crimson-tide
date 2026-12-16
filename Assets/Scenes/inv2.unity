@@ -1908,6 +1908,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5e1a08eba9ab31b42b8d83c6ffbea141, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerHealth
+  heartbeat: {fileID: 8300000, guid: acb5238d2ff405b42bbe50219878ba87, type: 3}
+  panting: {fileID: 8300000, guid: d47d8657968d5634eb0ab29246c23c3a, type: 3}
 --- !u!212 &204074577
 SpriteRenderer:
   serializedVersion: 3

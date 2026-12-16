@@ -14,7 +14,7 @@ internal sealed class StatBarMotion
     private readonly Color trackColor;
     private Color pulseColor;
     private bool initialized;
-    private int previousValue;
+    private float previousValue;
     private float displayedRatio;
     private float startRatio;
     private float targetRatio;
@@ -30,7 +30,7 @@ internal sealed class StatBarMotion
         trackColor = track.color;
     }
 
-    public void Refresh(int value, int maximum)
+    public void Refresh(float value, int maximum, bool continuous = false)
     {
         float ratio = maximum > 0 ? Mathf.Clamp01((float)value / maximum) : 0f;
         float now = Time.unscaledTime;
@@ -56,7 +56,8 @@ internal sealed class StatBarMotion
             pulseTime = now;
         }
 
-        displayedRatio = Mathf.SmoothStep(startRatio, targetRatio, (now - transitionTime) / Duration);
+        // A continuously changing bar would restart the transition every frame.
+        displayedRatio = continuous ? ratio : Mathf.SmoothStep(startRatio, targetRatio, (now - transitionTime) / Duration);
         SetWidth(fill, displayedRatio);
         if (shrinkTrack)
             SetWidth(track, 1f - displayedRatio);
