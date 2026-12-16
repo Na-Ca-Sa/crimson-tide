@@ -5,6 +5,7 @@ using UnityEngine;
 public class EnemyAI : MonoBehaviour
 {
     [SerializeField] private float moveSpeed = 4f;
+    [SerializeField] private EnemyMovement movement = new EnemyMovement();
     [SerializeField] private Animator anim;
     [SerializeField] private LOS detection;
     [SerializeField] private AttackRange attackRange;
@@ -23,6 +24,7 @@ public class EnemyAI : MonoBehaviour
     {
         rb = GetComponent<Rigidbody2D>();
         sounds.Initialize(gameObject);
+        movement.Initialize(rb.position);
     }
 
     void OnDisable() => sounds.Stop();
@@ -34,7 +36,9 @@ public class EnemyAI : MonoBehaviour
             sounds.Stop();
             return;
         }
-        if (enemyHealth.currentHealth < enemyHealth.health)
+        bool damaged = enemyHealth.currentHealth < enemyHealth.health;
+        detection.Track(transform.position, damaged);
+        if (damaged)
         {
             anim.SetTrigger("IsDamaged");
             enemyHealth.health = enemyHealth.currentHealth;
@@ -46,49 +50,13 @@ public class EnemyAI : MonoBehaviour
             return;
         }
 
-        direction = Vector2.zero;
+        bool canAttack = detection.Visible && attackRange.Attack;
+        direction = movement.GetDirection(transform, detection.Target, canAttack);
+        anim.SetBool("IsRun", direction != Vector2.zero);
+        sounds.UpdateState(detection.Target != null, direction != Vector2.zero, loopAlert: false);
 
-        bool seesPlayer = false;
-        if (detection.detected && detection.player != null)
-        {
-            Vector2 dir = (detection.player.transform.position - transform.position).normalized;
-            float distance = Vector2.Distance(transform.position, detection.player.position);
-            RaycastHit2D ray = Physics2D.Raycast(transform.position, dir, distance);
-
-            if (ray.collider != null && ray.collider.CompareTag("Player"))
-            {
-                seesPlayer = true;
-                float angle = Mathf.Atan2(dir.y, dir.x) * Mathf.Rad2Deg;
-                transform.rotation = Quaternion.Euler(0f, 0f, angle - 90f);
-
-                if (!attackRange.Attack)
-                {
-                    anim.SetBool("IsRun", true);
-                    direction = dir;
-                }
-                else
-                {
-                    anim.SetBool("IsRun", false);
-
-                    if (!isAttacking && Time.time >= nextAttackTime)
-                    {
-                        anim.SetBool("IsRun", false);
-                        StartCoroutine(Attack(detection.player.GetComponentInParent<PlayerStats>()));
-                    }
-
-                
-                }
-            }
-            else
-            {
-                anim.SetBool("IsRun", false);
-            }
-        }
-        else
-        {
-            anim.SetBool("IsRun", false);
-        }
-        sounds.UpdateState(seesPlayer, direction != Vector2.zero, loopAlert: false);
+        if (canAttack && Time.time >= nextAttackTime)
+            StartCoroutine(Attack(detection.Target.GetComponentInParent<PlayerStats>()));
     }
 
     IEnumerator Attack(PlayerStats target)
