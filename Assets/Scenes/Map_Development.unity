@@ -438171,11 +438171,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WaterHeightmapGenerator
   waterTilemap: {fileID: 2136305587}
-  waterMaterial: {fileID: 2100000, guid: 13fc676c71357fa4ba2437828399473f, type: 2}
+  waterMaterial: {fileID: 2100000, guid: 6d23187173086b24589989329b16620d, type: 2}
   maxShoreDistance: 6
   useSeaCoast: 1
-  seaCoastCorner: {x: 87, y: -89}
-  saveFolderPath: Assets/Sprites/Water/__SeaDepthFinal_20261215T095719Z_cc191264b47d44a5bc4fc97efa8677d6
+  seaCoastCorner: {x: 65, y: -81}
+  saveFolderPath: Assets/Sprites/Water/SeaDepthCoastline
   fileName: SeaHeightMap.png
 --- !u!1 &415386874
 GameObject:
@@ -1168610,7 +1168610,7 @@ TilemapRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 13fc676c71357fa4ba2437828399473f, type: 2}
+  - {fileID: 2100000, guid: 6d23187173086b24589989329b16620d, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
