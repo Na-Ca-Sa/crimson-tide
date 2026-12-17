@@ -14,10 +14,10 @@ EditorBuildSettings:
   - enabled: 0
     path: Assets/Scenes/SampleScene.unity
     guid: 7e97155c874f36f46bfb0f66f03ef443
-  - enabled: 0
+  - enabled: 1
     path: Assets/Scenes/SampleScene36.unity
     guid: e6f14e9455fffea438bfa2b99192c91b
-  - enabled: 1
+  - enabled: 0
     path: Assets/Scenes/SampleScene36 1.unity
     guid: 075b70e138753ba48a731a962ca896de
   m_configObjects:
