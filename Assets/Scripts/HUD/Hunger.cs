@@ -19,7 +19,7 @@ public class Hunger : MonoBehaviour
 
         if (animateChanges)
         {
-            motion ??= new StatBarMotion(targetImage, BackgroundImage, true);
+            motion ??= new StatBarMotion(targetImage, BackgroundImage, true, pulseOnDecrease: false);
             motion.Refresh(stats.currentHunger, stats.maxHunger);
             return;
         }

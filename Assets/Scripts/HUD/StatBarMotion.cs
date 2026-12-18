@@ -10,6 +10,7 @@ internal sealed class StatBarMotion
     private readonly Image fill;
     private readonly Image track;
     private readonly bool shrinkTrack;
+    private readonly bool pulseOnDecrease;
     private readonly Color fillColor;
     private readonly Color trackColor;
     private Color pulseColor;
@@ -21,11 +22,12 @@ internal sealed class StatBarMotion
     private float transitionTime;
     private float pulseTime;
 
-    public StatBarMotion(Image fill, Image track, bool shrinkTrack)
+    public StatBarMotion(Image fill, Image track, bool shrinkTrack, bool pulseOnDecrease = true)
     {
         this.fill = fill;
         this.track = track;
         this.shrinkTrack = shrinkTrack;
+        this.pulseOnDecrease = pulseOnDecrease;
         fillColor = fill.color;
         trackColor = track.color;
     }
@@ -52,8 +54,8 @@ internal sealed class StatBarMotion
         if (previousValue != value)
         {
             pulseColor = value > previousValue ? IncreaseColor : DecreaseColor;
+            pulseTime = value > previousValue || pulseOnDecrease ? now : now - Duration;
             previousValue = value;
-            pulseTime = now;
         }
 
         // A continuously changing bar would restart the transition every frame.
