@@ -21,10 +21,4 @@ public class Boom : MonoBehaviour
             return; // Multiple colliders on the same player count as one hit.
         }
     }
-
-    private void OnDrawGizmosSelected()
-    {
-        Gizmos.color = Color.red;
-        Gizmos.DrawWireSphere(transform.position, WorldRadius);
-    }
 }

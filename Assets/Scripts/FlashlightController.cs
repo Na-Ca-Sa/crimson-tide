@@ -15,9 +15,11 @@ public sealed class FlashlightController : MonoBehaviour
     private readonly Vector2[] directions = new Vector2[RayCount];
     private readonly float[] distances = new float[RayCount];
     private readonly List<RaycastHit2D> hits = new List<RaycastHit2D>(16);
+    private readonly Dictionary<Collider2D, bool> lightBlockers = new();
     private Texture2D distanceMap;
     private Material visibility;
     private Surface cone, circle, beam, glow;
+    private RoofLight roofBeam, roofGlow;
     private Light2D.LightType originalType;
     private float innerRadius;
 
@@ -40,6 +42,9 @@ public sealed class FlashlightController : MonoBehaviour
             directions[i] = new Vector2(Mathf.Cos(angle), Mathf.Sin(angle));
         }
 
+        // Copy the original lights before installing the wall-clipped cookies.
+        roofBeam = RoofLight.Create(flashlight);
+        roofGlow = RoofLight.Create(playerLight);
         cone = new Surface(flashlightMask, 512);
         beam = new Surface(flashlight, 1024, 2 * flashlight.pointLightOuterRadius);
         if (playerMask) circle = new Surface(playerMask, 1024);
@@ -65,6 +70,8 @@ public sealed class FlashlightController : MonoBehaviour
 
     private void LateUpdate()
     {
+        roofBeam?.Sync();
+        roofGlow?.Sync();
         Vector2 origin = transform.position;
         float range = Mathf.Max(circle?.Range(origin) ?? 0, glow?.Range(origin) ?? 0);
         if (flashlight.enabled)
@@ -75,6 +82,7 @@ public sealed class FlashlightController : MonoBehaviour
 
         var filter = new ContactFilter2D { useTriggers = false };
         filter.SetLayerMask(obstacles);
+        lightBlockers.Clear();
         // Adjacent casts meet even at maximum range, so narrow edges cannot slip between rays.
         float halfGap = range * Mathf.Sin(Mathf.PI / RayCount);
         for (int i = 0; i < RayCount; i++)
@@ -84,7 +92,7 @@ public sealed class FlashlightController : MonoBehaviour
             for (int j = 0; j < count; j++)
             {
                 var obstacle = hits[j].collider;
-                if (obstacle.CompareTag("CanopyTrunk") || obstacle.transform.IsChildOf(transform)) continue;
+                if (!BlocksLight(obstacle)) continue;
                 distances[i] = hits[j].distance;
                 break;
             }
@@ -101,8 +109,21 @@ public sealed class FlashlightController : MonoBehaviour
         }
     }
 
+    private bool BlocksLight(Collider2D obstacle)
+    {
+        // Check each collider once per frame, even when many rays cross the lake.
+        if (lightBlockers.TryGetValue(obstacle, out bool blocks)) return blocks;
+        blocks = !obstacle.CompareTag("CanopyTrunk")
+            && !obstacle.transform.IsChildOf(transform)
+            && obstacle.name != "TM_LkeWa";
+        lightBlockers.Add(obstacle, blocks);
+        return blocks;
+    }
+
     private void OnDisable()
     {
+        roofBeam?.Release();
+        roofGlow?.Release();
         if (playerLight && glow != null) playerLight.lightType = originalType;
         glow?.Release();
         beam?.Release();
@@ -110,6 +131,52 @@ public sealed class FlashlightController : MonoBehaviour
         circle?.Release();
         Destroy(distanceMap);
         Destroy(visibility);
+    }
+
+    // The roof's own alpha blends unoccluded light over the shadowed interior.
+    private sealed class RoofLight
+    {
+        private readonly Light2D source, roof;
+        private readonly int[] originalLayers;
+
+        public static RoofLight Create(Light2D source)
+        {
+            int layer = SortingLayer.NameToID("Roof");
+            if (!source || layer == 0 || System.Array.IndexOf(source.targetSortingLayers, layer) < 0)
+                return null;
+            return new RoofLight(source, layer);
+        }
+
+        private RoofLight(Light2D source, int layer)
+        {
+            this.source = source;
+            originalLayers = source.targetSortingLayers;
+            roof = Instantiate(source, source.transform.parent, false);
+            roof.name = source.name + " (Roof)";
+            roof.targetSortingLayers = new[] { layer };
+            roof.shadowsEnabled = false;
+            roof.volumetricEnabled = false;
+            source.targetSortingLayers = System.Array.FindAll(originalLayers, id => id != layer);
+        }
+
+        public void Sync()
+        {
+            roof.enabled = source.isActiveAndEnabled;
+            if (!roof.enabled) return;
+            roof.intensity = source.intensity;
+            roof.color = source.color;
+            Transform t = source.transform;
+            roof.transform.SetLocalPositionAndRotation(t.localPosition, t.localRotation);
+            roof.transform.localScale = t.localScale;
+        }
+
+        public void Release()
+        {
+            if (source) source.targetSortingLayers = originalLayers;
+            if (!roof) return;
+            roof.enabled = false;
+            Destroy(roof.gameObject);
+        }
     }
 
     // SpriteMask and URP cookies both require a Sprite backed by a Texture2D.
