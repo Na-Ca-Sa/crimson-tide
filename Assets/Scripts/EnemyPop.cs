@@ -69,6 +69,7 @@ public class EnemyPop : MonoBehaviour
         if (explosionPlayed) return;
         explosionPlayed = true;
         EnemyAudio.PlayDeathSound(explosion, transform.position);
+        rb.constraints = RigidbodyConstraints2D.FreezeAll;
         boom.Damage();
         enemyHealth.currentHealth = 0;
         enabled = false;

@@ -93,7 +93,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 5
+  m_SortingOrder: 6
   m_MaskInteraction: 1
   m_Sprite: {fileID: -7591144776111802055, guid: d5a02af7f7653b24eb76a4deaea2603b, type: 3}
   m_Color: {r: 1, g: 0.61698115, b: 0.61698115, a: 1}
@@ -146,7 +146,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Unity.RenderPipelines.Universal.2D.Runtime::UnityEngine.Rendering.Universal.ShadowCaster2D
   m_ShadowGroup: 0
-  m_Priority: 2
+  m_Priority: 6
   m_ComponentVersion: 6
   m_HasRenderer: 1
   m_UseRendererSilhouette: 1
@@ -479,6 +479,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyAI
   moveSpeed: 4
+  movement:
+    wanderRadius: 3
+    wanderSpeedRatio: 0.4
   anim: {fileID: 8028322526769558302}
   detection: {fileID: 1665265738823186750}
   attackRange: {fileID: 7528531178105347272}
@@ -724,8 +727,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c6d137b70737c664894a4625fa46a227, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LOS
-  player: {fileID: 0}
-  detected: 0
+  sightMultiplier: 1.2
+  pursuitSeconds: 2
+  damagePursuitSeconds: 4
 --- !u!1 &6365674041790036675
 GameObject:
   m_ObjectHideFlags: 0

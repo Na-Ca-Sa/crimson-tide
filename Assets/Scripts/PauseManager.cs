@@ -55,7 +55,15 @@ public class PauseMenu : MonoBehaviour
         if (Keyboard.current != null &&
             Keyboard.current.escapeKey.wasPressedThisFrame)
         {
-            TogglePause();
+            if (inventoryContainer.activeInHierarchy)
+            {
+                Inventory.Instance.ToggleInventory();
+            }
+            else
+            {
+
+                TogglePause();
+            }
         }
     }
 
