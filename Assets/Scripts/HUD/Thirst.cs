@@ -19,7 +19,7 @@ public class Thirst : MonoBehaviour
 
         if (animateChanges)
         {
-            motion ??= new StatBarMotion(targetImage, BackgroundImage, true);
+            motion ??= new StatBarMotion(targetImage, BackgroundImage, true, pulseOnDecrease: false);
             motion.Refresh(stats.currentThirst, stats.maxThirst);
             return;
         }

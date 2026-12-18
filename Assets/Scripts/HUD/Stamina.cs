@@ -15,7 +15,7 @@ public class Stamina : MonoBehaviour
     public void setScaleByRatio()
     {
         StatsManager stats = StatsManager.Instance;
-        if (stats == null) return;
+        if (stats == null || targetImage == null || BackgroundImage == null) return;
 
         if (animateChanges)
         {
@@ -24,7 +24,9 @@ public class Stamina : MonoBehaviour
             return;
         }
 
-        float ratio = stats.maxStamina > 0 ? Mathf.Clamp01(stats.currentStamina / stats.maxStamina) : 0f;
+        float ratio = stats.maxStamina > 0
+            ? Mathf.Clamp01(stats.currentStamina / stats.maxStamina)
+            : 0f;
         targetImage.transform.localScale = new Vector3(ratio, 1f, 1f);
         BackgroundImage.transform.localScale = new Vector3(1f - ratio, 1f, 1f);
     }

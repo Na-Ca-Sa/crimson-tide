@@ -33,7 +33,7 @@ public sealed class Player : MonoBehaviour
         if (keyboard == null)
         {
             moveInput = Vector2.zero;
-            IsRun = StatsManager.Instance.UpdateSprint(false, Time.deltaTime);
+            IsRun = false;
             anim.SetBool("IsWalk", false);
 
             // Reset footstep timer when no keyboard is detected
@@ -63,8 +63,9 @@ public sealed class Player : MonoBehaviour
             anim.SetBool("IsWalk", false);
 
         }
-        bool wantsToRun = keyboard.leftShiftKey.isPressed && moveInput != Vector2.zero;
-        IsRun = StatsManager.Instance.UpdateSprint(wantsToRun, Time.deltaTime);
+        StatsManager stats = StatsManager.Instance;
+        IsRun = stats != null && stats.UpdateMovementStamina(
+            moveInput != Vector2.zero, keyboard.leftShiftKey.isPressed);
 
         // Play Footstep Sound
         UpdateFootstepSound();
@@ -108,6 +109,7 @@ public sealed class Player : MonoBehaviour
 
     private void OnDisable()
     {
+        IsRun = false;
         if (rb != null)
             rb.linearVelocity = Vector2.zero;
 
