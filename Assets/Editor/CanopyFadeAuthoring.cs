@@ -16,6 +16,7 @@ internal static class CanopyFadeAuthoring
     private const string ForestSheet = "Assets/Sprites/Decoration/Bộ sprite tán cây rừng đa sắc.png";
     private const string SwampSheet = "Assets/Sprites/Swamp/Swamp_Trees.png";
     private const int Resolution = 24;
+    private const float SmallForestCrownSpan = 2.35f;
 
     [MenuItem("Tools/Crimson Tide/Configure Canopy Fade")]
     public static void Configure()
@@ -33,7 +34,7 @@ internal static class CanopyFadeAuthoring
         var footprints = new List<CanopyFadeController.Footprint>();
         var sprites = new Dictionary<Sprite, int>();
         var crowns = new List<CanopyFadeController.Crown>();
-        int forest = 0, swamp = 0, tiled = 0;
+        int forest = 0, smallForest = 0, swamp = 0, tiled = 0;
 
         int FootprintFor(Sprite sprite)
         {
@@ -53,12 +54,16 @@ internal static class CanopyFadeAuthoring
                 string path = AssetDatabase.GetAssetPath(renderer.sprite);
                 bool wooded = path == ForestSheet && (renderer.name == "Canopy_Renderer" ||
                     renderer.transform.parent.name == "Forest and Swamp Canopy");
+                bool understory = path == ForestSheet && renderer.transform.parent.name == "Forest_Understory";
                 bool wetland = path == SwampSheet && IsLeafCanopy(renderer.sprite);
-                if (!wooded && !wetland) continue;
+                if (!wooded && !understory && !wetland) continue;
                 int shape = FootprintFor(renderer.sprite);
-                if (OpaqueSpan(footprints[shape], renderer.localToWorldMatrix) < (wetland ? 2.5f : 3.15f)) continue;
+                float span = OpaqueSpan(footprints[shape], renderer.localToWorldMatrix);
+                if (span < (wetland ? 2.5f : SmallForestCrownSpan)) continue;
                 crowns.Add(new CanopyFadeController.Crown { Renderer = renderer, FootprintIndex = shape });
-                if (wetland) swamp++; else forest++;
+                if (wetland) swamp++;
+                else if (span < 3.15f || understory) smallForest++;
+                else forest++;
             }
 
             foreach (var cell in tilemap.cellBounds.allPositionsWithin)
@@ -118,7 +123,7 @@ internal static class CanopyFadeAuthoring
         state.ApplyModifiedProperties();
         Undo.CollapseUndoOperations(undo);
         EditorSceneManager.MarkSceneDirty(scene);
-        Debug.Log($"Canopy Fade staged: {forest} woodland renderers, {swamp} wetland renderers, {tiled} individual decoration tiles; {footprints.Count} shared alpha masks.");
+        Debug.Log($"Canopy Fade staged: {forest} woodland renderers, {smallForest} small woodland renderers, {swamp} wetland renderers, {tiled} individual decoration tiles; {footprints.Count} shared alpha masks.");
     }
 
     private static bool IsLeafCanopy(Sprite sprite)

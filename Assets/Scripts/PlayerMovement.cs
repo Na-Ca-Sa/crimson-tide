@@ -1,4 +1,3 @@
-using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -27,10 +26,6 @@ public sealed class Player : MonoBehaviour
         Instance = this;
     }
 
-    private void Start()
-    {
-
-    }
     // Read input every rendered frame so short key presses are not missed.
     private void Update()
     {
@@ -39,6 +34,7 @@ public sealed class Player : MonoBehaviour
         {
             moveInput = Vector2.zero;
             IsRun = false;
+            anim.SetBool("IsWalk", false);
 
             // Reset footstep timer when no keyboard is detected
             UpdateFootstepSound();

@@ -215,7 +215,7 @@ AnimationClip:
   m_Events:
   - time: 0.5
     functionName: PlayExplosionWarning
-    data:
+    data: 
     objectReferenceParameter: {fileID: 8300000, guid: f364e4a3c39eaf5429300a262c10a585, type: 3}
     floatParameter: 0
     intParameter: 0

@@ -27,7 +27,8 @@ public class StatsManager : MonoBehaviour
 
     [Header("Stamina")]
     [SerializeField] public int maxStamina = 100;
-    public int currentStamina;
+    public float currentStamina;
+    public bool Exhausted { get; private set; }
 
     [Header("Movement Stats")]
     [SerializeField] public float WalkSpeed = 3f;
@@ -36,8 +37,6 @@ public class StatsManager : MonoBehaviour
     private float thirstElapsed;
     private float hungerElapsed;
     private float recoveryElapsed;
-    private float pendingStaminaCost;
-    private float pendingStaminaRecovery;
 
     private void Awake()
     {
@@ -45,9 +44,7 @@ public class StatsManager : MonoBehaviour
         {
             Instance = this;
 
-            // Existing scenes can contain a negative starting stamina value.
-            if (currentStamina < 0)
-                currentStamina = maxStamina;
+            currentStamina = maxStamina;
 
             ClampCurrentStats();
         }
@@ -74,28 +71,15 @@ public class StatsManager : MonoBehaviour
 
         if (sprintHeld)
         {
-            if (currentStamina <= 0)
-                return false;
-
-            pendingStaminaCost += SprintStaminaPerSecond * Time.deltaTime;
-            int cost = Mathf.FloorToInt(pendingStaminaCost);
-            pendingStaminaCost -= cost;
-            currentStamina = Mathf.Max(0, currentStamina - cost);
-            if (currentStamina == 0)
-                pendingStaminaCost = 0f;
-
-            return currentStamina > 0;
+            currentStamina = Mathf.Max(0f, currentStamina - SprintStaminaPerSecond * Time.deltaTime);
+            Exhausted = currentStamina <= 0f;
+            return !Exhausted;
         }
 
-        if (currentStamina < maxStamina && currentHunger > StaminaRecoveryThreshold
-            && currentThirst > StaminaRecoveryThreshold)
+        if (currentHunger > StaminaRecoveryThreshold && currentThirst > StaminaRecoveryThreshold)
         {
-            pendingStaminaRecovery += WalkRecoveryPerSecond * Time.deltaTime;
-            int recovery = Mathf.FloorToInt(pendingStaminaRecovery);
-            pendingStaminaRecovery -= recovery;
-            currentStamina = Mathf.Min(maxStamina, currentStamina + recovery);
-            if (currentStamina == maxStamina)
-                pendingStaminaRecovery = 0f;
+            currentStamina = Mathf.Min(maxStamina, currentStamina + WalkRecoveryPerSecond * Time.deltaTime);
+            Exhausted = currentStamina <= 0f;
         }
 
         return false;

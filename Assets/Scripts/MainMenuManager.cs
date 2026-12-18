@@ -124,7 +124,7 @@ public class MainMenuManager : MonoBehaviour
         var label = first ? first.GetComponentInChildren<Text>() : null;
         if (label) label.text = "LOADING...";
         // Keep the complete menu visible until Unity swaps in the gameplay scene.
-        SceneManager.LoadSceneAsync("SampleScene36 1");
+        SceneManager.LoadSceneAsync("SampleScene36");
     }
     public void Quit()
     {

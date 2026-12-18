@@ -1,5 +1,5 @@
-using UnityEngine;
 using TMPro;
+using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
@@ -20,7 +20,7 @@ public class Slot : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
         amountText = transform.GetChild(1).GetComponent<TextMeshProUGUI>();
     }
 
-    public ItemSO GetItem() 
+    public ItemSO GetItem()
     {
         return heldItem;
     }
@@ -69,7 +69,7 @@ public class Slot : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
                 amountText.text = itemAmount.ToString();
         }
         else
-        { 
+        {
             iconImage.enabled = false;
             amountText.text = "";
         }
@@ -107,7 +107,8 @@ public class Slot : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
 
     public void ReduceDurability(int amount)
     {
-        if (!(heldItem is WeaponSO weapon) || weapon.maxDurability <= 0) return;
+        if (!(heldItem is WeaponSO weapon) || weapon.maxDurability <= 0)
+            return;
 
         durability -= amount;
         if (durability <= 0)
@@ -124,7 +125,8 @@ public class Slot : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
     public void OnPointerEnter(PointerEventData eventData)
     {
         Inventory inventory = Inventory.Instance;
-        if (inventory == null || (!inventory.AnimatesUI && !inventory.container.activeInHierarchy)) return;
+        if (inventory == null || (!inventory.AnimatesUI && !inventory.container.activeInHierarchy))
+            return;
         hovering = true;
     }
 

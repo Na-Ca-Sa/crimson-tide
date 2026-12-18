@@ -1,0 +1,54 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!21 &2100000
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Sea Shore Swash
+  m_Shader: {fileID: 4800000, guid: ecf8f2570de7951489bf1a251e7e1daa, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords: []
+  m_InvalidKeywords: []
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_LockedProperties: 
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+    - _SeaDepth:
+        m_Texture: {fileID: 2800000, guid: acb8809db4dd6cc4196ab8e1cb986ecf, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _ShoreDistance:
+        m_Texture: {fileID: 2800000, guid: 5bb37f07be76a2843885df8103e94461, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _SurfaceDetail:
+        m_Texture: {fileID: 2800000, guid: 4607143f1a8e3487fa2c113025470b25, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Ints: []
+    m_Floats:
+    - _CrestSpacing: 2.1
+    - _DepthScale: 0.0034843206
+    - _Period: 3.6
+    - _RunUp: 1.35
+    - _RunUpFraction: 0.36
+    - _ShoreSpeed: 0.9
+    m_Colors:
+    - _DepthOrigin: {r: -110, g: -140, b: 0, a: 0}
+    - _FoamColor: {r: 0.68, g: 0.72, b: 0.68, a: 0.27}
+    - _ShoalColor: {r: 0.16, g: 0.25, b: 0.229, a: 1}
+    - _ShoreBounds: {r: -110, g: -126, b: 0.0034843206, a: 0.00591716}
+    - _WaterColor: {r: 0.11, g: 0.235, b: 0.255, a: 1}
+    - _WetSandColor: {r: 0.2, g: 0.2, b: 0.16, a: 0.19}
+  m_BuildTextureStacks: []
+  m_AllowLocking: 1
