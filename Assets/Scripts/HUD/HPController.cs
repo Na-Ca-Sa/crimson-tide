@@ -7,10 +7,11 @@ public class HPController : MonoBehaviour
     [SerializeField] private Image hpBackground;
     [SerializeField] private Image healthFill;
     [SerializeField] private Image healthTrack;
+    [SerializeField] private bool shrinkTrack;
 
     private static readonly int IsFull = Animator.StringToHash("IsFull");
     private Animator animator;
-    private int? displayedHealth;
+    private float? displayedHealthRatio;
     private StatBarMotion motion;
 
     private void Awake()
@@ -20,7 +21,7 @@ public class HPController : MonoBehaviour
 
     private void OnEnable()
     {
-        displayedHealth = null;
+        displayedHealthRatio = null;
         Refresh();
     }
 
@@ -32,36 +33,33 @@ public class HPController : MonoBehaviour
         StatsManager stats = StatsManager.Instance;
         if (stats == null || healthFill == null || healthTrack == null) return;
 
-        motion ??= new StatBarMotion(healthFill, healthTrack, false);
+        motion ??= new StatBarMotion(healthFill, healthTrack, shrinkTrack);
         motion.Refresh(stats.currentHealth, stats.maxHealth);
     }
 
     private void Refresh()
     {
-        if (StatsManager.Instance == null) return;
+        StatsManager stats = StatsManager.Instance;
+        if (stats == null) return;
 
-        int health = StatsManager.Instance.currentHealth;
-        if (displayedHealth == health) return;
+        float ratio = stats.maxHealth > 0
+            ? Mathf.Clamp01((float)stats.currentHealth / stats.maxHealth)
+            : 0f;
+        if (displayedHealthRatio == ratio) return;
 
-        bool full = health >= 50;
-        animator.SetBool(IsFull, full);
-        if (full)
+        if (animator.runtimeAnimatorController != null)
+            animator.SetBool(IsFull, ratio >= 0.5f);
+        if (hpBackground != null)
         {
-            hpBackground.color = health switch
+            hpBackground.color = ratio switch
             {
-                >= 75 => new Color(0, 1f, 1f),
-                _ => Color.yellow
-            };
-        }
-        else
-        {
-            hpBackground.color = health switch
-            {
-                >= 25 => new Color(1f, 0.5f, 0f),
+                >= 0.75f => Color.cyan,
+                >= 0.5f => Color.yellow,
+                >= 0.25f => new Color(1f, 0.5f, 0f),
                 _ => Color.red
             };
         }
-        
-        displayedHealth = health;
+
+        displayedHealthRatio = ratio;
     }
 }

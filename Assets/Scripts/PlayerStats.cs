@@ -12,10 +12,10 @@ public class PlayerStats : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        // StatsManager.Instance.currentHealth = StatsManager.Instance.maxHealth;
-        StatsManager.Instance.currentHealth = 60;
-        StatsManager.Instance.currentThirst = 60;
-        StatsManager.Instance.currentHunger = 60;
+        StatsManager stats = StatsManager.Instance;
+        stats.currentHealth = stats.maxHealth;
+        stats.currentThirst = Mathf.Clamp(70, 0, Mathf.Max(0, stats.maxThirst));
+        stats.currentHunger = Mathf.Clamp(70, 0, Mathf.Max(0, stats.maxHunger));
     }
 
     public void TakeDamage(int damage)
